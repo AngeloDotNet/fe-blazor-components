@@ -1,11 +1,21 @@
 ---
 paths:
   - "**/*.{cs,csproj,props,ts,html,css,scss}"
+  - "**/appsettings*.json"
+  - "**/NuGet.config"
+  - "**/.editorconfig"
+  - "**/global.json"
+  - "**/*.sln"
+  - "**/*.slnx"
+  - "**/package.json"
+  - "**/.npmrc"
+  - "**/.nvmrc"
+  - "**/eslint.config.*"
 ---
 
 # Contratto Frontend ↔ Backend e stack di riferimento
 
-> Versione 1.0 — ultima revisione: 2026-11-23.
+> Versione 1.4 — ultima revisione: 2026-12-14.
 > Estratto da `core.md` §1 e §2, con la stessa numerazione. Caricato sui file backend e frontend (`paths:`) nei profili standard e strutturato.
 
 ## 1. Contratto Frontend ↔ Backend (condiviso)
@@ -17,12 +27,20 @@ Queste regole valgono per entrambi i lati e non vanno reinterpretate.
 - **JSON:** `System.Text.Json` con `camelCase`; enum come stringhe.
 - **Paginazione:** query `pageNumber` (base 1), `pageSize`, `sortBy`, `sortDirection`; risposta `{ items, totalCount, pageNumber, pageSize }`.
 - **Contratto API:** lo schema OpenAPI è la fonte di verità; i client TypeScript si generano da esso.
+- **Versione nel path (MUST):** la versione dell'API si dichiara nel path (`/api/v1/...`), non in un header né in un parametro di query.
+- **Versioni attive (MUST):** al massimo due, la corrente e la precedente: prima di pubblicare la terza si dismette la più vecchia. La data di dismissione si concorda per progetto, si registra nel `CLAUDE.md` (campo «Versioni API») e va nell'header `Sunset`.
+- **Compatibilità dentro la stessa versione (MUST):** durante un rilascio un browser può avere ancora aperto il frontend precedente, quindi:
+  - si fanno solo aggiunte; ogni modifica incompatibile richiede una nuova versione;
+  - un campo nuovo in richiesta è facoltativo;
+  - il client ignora i campi che non conosce e gestisce un valore enum sconosciuto senza errori;
+  - il backend si rilascia prima del frontend.
+- **Avviso di ricarica (opzionale):** un avviso che invita a ricaricare un frontend rimasto indietro si propone solo se serve (`core.md` §6.5).
 
 ---
 
 ## 2. Stack di Riferimento
-- **Frontend:** Angular + TypeScript strict + PrimeNG (dettagli in `frontend.md`). Angular è il default, ma la tecnologia (Angular o Blazor) e l'eventuale sviluppo mobile (e con quale tecnologia) si chiedono a ogni progetto, vedi `avvio-progetto.md` §1; per Blazor e per il mobile non esistono ancora regole.
+- **Frontend:** Angular + TypeScript strict + Angular Material e CDK (dettagli in `frontend.md`). Angular è il default, ma la tecnologia (Angular o Blazor) e l'eventuale sviluppo mobile (e con quale tecnologia) si chiedono a ogni progetto, vedi `avvio-progetto.md` §1; per Blazor e per il mobile non esistono ancora regole.
 - **Backend:** .NET 10 / C# 14 + EF Core 10 (default; Dapper è l'alternativa da valutare ogni volta, non scontata) su SQL Server o PostgreSQL, da chiedere ogni volta (dettagli in `backend.md`).
-- **Test:** xUnit (backend; integration test in un progetto dedicato con database reale di prova, vedi §4 e `backend-app.md` §4.5), Vitest + Playwright (frontend); dettagli nel §4. Non usare Jest né Karma/Jasmine nei nuovi progetti.
+- **Test:** xUnit (backend; integration test in un progetto dedicato con database reale di prova, vedi `qualita.md` §4 e `backend-app.md` §4.5), Vitest + Playwright (frontend); dettagli in `qualita.md` §4. Non usare Jest né Karma/Jasmine nei nuovi progetti.
 - **Infrastruttura di riferimento:** database a scelta per progetto (SQL Server o PostgreSQL), già presente e gestito sul server (se si usa Docker, mai nel compose: `docker.md`), Redis (solo cache e solo se un L2 è stato approvato, non presunto) e RabbitMQ (solo messaggistica), questi ultimi in container.
 
