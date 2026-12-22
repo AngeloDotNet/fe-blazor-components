@@ -182,4 +182,11 @@
   <data name="EmptyDescription" xml:space="preserve"><value>The orders you create show up here.</value></data>
   <data name="EmptyAction" xml:space="preserve"><value>Create an order</value></data>
   <data name="EmptyCreated" xml:space="preserve"><value>Order created</value></data>
+
+  <data name="SearchBar" xml:space="preserve"><value>Search bar</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Fruit name</value></data>
+  <data name="SearchResult" xml:space="preserve"><value>Found: {0}</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>No results</value></data>
+  <data name="SearchNoneHint" xml:space="preserve"><value>Try another text.</value></data>
+  <data name="Fruits" xml:space="preserve"><value>Apple,Pear,Melon,Fig,Grape</value></data>
 </root>

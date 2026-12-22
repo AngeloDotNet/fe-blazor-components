@@ -214,4 +214,7 @@
   <data name="UiSidebar_Label" xml:space="preserve"><value>Navigazione principale</value></data>
   <data name="SplitButton_ToggleMenu" xml:space="preserve"><value>Altre opzioni</value></data>
   <data name="SplitButton_ToggleMenuFor" xml:space="preserve"><value>Altre opzioni per {0}</value></data>
+
+  <data name="UiSearchBar_Label" xml:space="preserve"><value>Cerca</value></data>
+  <data name="UiSearchBar_Clear" xml:space="preserve"><value>Cancella la ricerca</value></data>
 </root>

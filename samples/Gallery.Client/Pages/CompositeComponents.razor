@@ -25,10 +25,26 @@
         <p role="status" data-testid="empty-result">@_emptyResult</p>
     </section>
 
+    <section aria-labelledby="search-title">
+        <h2 id="search-title">@Texts["SearchBar"]</h2>
+
+        <UiSearchBar Placeholder="@Texts["SearchPlaceholder"]" Disabled="!RendererInfo.IsInteractive" OnSearch="Search" />
+        @if (Found.Length == 0)
+        {
+            <UiEmptyState Title="@Texts["SearchNone"]" Description="@Texts["SearchNoneHint"]" HeadingLevel="3" />
+        }
+        <p role="status" data-testid="search-result">@Texts["SearchResult", string.Join(", ", Found)]</p>
+    </section>
+
 </div>
 
 @code {
     private string? _emptyResult;
+    private string _query = string.Empty;
+
+    private string[] Found => [.. Texts["Fruits"].Value.Split(',').Where(f => f.Contains(_query, StringComparison.CurrentCultureIgnoreCase))];
+
+    private void Search(UiSearchRequest request) => _query = request.Text;
 
     private void Create() => _emptyResult = Texts["EmptyCreated"];
 }
