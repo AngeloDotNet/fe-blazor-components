@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Metadati dei pacchetti
+
+**Perché:** primo passo della pubblicazione (#64).
+
+**Cosa:** `src/Directory.Build.props` con autore, licenza, repository, etichette e simboli incorporati per i due pacchetti; un `README.md` per ciascun pacchetto.
+
+**Verifica:** `dotnet pack` e controllo del contenuto dei due pacchetti; build senza avvisi e test unitari.
+
 ### Form generato da uno schema
 
 **Perché:** quarto passo dei componenti compositi (#61).
