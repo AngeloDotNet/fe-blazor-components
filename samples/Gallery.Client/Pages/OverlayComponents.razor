@@ -1,0 +1,53 @@
+@page "/overlay"
+@using AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.Overlay
+@using Gallery.Client.Dialogs
+@inject IStringLocalizer<GalleryTexts> Texts
+@inject IUiDialogService Dialogs
+
+<PageTitle>@Texts["OverlayPage"]</PageTitle>
+
+@* Durante il prerendering i controlli sono disattivati: i clic andrebbero persi *@
+<div class="gallery">
+
+    <UiPageHeader Title="@Texts["OverlayPage"]">
+        <Actions>
+            <a href="">@Texts["BackHome"]</a>
+        </Actions>
+    </UiPageHeader>
+
+    <div class="row">
+        <UiButton Disabled="!RendererInfo.IsInteractive" OnClick="OpenDialog">@Texts["DialogOpen"]</UiButton>
+        <UiButton Disabled="!RendererInfo.IsInteractive" OnClick="() => _drawerOpen = true">@Texts["DrawerOpen"]</UiButton>
+    </div>
+
+    <p role="status" data-testid="dialog-result">@_result</p>
+    <span hidden data-testid="drawer-state">@(_drawerOpen ? "open" : "closed")</span>
+
+    <UiDrawer @bind-Open="_drawerOpen" Title="@Texts["DrawerTitle"]">
+        <ChildContent>
+            <p>@Texts["DrawerBody"]</p>
+        </ChildContent>
+        <Footer>
+            <UiButton OnClick="() => _drawerOpen = false">@Texts["DrawerDone"]</UiButton>
+        </Footer>
+    </UiDrawer>
+
+</div>
+
+@code {
+    private bool _drawerOpen;
+    private string? _result;
+
+    // Il gestore non attende il risultato: il pulsante non resta in caricamento e il focus torna a lui alla chiusura
+    private void OpenDialog() => _ = AskNameAsync();
+
+    private async Task AskNameAsync()
+    {
+        UiDialogRef<string?> dialog = await Dialogs.ShowAsync<NameDialog, string?>(Texts["DialogTitle"]);
+        UiDialogResult<string?> result = await dialog.Result;
+        _result = result.Canceled ? Texts["DialogCanceled"] : Texts["DialogSaved", result.Value!];
+        // Il risultato arriva dopo il clic: senza questa chiamata la pagina non si aggiorna
+        StateHasChanged();
+    }
+}

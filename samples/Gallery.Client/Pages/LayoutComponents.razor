@@ -1,0 +1,49 @@
+@page "/layout"
+@using AngeloDotNet.Blazor.Ui.Layout
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<PageTitle>@Texts["LayoutPage"]</PageTitle>
+
+@* Durante il prerendering i controlli sono disattivati: i clic andrebbero persi *@
+<div class="gallery">
+
+    <UiPageHeader Title="@Texts["LayoutPage"]" Subtitle="@Texts["LayoutSubtitle"]">
+        <Actions>
+            <a href="">@Texts["BackHome"]</a>
+        </Actions>
+    </UiPageHeader>
+
+    <section aria-labelledby="card-title">
+        <h2 id="card-title">@Texts["Card"]</h2>
+
+        <UiCard Title="@Texts["CardTitle"]" Subtitle="@Texts["CardSubtitle"]">
+            <ChildContent>
+                <p>@Texts["CardBody"]</p>
+                <p role="status" data-testid="card-result">@_cardResult</p>
+            </ChildContent>
+            <Footer>
+                <UiButton Disabled="!RendererInfo.IsInteractive" OnClick="Confirm">@Texts["CardConfirm"]</UiButton>
+            </Footer>
+        </UiCard>
+    </section>
+
+    <section aria-labelledby="accordion-title">
+        <h2 id="accordion-title">@Texts["Accordion"]</h2>
+
+        <UiAccordion>
+            <UiAccordionItem Title="@Texts["SectionShipping"]" Disabled="!RendererInfo.IsInteractive">
+                <p>@Texts["SectionShippingBody"]</p>
+            </UiAccordionItem>
+            <UiAccordionItem Title="@Texts["SectionPayment"]" Disabled="!RendererInfo.IsInteractive">
+                <p>@Texts["SectionPaymentBody"]</p>
+            </UiAccordionItem>
+        </UiAccordion>
+    </section>
+
+</div>
+
+@code {
+    private string? _cardResult;
+
+    private void Confirm() => _cardResult = Texts["CardConfirmed"];
+}

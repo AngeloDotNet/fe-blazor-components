@@ -1,0 +1,22 @@
+@inject GalleryRenderMode Mode
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <UiStyles />
+    <link rel="stylesheet" href="@Assets["Gallery.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="Mode.Value" />
+</head>
+
+<body>
+    <Routes @rendermode="Mode.Value" />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <UiScripts />
+</body>
+
+</html>

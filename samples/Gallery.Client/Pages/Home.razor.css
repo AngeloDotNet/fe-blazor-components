@@ -1,0 +1,45 @@
+/* Gli stili di base della libreria azzerano l'aspetto dei pulsanti: senza queste regole non si distinguono.
+   I colori vengono solo dalle variabili del tema. */
+.gallery {
+    padding: 1.5rem;
+}
+
+/* Il titolo riceve il focus dopo ogni navigazione (FocusOnNavigate), senza essere un controllo */
+h1:focus {
+    outline: none;
+}
+
+/* Lo stile di base toglie la sottolineatura: senza, il link si confonde con il testo */
+.gallery a {
+    text-decoration: underline;
+}
+
+.theme-switch {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.theme-switch button {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--mud-palette-primary);
+    border-radius: var(--mud-default-borderradius);
+    color: var(--mud-palette-primary);
+    cursor: pointer;
+}
+
+.theme-switch button[aria-pressed="true"] {
+    background-color: var(--mud-palette-primary);
+    color: var(--mud-palette-primary-text);
+    font-weight: 600;
+}
+
+.theme-switch button:focus-visible {
+    outline: 2px solid var(--mud-palette-text-primary);
+    outline-offset: 2px;
+}
+
+.theme-switch button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
