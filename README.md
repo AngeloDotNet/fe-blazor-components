@@ -65,6 +65,7 @@ La documentazione è nella [wiki](http://wiki.aepserver.it/blazor-ui/intro).
 | [Dati](http://wiki.aepserver.it/blazor-ui/componenti/dati) | `UiTable`, `UiTableColumn`, `UiPaginator`, `UiDataView`, `UiTree`, esportazione CSV |
 | [Layout](http://wiki.aepserver.it/blazor-ui/componenti/layout) | `UiCard`, `UiPageHeader`, `UiAccordion`, `UiAccordionItem` |
 | [Overlay](http://wiki.aepserver.it/blazor-ui/componenti/overlay) | `IUiDialogService`, `UiDialogContent`, `UiDrawer` |
+| [Navigazione](http://wiki.aepserver.it/blazor-ui/componenti/navigazione) | `UiMenu`, `UiContextMenu`, `UiMenuItem` |
 | [Lingue e testi](http://wiki.aepserver.it/blazor-ui/localizzazione) | italiano, inglese, sostituzione dei testi |
 | [Sviluppo in locale](http://wiki.aepserver.it/blazor-ui/sviluppo) | comandi, struttura del progetto, galleria |
 | [Changelog](CHANGELOG.md) | modifiche, giorno per giorno |

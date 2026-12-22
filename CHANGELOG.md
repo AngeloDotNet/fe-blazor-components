@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Menu e menu contestuale
+
+**Perché:** terzo passo dei componenti di overlay, navigazione e layout (#39).
+
+**Cosa:** `UiMenu`, `UiContextMenu` e `UiMenuItem` in `src/AngeloDotNet.Blazor.Ui/Navigation/`, con sottomenu, apertura da tastiera e controllo degli indirizzi (solo `http`, `https` e percorsi dell'applicazione); pagina `/navigation` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e suite nel browser su Chromium, Firefox e WebKit.
+
 ### Verifica del test della finestra di dialogo su WebKit
 
 **Perché:** un fallimento non spiegato teneva aperto il passo di dialog e pannello laterale.
