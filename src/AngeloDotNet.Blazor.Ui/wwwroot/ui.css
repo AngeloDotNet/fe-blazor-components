@@ -326,3 +326,9 @@
 .ui-tabs .mud-tab {
     text-transform: none;
 }
+
+/* I template Blazor aggiungono un contorno alle classi di validazione; i campi hanno già bordo e messaggio propri.
+   «:not(#_)» alza la specificità: vale anche se il foglio dell'applicazione è caricato dopo questo */
+:is(.ui-field, .ui-checkbox, .ui-color, .ui-date-multi, .ui-radio-group, .ui-select, .ui-slider, .ui-switch):is(.valid, .invalid):not(#_) {
+    outline: none;
+}
