@@ -189,4 +189,10 @@
   <data name="SearchNone" xml:space="preserve"><value>Nessun risultato</value></data>
   <data name="SearchNoneHint" xml:space="preserve"><value>Prova con un altro testo.</value></data>
   <data name="Fruits" xml:space="preserve"><value>Mela,Pera,Melone,Fico,Uva</value></data>
+
+  <data name="ConfirmReason" xml:space="preserve"><value>Conferma con motivo</value></data>
+  <data name="ReasonOpen" xml:space="preserve"><value>Annulla l'ordine</value></data>
+  <data name="ReasonMessage" xml:space="preserve"><value>Annullare l'ordine?</value></data>
+  <data name="ReasonGiven" xml:space="preserve"><value>Motivo: {0}</value></data>
+  <data name="ReasonNone" xml:space="preserve"><value>Operazione annullata</value></data>
 </root>

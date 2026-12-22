@@ -189,4 +189,10 @@
   <data name="SearchNone" xml:space="preserve"><value>No results</value></data>
   <data name="SearchNoneHint" xml:space="preserve"><value>Try another text.</value></data>
   <data name="Fruits" xml:space="preserve"><value>Apple,Pear,Melon,Fig,Grape</value></data>
+
+  <data name="ConfirmReason" xml:space="preserve"><value>Confirm with reason</value></data>
+  <data name="ReasonOpen" xml:space="preserve"><value>Cancel the order</value></data>
+  <data name="ReasonMessage" xml:space="preserve"><value>Cancel the order?</value></data>
+  <data name="ReasonGiven" xml:space="preserve"><value>Reason: {0}</value></data>
+  <data name="ReasonNone" xml:space="preserve"><value>Operation cancelled</value></data>
 </root>

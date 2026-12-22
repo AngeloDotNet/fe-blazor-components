@@ -217,4 +217,7 @@
 
   <data name="UiSearchBar_Label" xml:space="preserve"><value>Cerca</value></data>
   <data name="UiSearchBar_Clear" xml:space="preserve"><value>Cancella la ricerca</value></data>
+
+  <data name="UiConfirmReason_Title" xml:space="preserve"><value>Conferma</value></data>
+  <data name="UiConfirmReason_Label" xml:space="preserve"><value>Motivo</value></data>
 </root>

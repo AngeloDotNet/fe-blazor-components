@@ -52,6 +52,7 @@ internal sealed class UiDialogService(IDialogService dialogs) : IUiDialogService
         FullWidth = true,
         CloseOnEscapeKey = options.CloseOnEscape,
         BackdropClick = options.CloseOnBackdrop,
-        CloseButton = options.ShowCloseButton
+        CloseButton = options.ShowCloseButton,
+        DefaultFocus = options.FocusFirstControl ? DefaultFocus.FirstChild : null
     };
 }

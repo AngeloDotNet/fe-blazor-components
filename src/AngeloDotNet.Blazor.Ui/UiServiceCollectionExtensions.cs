@@ -1,3 +1,4 @@
+using AngeloDotNet.Blazor.Ui.Composite;
 using AngeloDotNet.Blazor.Ui.Feedback;
 using AngeloDotNet.Blazor.Ui.Localization;
 using AngeloDotNet.Blazor.Ui.Overlay;
@@ -44,6 +45,7 @@ public static class UiServiceCollectionExtensions
         services.TryAddScoped<UiConfirmService>();
         services.TryAddScoped<IUiConfirmService>(provider => provider.GetRequiredService<UiConfirmService>());
         services.TryAddScoped<IUiDialogService, UiDialogService>();
+        services.TryAddScoped<IUiConfirmReasonService, UiConfirmReasonService>();
 
         return services;
     }
