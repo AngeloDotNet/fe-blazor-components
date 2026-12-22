@@ -69,4 +69,26 @@ public sealed class CompositeTests(GalleryServers servers) : GalleryPageTest(ser
         await Expect(open).ToBeFocusedAsync();
         Assert.Empty(Problems);
     }
+
+    [Theory]
+    [InlineData("Server")]
+    [InlineData("WebAssembly")]
+    public async Task Form_from_a_schema_validates_and_binds_the_model(string renderMode)
+    {
+        IPage page = await OpenAsync(renderMode, "it-IT", ColorScheme.Light, "composite");
+        ILocator result = page.GetByTestId("form-result");
+
+        await Button(page, "Salva").ClickAsync();
+        await Expect(page.GetByText("non può essere vuoto")).ToBeVisibleAsync();
+        await page.GetByRole(AriaRole.Textbox, new() { Name = "Nome*", Exact = true }).FillAsync("Mela");
+        await page.GetByRole(AriaRole.Spinbutton, new() { Name = "Quantità", Exact = true }).FillAsync("3");
+        await page.GetByRole(AriaRole.Combobox, new() { Name = "Città", Exact = true }).SelectOptionAsync(new SelectOptionValue { Label = "Milano" });
+        await page.GetByRole(AriaRole.Checkbox, new() { Name = "Accetto" }).CheckAsync();
+        await page.GetByLabel("Allegati", new() { Exact = true }).SetInputFilesAsync(
+            new FilePayload { Name = "nota.txt", MimeType = "text/plain", Buffer = [120] });
+        await Expect(page.GetByText("nota.txt")).ToBeVisibleAsync();
+        await Button(page, "Salva").ClickAsync();
+        await Expect(result).ToHaveTextAsync("Salvato: Mela, 3, Milano, True, 1");
+        Assert.Empty(Problems);
+    }
 }
