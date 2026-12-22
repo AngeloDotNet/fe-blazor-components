@@ -1,0 +1,7 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* Con avanzamento sconosciuto il ruolo resta, ma senza valori: il lettore annuncia solo che qualcosa è in corso *@
+<div class="@RootClass" role="progressbar" aria-label="@AriaLabel"
+     aria-valuemin="@ValueMin" aria-valuemax="@ValueMax" aria-valuenow="@ValueNow">
+    <div class="ui-progress__fill" style="@FillStyle"></div>
+</div>

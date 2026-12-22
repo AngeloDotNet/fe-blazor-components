@@ -1,0 +1,53 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@inherits UiInputBase<bool>
+
+@* Checkbox nativo: l'etichetta è collegata dal browser; la descrizione di aiuto o errore è collegata con aria-describedby *@
+<div class="ui-checkbox ui-checkbox--@SizeName @CssClass">
+    <label class="ui-choice__label" for="@InputId">
+        <input id="@InputId" type="checkbox" class="ui-choice__input" checked="@CurrentValue"
+               disabled="@(Disabled || ReadOnly)" required="@Required"
+               aria-invalid="@(ErrorMessage is null ? null : "true")" aria-describedby="@DescribedBy"
+               @attributes="ForwardedAttributes" @onchange="OnChanged" @onblur="MarkBlurred" />
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</div>
+
+@code {
+    private string SizeName => Size.ToString().ToLowerInvariant();
+
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    // Un checkbox non ha un attributo readonly: la sola lettura si ottiene con disabled, e il valore resta visibile
+    private void OnChanged(ChangeEventArgs args)
+    {
+        if (!Disabled && !ReadOnly && args.Value is bool value)
+        {
+            CurrentValue = value;
+        }
+    }
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out bool result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        result = value is "true";
+        validationErrorMessage = null;
+        return true;
+    }
+}

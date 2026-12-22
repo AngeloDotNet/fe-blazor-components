@@ -1,0 +1,35 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using MudBlazor
+@inherits UiInputBase<UiDateRange?>
+
+@* Intervallo di date: il controllo è MudBlazor, incapsulato; il valore è un UiDateRange *@
+<MudDateRangePicker Label="@Label" HelperText="@Hint"
+                    DateRange="@ToMudRange(CurrentValue)" DateRangeChanged="OnRangeChanged"
+                    Error="@(ErrorMessage is not null)" ErrorText="@ErrorMessage"
+                    Disabled="@(Disabled || ReadOnly)" Required="@Required" Variant="Variant.Outlined"
+                    Class="@FieldClass" Style="@Attribute("style")" />
+
+@code {
+    // Classi del campo: la classe della libreria sta sul campo, quella dell'app si somma
+    private string FieldClass => $"ui-field ui-date ui-date-range {CssClass}".TrimEnd();
+
+    // Traduce l'intervallo della libreria in quello del controllo sottostante
+    private static DateRange? ToMudRange(UiDateRange? range) =>
+        range is null ? null : new DateRange(UiDateValues.ToDateTime(range.Start), UiDateValues.ToDateTime(range.End));
+
+    private void OnRangeChanged(DateRange? range) =>
+        CurrentValue = range is null
+            ? null
+            : new UiDateRange(UiDateValues.FromDateTime(range.Start), UiDateValues.FromDateTime(range.End));
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out UiDateRange? result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // Il valore arriva dal selettore, non dal testo digitato
+        result = null;
+        validationErrorMessage = null;
+        return true;
+    }
+}

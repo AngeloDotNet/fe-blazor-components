@@ -1,0 +1,16 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* Segnaposto di caricamento: l'annuncio è sul contenitore, le forme sono nascoste ai lettori di schermo *@
+<div class="@RootClass" role="status" aria-label="@LoadingText">
+    @if (Shape == UiSkeletonShape.Line)
+    {
+        @for (int i = 0; i < LineCount; i++)
+        {
+            <span class="ui-skeleton__shape" aria-hidden="true"></span>
+        }
+    }
+    else
+    {
+        <span class="ui-skeleton__shape" aria-hidden="true"></span>
+    }
+</div>

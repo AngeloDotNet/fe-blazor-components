@@ -1,0 +1,16 @@
+@namespace AngeloDotNet.Blazor.Ui
+@*
+    Fogli di stile richiesti dalla libreria, e colori giusti prima che la pagina diventi interattiva.
+    Assets applica il nome con impronta quando l'applicazione usa MapStaticAssets; altrimenti restituisce
+    il percorso invariato. Lo script è esterno, compatibile con una CSP senza script in linea; l'errore
+    BL9992 non si applica, perché la pagina ospite non si aggiorna.
+*@
+<link rel="stylesheet" href="@Assets["_content/MudBlazor/MudBlazor.min.css"]" />
+<link rel="stylesheet" href="@Assets["_content/AngeloDotNet.Blazor.Ui/ui.css"]" />
+@if (BootEnabled)
+{
+    @BootStyles(false)
+    @BootStyles(true)
+    <script src="@Assets["_content/AngeloDotNet.Blazor.Ui/ui-theme-boot.js"]"
+            data-mode="@Name(Mode)" data-default="@Name(_options!.DefaultMode)" suppress-error="BL9992"></script>
+}

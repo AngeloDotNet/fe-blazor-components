@@ -1,0 +1,83 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using System.Globalization
+@typeparam TValue
+@inherits UiInputBase<IReadOnlyList<TValue>>
+
+@* Selezione multipla nativa: con Ctrl o Maiusc si sceglie più di un'opzione, dalla tastiera come con il mouse *@
+<div class="ui-select ui-multi-select @CssClass">
+    <label class="ui-choice__label ui-select__label" for="@InputId">
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    <select id="@InputId" multiple class="ui-select__input ui-multi-select__input" size="@Math.Max(2, VisibleRows)"
+            disabled="@(Disabled || ReadOnly)" required="@Required"
+            aria-invalid="@(ErrorMessage is null ? null : "true")" aria-describedby="@DescribedBy"
+            @attributes="ForwardedAttributes" @onchange="OnChanged" @onblur="MarkBlurred">
+        @for (int index = 0; index < Options.Count; index++)
+        {
+            <option value="@index.ToString(CultureInfo.InvariantCulture)" selected="@IsSelected(Options[index])">@Options[index].Label</option>
+        }
+    </select>
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</div>
+
+@code {
+    /// <summary>Opzioni, nell'ordine di visualizzazione.</summary>
+    [Parameter]
+    [EditorRequired]
+    public IReadOnlyList<UiOption<TValue>> Options { get; set; } = [];
+
+    /// <summary>Numero di opzioni visibili senza scorrere; sotto il minimo di 2 si usa 2.</summary>
+    [Parameter]
+    public int VisibleRows { get; set; } = 4;
+
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    private bool IsSelected(UiOption<TValue> option) =>
+        CurrentValue is not null && CurrentValue.Contains(option.Value);
+
+    // Il browser invia gli indici delle opzioni scelte: li traduce nei valori, nell'ordine delle opzioni
+    private void OnChanged(ChangeEventArgs args)
+    {
+        if (Disabled || ReadOnly || args.Value is not IEnumerable<string> indexes || args.Value is string)
+        {
+            return;
+        }
+
+        List<TValue> chosen = [];
+        foreach (string text in indexes)
+        {
+            if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int index)
+                && index >= 0 && index < Options.Count)
+            {
+                chosen.Add(Options[index].Value);
+            }
+        }
+
+        CurrentValue = chosen;
+    }
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out IReadOnlyList<TValue> result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // La selezione multipla non legge testo: i valori arrivano dalle opzioni
+        result = [];
+        validationErrorMessage = null;
+        return true;
+    }
+}

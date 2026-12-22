@@ -1,0 +1,74 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using System.Globalization
+@using Microsoft.AspNetCore.Components
+@typeparam TValue
+@inherits UiInputBase<TValue>
+@inject ILocalizationInterceptor Interceptor
+
+@* Gruppo di opzioni: fieldset con legend, un radio nativo per opzione. Ogni opzione ha il suo id, quindi etichette uguali restano distinte *@
+<fieldset class="ui-radio-group @CssClass" disabled="@Disabled" aria-invalid="@(ErrorMessage is null ? null : "true")"
+          aria-describedby="@DescribedBy" @attributes="ForwardedAttributes" @onfocusout="MarkBlurred">
+    <legend class="ui-radio-group__legend">@Label@if (Required)
+        {
+            <span aria-hidden="true"> *</span>
+        }</legend>
+    @for (int index = 0; index < Options.Count; index++)
+    {
+        UiOption<TValue> option = Options[index];
+        string optionId = $"{InputId}-{index}";
+        <label class="ui-choice__label" for="@optionId">
+            <input id="@optionId" type="radio" name="@InputId" value="@index" class="ui-choice__input ui-radio-group__input"
+                   checked="@IsSelected(option)"
+                   disabled="@(Disabled || ReadOnly)" required="@Required" @onchange="() => Select(option.Value)" />
+            <span class="ui-choice__text">@option.Label</span>
+        </label>
+    }
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</fieldset>
+
+@code {
+    /// <summary>Opzioni del gruppo, nell'ordine di visualizzazione.</summary>
+    [Parameter]
+    [EditorRequired]
+    public IReadOnlyList<UiOption<TValue>> Options { get; set; } = [];
+
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    private bool IsSelected(UiOption<TValue> option) => EqualityComparer<TValue>.Default.Equals(CurrentValue, option.Value);
+
+    private void Select(TValue value)
+    {
+        if (!Disabled && !ReadOnly)
+        {
+            CurrentValue = value;
+        }
+    }
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out TValue result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        if (BindConverter.TryConvertTo(value, CultureInfo.InvariantCulture, out TValue? parsed))
+        {
+            result = parsed!;
+            validationErrorMessage = null;
+            return true;
+        }
+
+        result = default!;
+        validationErrorMessage = Interceptor.Handle("Converter_InvalidChoice").Value;
+        return false;
+    }
+}

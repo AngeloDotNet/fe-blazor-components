@@ -1,0 +1,87 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using System.Threading
+@using MudBlazor
+@typeparam TValue
+@inherits UiInputBase<TValue>
+
+@* Campo di ricerca con elenco: il controllo è MudBlazor, incapsulato; la ricerca è dell'applicazione *@
+<MudAutocomplete T="UiOption<TValue>" Label="@Label" Placeholder="@Placeholder" HelperText="@Hint"
+                 Value="_selected" ValueChanged="OnSelected" SearchFunc="SearchAsync"
+                 ToStringFunc="OptionText" Error="@(ErrorMessage is not null)" ErrorText="@ErrorMessage"
+                 Disabled="@(Disabled || ReadOnly)" Required="@Required" Variant="Variant.Outlined"
+                 CoerceValue="false" ResetValueOnEmptyText="@(!RequireSelection)"
+                 Class="@FieldClass" Style="@Attribute("style")" />
+
+@code {
+    private UiOption<TValue>? _selected;
+
+    // Classi del campo: la classe della libreria sta sul campo, quella dell'app si somma
+    private string FieldClass => $"ui-field ui-autocomplete {CssClass}".TrimEnd();
+
+    /// <summary>
+    /// Ricerca delle voci per il testo digitato. Riceve un <see cref="CancellationToken"/> annullato alla digitazione successiva.
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public Func<string, CancellationToken, Task<IReadOnlyList<UiOption<TValue>>>> Search { get; set; } = null!;
+
+    /// <summary>Testo di esempio mostrato nel campo vuoto.</summary>
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    /// <summary>
+    /// Con <c>true</c> il valore cambia solo scegliendo una voce; con <c>false</c> svuotare il testo azzera il valore.
+    /// </summary>
+    [Parameter]
+    public bool RequireSelection { get; set; } = true;
+
+    /// <summary>
+    /// Voce corrispondente al valore iniziale: serve per mostrarne il testo, perché l'etichetta non si ricava dal solo valore.
+    /// </summary>
+    [Parameter]
+    public UiOption<TValue>? InitialOption { get; set; }
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        // Se il valore cambia dall'esterno, la voce mostrata deve corrispondergli
+        if (_selected is not null && !EqualityComparer<TValue>.Default.Equals(_selected.Value, CurrentValue))
+        {
+            _selected = null;
+        }
+
+        if (_selected is null && InitialOption is { } initial
+            && EqualityComparer<TValue>.Default.Equals(initial.Value, CurrentValue))
+        {
+            _selected = initial;
+        }
+    }
+
+    // Testo della voce nell'elenco e nel campo
+    private static string OptionText(UiOption<TValue>? option) => option?.Label ?? string.Empty;
+
+    private async Task<IEnumerable<UiOption<TValue>>> SearchAsync(string? text, CancellationToken token)
+    {
+        IReadOnlyList<UiOption<TValue>> found = await Search(text ?? string.Empty, token);
+        return found;
+    }
+
+    private void OnSelected(UiOption<TValue>? option)
+    {
+        _selected = option;
+        CurrentValue = option is null ? default! : option.Value;
+    }
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out TValue result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // Il valore arriva dalle voci scelte, non dal testo digitato
+        result = default!;
+        validationErrorMessage = null;
+        return true;
+    }
+}

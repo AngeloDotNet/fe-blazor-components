@@ -1,0 +1,17 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* Ogni notifica è un messaggio con il suo pulsante di chiusura; il ruolo del messaggio dice come viene annunciata *@
+<div class="ui-notifications">
+    @foreach (UiNotification notification in _notifications)
+    {
+        <div class="ui-notifications__item" @key="notification.Id">
+            <div class="ui-notifications__message">
+                <UiMessage Severity="notification.Severity">@notification.Message</UiMessage>
+            </div>
+            <button type="button" class="ui-notifications__close" aria-label="@CloseLabel"
+                    @onclick="() => Close(notification.Id)">
+                <MudIcon Icon="@CloseIcon" aria-hidden="true" />
+            </button>
+        </div>
+    }
+</div>

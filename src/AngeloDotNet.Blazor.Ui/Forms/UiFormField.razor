@@ -1,0 +1,16 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+
+<div class="@RootClass" @attributes="ForwardedAttributes">
+    <div class="ui-form-field__label" id="@LabelId">@Label</div>
+    <div class="ui-form-field__control" role="group" aria-labelledby="@LabelId" aria-describedby="@DescribedBy">
+        @ChildContent
+    </div>
+    @if (!string.IsNullOrEmpty(Error))
+    {
+        <div class="ui-form-field__error" id="@ErrorId">@Error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div class="ui-form-field__hint" id="@HintId">@Hint</div>
+    }
+</div>

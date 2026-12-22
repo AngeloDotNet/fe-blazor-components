@@ -1,0 +1,5 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* La finestra è di MudBlazor: il focus resta nella finestra e Esc annulla. Richiede UiProviders nel layout *@
+<MudMessageBox @ref="_box" Title="@_request?.Title" Message="@_request?.Message"
+               YesText="@_request?.ConfirmText" CancelText="@_request?.CancelText" />

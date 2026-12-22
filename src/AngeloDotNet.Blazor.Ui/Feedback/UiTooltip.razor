@@ -1,0 +1,9 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* Il testo resta nel DOM anche quando è nascosto: il controllo figlio lo legge tramite aria-describedby (vedi DescriptionCascadeName) *@
+<span class="ui-tooltip" @onmouseenter="Show" @onmouseleave="Hide" @onfocusin="Show" @onfocusout="Hide" @onkeydown="OnKeyDown">
+    <span class="ui-tooltip__anchor">
+        <CascadingValue Name="@DescriptionCascadeName" Value="@_textId" IsFixed="true">@ChildContent</CascadingValue>
+    </span>
+    <span id="@_textId" role="tooltip" class="ui-tooltip__text" hidden="@(!_open)">@Text</span>
+</span>

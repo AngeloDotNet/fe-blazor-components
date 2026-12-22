@@ -1,0 +1,53 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@inherits UiInputBase<bool>
+
+@* Interruttore: un checkbox nativo con ruolo switch, così i lettori di schermo annunciano lo stato come interruttore *@
+<div class="ui-switch ui-switch--@SizeName @CssClass">
+    <label class="ui-choice__label" for="@InputId">
+        <input id="@InputId" type="checkbox" role="switch" class="ui-choice__input ui-switch__input" checked="@CurrentValue"
+               disabled="@(Disabled || ReadOnly)" required="@Required"
+               aria-invalid="@(ErrorMessage is null ? null : "true")" aria-describedby="@DescribedBy"
+               @attributes="ForwardedAttributes" @onchange="OnChanged" @onblur="MarkBlurred" />
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</div>
+
+@code {
+    private string SizeName => Size.ToString().ToLowerInvariant();
+
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    // Come il checkbox: la sola lettura si ottiene con disabled, e lo stato resta visibile
+    private void OnChanged(ChangeEventArgs args)
+    {
+        if (!Disabled && !ReadOnly && args.Value is bool value)
+        {
+            CurrentValue = value;
+        }
+    }
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out bool result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        result = value is "true";
+        validationErrorMessage = null;
+        return true;
+    }
+}

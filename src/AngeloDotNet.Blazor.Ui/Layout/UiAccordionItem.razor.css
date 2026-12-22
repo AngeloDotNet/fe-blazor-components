@@ -1,0 +1,42 @@
+/* Colori solo dal tema */
+
+.ui-accordion__item {
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: var(--mud-default-borderradius);
+    margin-bottom: 0.5rem;
+    background-color: var(--mud-palette-surface);
+}
+
+.ui-accordion__item ::deep .ui-accordion__heading {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.ui-accordion__item ::deep .ui-accordion__button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.ui-accordion__item ::deep .ui-accordion__button:focus-visible {
+    outline: 2px solid var(--mud-palette-primary);
+    outline-offset: -2px;
+}
+
+.ui-accordion__item ::deep .ui-accordion__button:disabled {
+    cursor: default;
+    color: var(--mud-palette-text-disabled);
+}
+
+.ui-accordion__panel {
+    padding: 0 1rem 1rem;
+    overflow-wrap: anywhere;
+}

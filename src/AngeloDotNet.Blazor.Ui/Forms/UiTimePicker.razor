@@ -1,0 +1,28 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using MudBlazor
+@inherits UiInputBase<TimeOnly?>
+
+@* Ora: il controllo è MudBlazor, incapsulato; il valore è una TimeOnly *@
+<MudTimePicker Label="@Label" HelperText="@Hint"
+               Time="@UiDateValues.ToTimeSpan(CurrentValue)" TimeChanged="OnTimeChanged"
+               Error="@(ErrorMessage is not null)" ErrorText="@ErrorMessage"
+               Disabled="@(Disabled || ReadOnly)" Required="@Required" Variant="Variant.Outlined"
+               Class="@FieldClass" Style="@Attribute("style")" />
+
+@code {
+    // Classi del campo: la classe della libreria sta sul campo, quella dell'app si somma
+    private string FieldClass => $"ui-field ui-time {CssClass}".TrimEnd();
+
+    private void OnTimeChanged(TimeSpan? value) => CurrentValue = UiDateValues.FromTimeSpan(value);
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out TimeOnly? result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // Il valore arriva dal selettore, non dal testo digitato
+        result = null;
+        validationErrorMessage = null;
+        return true;
+    }
+}
