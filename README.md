@@ -9,7 +9,7 @@ Libreria Blazor di componenti astratti, con MudBlazor come libreria UI di parten
 ![Licenza MIT](https://img.shields.io/badge/licenza-MIT-green)
 ![.NET 10](https://img.shields.io/badge/.NET-10-blue)
 
-> **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), oltre ai primi componenti di layout (riquadro, intestazione di pagina, sezioni richiudibili), dialog e pannello laterale. Nessun pacchetto è stato pubblicato. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. Il modello Auto non è ancora coperto dalla suite nel browser.
+> **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), i componenti dati, di layout, overlay e navigazione e quelli compositi. I pacchetti si creano, ma nessuno è stato ancora pubblicato. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. Il modello Auto non è ancora coperto dalla suite nel browser.
 
 ## Obiettivo
 
@@ -49,6 +49,10 @@ Poi si apre `http://localhost:5080`.
 <img src="docs/images/galleria.png" alt="La galleria avviata in modalità Server: titolo e pulsanti Sistema, Chiaro e Scuro per scegliere il tema" width="480">
 
 *La galleria permette di provare il tema e, nella pagina «Componenti», quelli realizzati finora.*
+
+## Installazione
+
+Dopo la pubblicazione i pacchetti si installano dal feed privato in un'applicazione `net10.0`: configurazione del feed, servizi e file statici sono in [Installazione e configurazione](http://wiki.aepserver.it/blazor-ui/installazione).
 
 ## Documentazione
 

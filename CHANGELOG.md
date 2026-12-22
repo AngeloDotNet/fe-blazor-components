@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Documentazione di installazione
+
+**Perché:** passo della pubblicazione (#67).
+
+**Cosa:** sezione «Installazione» e stato aggiornato in `README.md`; nella wiki, feed privato e file statici della WebAssembly autonoma.
+
+**Verifica:** `typecheck` e `build` della wiki.
+
 ### Contorno di validazione dei template
 
 **Perché:** la prova dei pacchetti da applicazioni esterne (#65) ha mostrato che l'`app.css` dei template Blazor aggiunge un contorno verde o rosso ai campi, sopra il bordo che hanno già.
