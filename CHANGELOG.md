@@ -4,6 +4,21 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Rilascio 0.1.2
+
+**Aggiunto:**
+- Un’icona per ciascuno dei due pacchetti NuGet.
+
+### Icone dei pacchetti
+
+**Perché:** i due pacchetti non avevano un'immagine e nell'elenco del feed non si distinguevano.
+
+**Cosa:** un'icona per pacchetto (sigla `UI` e sigla `FV` con spunta di validazione) in `docs/images/`, PNG 128×128 con il sorgente SVG; `PackageIcon` in `src/Directory.Build.props`.
+
+**Verifica:** `dotnet pack` dei due progetti, con l'icona giusta dentro ciascun pacchetto.
+
+**Note:** si vede dalla prossima versione pubblicata; la 0.1.1 resta senza.
+
 ### Rilascio 0.1.1
 
 È la prima versione pubblicata: la 0.1.0 non è arrivata sul feed e ne contiene le stesse funzioni.
