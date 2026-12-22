@@ -1,0 +1,11 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* Il cerchio è disegnato con un percorso di lunghezza 100: l'arco è la percentuale del valore *@
+<div class="@RootClass" role="progressbar" aria-label="@AriaLabel"
+     aria-valuemin="@ValueMin" aria-valuemax="@ValueMax" aria-valuenow="@ValueNow">
+    <svg class="ui-progress-circular__svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+        <circle class="ui-progress-circular__track" cx="18" cy="18" r="15.9155" pathLength="100" />
+        <circle class="ui-progress-circular__arc" cx="18" cy="18" r="15.9155" pathLength="100"
+                stroke-dasharray="@DashArray" />
+    </svg>
+</div>

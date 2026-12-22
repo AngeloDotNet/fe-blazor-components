@@ -1,0 +1,11 @@
+@namespace AngeloDotNet.Blazor.Ui
+
+@*
+    L'ascolto del dispositivo di MudThemeProvider è disattivato: inizia quando la pagina è già interattiva
+    (un cambio nel frattempo andrebbe perso) e sovrascriverebbe una scelta esplicita di tema.
+    Lo gestisce la libreria con DeviceThemeWatcher.
+*@
+<MudThemeProvider Theme="_theme" IsDarkMode="IsDarkMode" ObserveSystemDarkModeChange="false" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />

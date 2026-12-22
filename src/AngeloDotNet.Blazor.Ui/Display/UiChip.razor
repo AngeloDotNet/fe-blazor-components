@@ -1,0 +1,15 @@
+@namespace AngeloDotNet.Blazor.Ui.Display
+
+<span class="ui-chip">
+    @if (!string.IsNullOrEmpty(Icon))
+    {
+        <MudIcon Icon="@Icon" Size="MudBlazor.Size.Small" aria-hidden="true" />
+    }
+    <span class="ui-chip__label">@ChildContent</span>
+    @if (Closable)
+    {
+        <button type="button" class="ui-chip__close" aria-label="@RemoveLabel" @onclick="() => OnClose.InvokeAsync()">
+            <MudIcon Icon="@CloseIcon" Size="MudBlazor.Size.Small" aria-hidden="true" />
+        </button>
+    }
+</span>

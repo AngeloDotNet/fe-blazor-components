@@ -1,0 +1,75 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using System.Globalization
+@using MudBlazor
+@inherits UiInputBase<double>
+@inject ILocalizationInterceptor Interceptor
+
+@* Cursore nativo: tastiera e lettori di schermo dal browser; il valore è mostrato accanto, con output *@
+<div class="ui-slider ui-slider--@SizeName @CssClass">
+    <label class="ui-choice__label" for="@InputId">
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    <div class="ui-slider__row">
+        <input id="@InputId" type="range" class="ui-slider__input"
+               min="@Min.ToString(CultureInfo.InvariantCulture)" max="@Max.ToString(CultureInfo.InvariantCulture)"
+               step="@Step.ToString(CultureInfo.InvariantCulture)" value="@CurrentValueAsString"
+               disabled="@(Disabled || ReadOnly)" aria-required="@(Required ? "true" : null)"
+               aria-invalid="@(ErrorMessage is null ? null : "true")" aria-describedby="@DescribedBy"
+               @attributes="ForwardedAttributes" @oninput="OnInput" @onblur="MarkBlurred" />
+        <output for="@InputId" class="ui-slider__value">@CurrentValue.ToString(CultureInfo.CurrentCulture)</output>
+    </div>
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</div>
+
+@code {
+    /// <summary>Valore minimo del cursore.</summary>
+    [Parameter]
+    public double Min { get; set; }
+
+    /// <summary>Valore massimo del cursore.</summary>
+    [Parameter]
+    public double Max { get; set; } = 100;
+
+    /// <summary>Passo di spostamento del cursore, con le frecce e con il mouse.</summary>
+    [Parameter]
+    public double Step { get; set; } = 1;
+
+    private string SizeName => Size.ToString().ToLowerInvariant();
+
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    // Il valore cambia mentre il cursore si sposta, non solo al rilascio
+    private void OnInput(ChangeEventArgs args) => CurrentValueAsString = args.Value?.ToString();
+
+    /// <inheritdoc />
+    protected override string? FormatValueAsString(double value) => value.ToString(CultureInfo.InvariantCulture);
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out double result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out result))
+        {
+            validationErrorMessage = null;
+            return true;
+        }
+
+        validationErrorMessage = Interceptor.Handle("Converter_InvalidNumber").Value;
+        return false;
+    }
+}

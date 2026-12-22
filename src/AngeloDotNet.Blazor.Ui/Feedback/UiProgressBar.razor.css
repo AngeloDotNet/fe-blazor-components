@@ -1,0 +1,42 @@
+/* Colori solo dal tema: nessun valore scritto qui */
+
+.ui-progress {
+    position: relative;
+    width: 100%;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: var(--mud-default-borderradius);
+    background-color: var(--mud-palette-action-disabled-background);
+}
+
+.ui-progress__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--mud-palette-primary);
+}
+
+/* Avanzamento indeterminato: un segmento che scorre; fermo a destra con movimento ridotto */
+.ui-progress--indeterminate .ui-progress__fill {
+    width: 30%;
+    transform: translateX(120%);
+    animation: ui-progress-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes ui-progress-slide {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(333%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-progress--indeterminate .ui-progress__fill {
+        animation: none;
+    }
+}

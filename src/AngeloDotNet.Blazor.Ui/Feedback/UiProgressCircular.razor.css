@@ -1,0 +1,49 @@
+/* Colori solo dal tema: nessun valore scritto qui */
+
+.ui-progress-circular {
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Il disegno parte dall'alto: il cerchio è ruotato di 90 gradi indietro */
+.ui-progress-circular__svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ui-progress-circular__track,
+.ui-progress-circular__arc {
+    fill: none;
+    stroke-width: 3;
+}
+
+.ui-progress-circular__track {
+    stroke: var(--mud-palette-action-disabled-background);
+}
+
+.ui-progress-circular__arc {
+    stroke: var(--mud-palette-primary);
+    stroke-linecap: round;
+}
+
+.ui-progress-circular--indeterminate .ui-progress-circular__svg {
+    animation: ui-progress-circular-spin 1s linear infinite;
+}
+
+@keyframes ui-progress-circular-spin {
+    from {
+        transform: rotate(-90deg);
+    }
+
+    to {
+        transform: rotate(270deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-progress-circular--indeterminate .ui-progress-circular__svg {
+        animation: none;
+    }
+}

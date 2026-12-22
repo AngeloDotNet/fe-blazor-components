@@ -1,0 +1,42 @@
+@page "/"
+@implements IDisposable
+@inject IUiThemeService ThemeService
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<PageTitle>@Texts["Title"]</PageTitle>
+
+<div class="gallery">
+
+<h1>@Texts["Title"]</h1>
+
+@* Durante il prerendering i pulsanti sono disattivati: non risponderebbero ancora ai clic *@
+<div class="theme-switch" role="group" aria-label="@Texts["Theme"]">
+    @foreach (UiThemeMode mode in Enum.GetValues<UiThemeMode>())
+    {
+        <button type="button" @key="mode" disabled="@(!RendererInfo.IsInteractive)"
+                aria-pressed="@(ThemeService.Mode == mode ? "true" : "false")"
+                @onclick="() => SelectAsync(mode)">
+            @Texts[$"Theme_{mode}"]
+        </button>
+    }
+</div>
+
+<p><a href="components">@Texts["Components"]</a></p>
+<p><a href="layout">@Texts["LayoutPage"]</a></p>
+<p><a href="overlay">@Texts["OverlayPage"]</a></p>
+
+<p>@Texts["RunningOn"] <span data-testid="platform">@RendererInfo.Name</span></p>
+
+</div>
+
+@code {
+    /// <inheritdoc />
+    protected override void OnInitialized() => ThemeService.ModeChanged += OnModeChanged;
+
+    /// <inheritdoc />
+    public void Dispose() => ThemeService.ModeChanged -= OnModeChanged;
+
+    private Task SelectAsync(UiThemeMode mode) => ThemeService.SetModeAsync(mode).AsTask();
+
+    private void OnModeChanged() => _ = InvokeAsync(StateHasChanged);
+}

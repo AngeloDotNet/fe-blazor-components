@@ -1,0 +1,36 @@
+/* Colori solo dal tema */
+
+.ui-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.ui-page-header__titles {
+    min-width: 0;
+}
+
+.ui-page-header ::deep .ui-page-header__title {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* Il titolo riceve il focus dopo la navigazione, senza essere un controllo */
+.ui-page-header ::deep .ui-page-header__title:focus {
+    outline: none;
+}
+
+.ui-page-header__subtitle {
+    margin: 0;
+    color: var(--mud-palette-text-secondary);
+}
+
+.ui-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

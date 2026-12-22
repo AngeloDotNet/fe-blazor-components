@@ -1,0 +1,7 @@
+@namespace AngeloDotNet.Blazor.Ui
+@*
+    Script richiesti dalla libreria, da inserire nella pagina ospite, che è resa solo sul server.
+    L'errore BL9992 avvisa che uno script in un componente non viene rieseguito a ogni aggiornamento:
+    qui non serve, perché la pagina ospite non si aggiorna.
+*@
+<script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]" suppress-error="BL9992"></script>

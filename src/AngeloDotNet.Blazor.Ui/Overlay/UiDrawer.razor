@@ -1,0 +1,13 @@
+@namespace AngeloDotNet.Blazor.Ui.Overlay
+
+@* Un dialog ancorato al lato: focus trattenuto nel pannello, Esc e sfondo lo chiudono. Richiede UiProviders *@
+<MudDialog Visible="_open" VisibleChanged="OnVisibleChangedAsync" Options="DialogOptions"
+           Class="@($"ui-drawer ui-drawer--{Position.ToString().ToLowerInvariant()}")">
+    <TitleContent>
+        <h2 class="ui-drawer__title">@Title</h2>
+    </TitleContent>
+    <DialogContent>
+        <div class="ui-drawer__body">@ChildContent</div>
+    </DialogContent>
+    <DialogActions>@Footer</DialogActions>
+</MudDialog>

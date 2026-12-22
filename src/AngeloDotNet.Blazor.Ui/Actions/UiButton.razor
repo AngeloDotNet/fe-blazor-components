@@ -1,0 +1,23 @@
+@namespace AngeloDotNet.Blazor.Ui.Actions
+
+<MudButton UserAttributes="ForwardedAttributes"
+           Class="@Attribute("class")"
+           Style="@Attribute("style")"
+           Variant="ButtonVariant"
+           Color="ButtonColor"
+           Size="ButtonSize"
+           ButtonType="NativeType"
+           FullWidth="FullWidth"
+           Disabled="@(Disabled || IsLoading)"
+           StartIcon="@(!IsLoading && IconPosition == UiIconPosition.Start ? Icon : null)"
+           EndIcon="@(!IsLoading && IconPosition == UiIconPosition.End ? Icon : null)"
+           OnClick="HandleClickAsync">
+    @if (IsLoading)
+    {
+        @* L'indicatore è decorativo: lo stato è comunicato da aria-busy e il nome del pulsante non cambia *@
+        <span aria-hidden="true">
+            <MudProgressCircular Indeterminate="true" Size="MudBlazor.Size.Small" Color="Color.Inherit" Class="mr-2" />
+        </span>
+    }
+    @ChildContent
+</MudButton>

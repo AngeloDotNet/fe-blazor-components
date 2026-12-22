@@ -1,0 +1,10 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+@* Il numero resta nel testo: un lettore di schermo lo annuncia come parte del contenuto *@
+<span class="@HostClass">
+    @ChildContent
+    @if (ShowBadge)
+    {
+        <span class="ui-badge">@Display</span>
+    }
+</span>

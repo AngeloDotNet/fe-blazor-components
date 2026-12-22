@@ -1,0 +1,79 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using System.Globalization
+@using System.Linq
+@using AngeloDotNet.Blazor.Ui.Display
+@using MudBlazor
+@inherits UiInputBase<IReadOnlyList<DateOnly>>
+@inject ILocalizationInterceptor Interceptor
+
+@* Più date: il selettore aggiunge una data per volta; ogni data scelta è un chip rimovibile *@
+<div class="ui-date-multi @CssClass">
+    <MudDatePicker Label="@Label" Placeholder="@Placeholder" HelperText="@Hint"
+                   Date="_pending" DateChanged="OnDatePicked"
+                   Error="@(ErrorMessage is not null)" ErrorText="@ErrorMessage"
+                   Disabled="@(Disabled || ReadOnly)" Required="@Required" Variant="Variant.Outlined"
+                   Class="ui-field ui-date" Style="@Attribute("style")" />
+
+    @if (Dates.Count > 0)
+    {
+        <ul class="ui-date-list" aria-label="@Label">
+            @foreach (DateOnly day in Dates)
+            {
+                <li>
+                    <UiChip Closable="true" CloseLabel="@RemoveLabelFor(day)" OnClose="() => Remove(day)">@Format(day)</UiChip>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    // Nessuna data: valore predefinito della lista, condiviso perché non cambia
+    private static readonly DateOnly[] NoDates = [];
+
+    // Il selettore torna vuoto a ogni scelta, così la data successiva si aggiunge senza confusione
+    private DateTime? _pending;
+
+    /// <summary>Testo di esempio mostrato nel selettore vuoto.</summary>
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    // Date scelte: lista vuota se il valore non è impostato
+    private IReadOnlyList<DateOnly> Dates => CurrentValue ?? NoDates;
+
+    private void OnDatePicked(DateTime? picked)
+    {
+        _pending = null;
+        if (picked is null)
+        {
+            return;
+        }
+
+        DateOnly day = DateOnly.FromDateTime(picked.Value);
+        if (Dates.Contains(day))
+        {
+            return;
+        }
+
+        // Ordinate per data, senza duplicati
+        CurrentValue = Dates.Append(day).Order().ToList();
+    }
+
+    private void Remove(DateOnly day) => CurrentValue = Dates.Where(d => d != day).ToList();
+
+    // Il nome del pulsante di rimozione include la data, perché i chip hanno tutti lo stesso comando
+    private string RemoveLabelFor(DateOnly day) => $"{Interceptor.Handle("Chip_Remove").Value} {Format(day)}";
+
+    private static string Format(DateOnly day) => day.ToString("d", CultureInfo.CurrentCulture);
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out IReadOnlyList<DateOnly> result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // Le date arrivano dal selettore, non dal testo digitato
+        result = NoDates;
+        validationErrorMessage = null;
+        return true;
+    }
+}

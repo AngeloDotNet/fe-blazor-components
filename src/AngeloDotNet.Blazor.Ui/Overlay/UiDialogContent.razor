@@ -1,0 +1,19 @@
+@namespace AngeloDotNet.Blazor.Ui.Overlay
+
+<div class="ui-dialog-content">
+    <div class="ui-dialog-content__body">@ChildContent</div>
+    @if (Footer is not null)
+    {
+        <div class="ui-dialog-content__footer">@Footer</div>
+    }
+</div>
+
+@code {
+    /// <summary>Corpo della finestra.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Piè della finestra, per esempio con i pulsanti.</summary>
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+}

@@ -1,0 +1,76 @@
+@namespace AngeloDotNet.Blazor.Ui.Data
+@typeparam TItem
+@using MudBlazor
+@using AngeloDotNet.Blazor.Ui.Actions
+
+@* Le colonne sono figlie: si registrano nella tabella tramite il valore in cascata *@
+<CascadingValue Value="this" IsFixed="true">
+    @ChildContent
+</CascadingValue>
+
+<div class="ui-table">
+    <div class="ui-table__toolbar">
+        <label class="ui-table__filter">
+            <span>@Interceptor.Handle("UiTable_Filter").Value</span>
+            <input type="search" @oninput="OnFilterInputAsync" />
+        </label>
+        @if (CanExport)
+        {
+            <UiButton Variant="UiVariant.Secondary" Size="UiSize.Small" Disabled="_loading" OnClick="ExportAsync">@Interceptor.Handle("UiTable_Export").Value</UiButton>
+        }
+    </div>
+
+    <MudTable T="TItem" Items="_pageItems" Dense="true" Hover="true" Elevation="0"
+              OnRowClick="OnRowClickAsync">
+        <HeaderContent>
+            @if (SelectionMode == UiSelectionMode.Multiple)
+            {
+                <MudTh>
+                    <input type="checkbox" checked="@AllPageSelected"
+                           aria-label="@Interceptor.Handle("UiTable_SelectAll").Value"
+                           @onchange="@(args => TogglePageAsync(IsChecked(args)))" />
+                </MudTh>
+            }
+            @foreach (UiTableColumn<TItem> column in _columns)
+            {
+                <MudTh>
+                    @if (column.Sortable)
+                    {
+                        <button type="button" class="ui-table__sort" @onclick="@(() => ToggleSortAsync(column))"
+                                aria-label="@SortLabel(column)">@column.Header</button>
+                    }
+                    else
+                    {
+                        @column.Header
+                    }
+                </MudTh>
+            }
+        </HeaderContent>
+        <RowTemplate>
+            @if (SelectionMode == UiSelectionMode.Multiple)
+            {
+                <MudTd>
+                    <input type="checkbox" checked="@IsSelected(context)"
+                           aria-label="@Interceptor.Handle("UiTable_SelectRow").Value"
+                           @onchange="@(args => ToggleRowAsync(context, IsChecked(args)))" />
+                </MudTd>
+            }
+            @foreach (UiTableColumn<TItem> column in _columns)
+            {
+                <MudTd>@column.RenderCell(context)</MudTd>
+            }
+        </RowTemplate>
+        <NoRecordsContent>
+            <p>@Interceptor.Handle("UiTable_Empty").Value</p>
+        </NoRecordsContent>
+    </MudTable>
+
+    @if (_loading)
+    {
+        <p role="status" class="ui-table__status">@Interceptor.Handle("UiTable_Loading").Value</p>
+    }
+
+    <UiPaginator PageNumber="_pageNumber" PageNumberChanged="OnPageChangedAsync"
+                 PageSize="_pageSize" PageSizeChanged="OnPageSizeChangedAsync"
+                 TotalCount="_totalCount" Disabled="_loading" />
+</div>

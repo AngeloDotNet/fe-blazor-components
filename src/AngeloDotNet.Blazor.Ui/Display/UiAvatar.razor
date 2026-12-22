@@ -1,0 +1,13 @@
+@namespace AngeloDotNet.Blazor.Ui.Display
+
+@* Il nome è l'etichetta dell'immagine; l'immagine e le iniziali sono decorative per chi legge *@
+<span class="ui-avatar" role="img" aria-label="@Name">
+    @if (ImageSource is { } source)
+    {
+        <img class="ui-avatar__image" src="@source" alt="" />
+    }
+    else
+    {
+        <span class="ui-avatar__initials" aria-hidden="true">@Initials</span>
+    }
+</span>

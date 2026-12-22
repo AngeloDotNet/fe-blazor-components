@@ -1,0 +1,28 @@
+@namespace AngeloDotNet.Blazor.Ui.Layout
+
+<div class="ui-card">
+    @if (HasHeader)
+    {
+        <div class="ui-card__header">
+            <div class="ui-card__titles">
+                @if (!string.IsNullOrEmpty(Title))
+                {
+                    @UiHeading.Render(HeadingLevel, "ui-card__title", @<text>@Title</text>)
+                }
+                @if (!string.IsNullOrEmpty(Subtitle))
+                {
+                    <p class="ui-card__subtitle">@Subtitle</p>
+                }
+            </div>
+            @if (Actions is not null)
+            {
+                <div class="ui-card__actions">@Actions</div>
+            }
+        </div>
+    }
+    <div class="ui-card__content">@ChildContent</div>
+    @if (Footer is not null)
+    {
+        <div class="ui-card__footer">@Footer</div>
+    }
+</div>

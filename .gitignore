@@ -150,6 +150,8 @@ ipch/
 
 # Visual Studio Trace Files
 *.e2e
+# La cartella dei test nel browser non è un file di tracce
+!tests/Gallery.E2E/
 
 # TFS 2012 Local Workspace
 $tf/
@@ -424,3 +426,8 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Claude Code: file locali e copie di sicurezza delle regole
+.claude/settings.local.json
+CLAUDE.local.md
+*.bak

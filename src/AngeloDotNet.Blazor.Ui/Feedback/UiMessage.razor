@@ -1,0 +1,14 @@
+@namespace AngeloDotNet.Blazor.Ui.Feedback
+
+<div class="@RootClass" role="@Role">
+    <MudIcon Icon="@Icon" Size="MudBlazor.Size.Medium" aria-hidden="true" />
+    <div class="ui-message__body">
+        @* La gravità è detta a parole: non è affidata al solo colore e all'icona *@
+        <span class="ui-message__severity">@SeverityName:</span>
+        @if (!string.IsNullOrEmpty(Title))
+        {
+            <strong class="ui-message__title">@Title</strong>
+        }
+        <div class="ui-message__content">@ChildContent</div>
+    </div>
+</div>

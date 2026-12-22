@@ -1,0 +1,20 @@
+/* Solo disposizione */
+.gallery {
+    padding: 1.5rem;
+    max-width: 40rem;
+}
+
+section {
+    margin-top: 2rem;
+}
+
+.gallery ::deep a {
+    color: var(--mud-palette-primary);
+    text-decoration: underline;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
