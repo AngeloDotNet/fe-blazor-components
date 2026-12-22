@@ -9,7 +9,7 @@ Libreria Blazor di componenti astratti, con MudBlazor come libreria UI di parten
 ![Licenza MIT](https://img.shields.io/badge/licenza-MIT-green)
 ![.NET 10](https://img.shields.io/badge/.NET-10-blue)
 
-> **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), i componenti dati, di layout, overlay e navigazione e quelli compositi. I pacchetti si creano, ma nessuno è stato ancora pubblicato. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. Il modello Auto non è ancora coperto dalla suite nel browser.
+> **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), i componenti dati, di layout, overlay e navigazione e quelli compositi. La prima versione è la 0.1.0: le API possono ancora cambiare. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. Il modello Auto non è ancora coperto dalla suite nel browser.
 
 ## Obiettivo
 
@@ -34,7 +34,7 @@ Le applicazioni che usano la libreria lavorano solo con componenti `Ui*` e servi
 | Test | xUnit v3, bUnit, Playwright per .NET |
 | Distribuzione | pacchetti NuGet su un feed self-hosted |
 
-I pacchetti sono `AngeloDotNet.Blazor.Ui` e, facoltativo, `AngeloDotNet.Blazor.Ui.FluentValidation` (nomi dei campi dall'attributo `Display` e validazione dei form con FluentValidation). Nessuno dei due è ancora pubblicato.
+I pacchetti sono `AngeloDotNet.Blazor.Ui` e, facoltativo, `AngeloDotNet.Blazor.Ui.FluentValidation` (nomi dei campi dall'attributo `Display` e validazione dei form con FluentValidation).
 
 ## Avvio rapido
 
@@ -52,7 +52,7 @@ Poi si apre `http://localhost:5080`.
 
 ## Installazione
 
-Dopo la pubblicazione i pacchetti si installano dal feed privato in un'applicazione `net10.0`: configurazione del feed, servizi e file statici sono in [Installazione e configurazione](http://wiki.aepserver.it/blazor-ui/installazione).
+I pacchetti si installano dal feed privato in un'applicazione `net10.0`: configurazione del feed, servizi e file statici sono in [Installazione e configurazione](http://wiki.aepserver.it/blazor-ui/installazione).
 
 La pubblicazione avviene solo da CI, al push di un tag `X.Y.Z` su un commit di `main`, con un SBOM per pacchetto allegato alla release: scelte e rischi sono nell'[ADR 0001](docs/adr/0001-pubblicazione-pacchetti.md).
 

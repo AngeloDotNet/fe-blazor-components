@@ -4,6 +4,12 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Rilascio 0.1.0
+
+**Aggiunto:**
+- Pacchetto `AngeloDotNet.Blazor.Ui` per `net10.0`: tema chiaro, scuro o di sistema; testi in italiano e inglese; pulsanti e campi con `EditForm`; feedback; dati con tabella, elenco, albero, paginatore ed esportazione CSV; layout, overlay e navigazione; componenti compositi e form generato da uno schema.
+- Pacchetto facoltativo `AngeloDotNet.Blazor.Ui.FluentValidation`.
+
 ### Workflow di pubblicazione
 
 **Perché:** passo della pubblicazione (#66): i pacchetti escono solo da CI, con un SBOM per ogni rilascio.
