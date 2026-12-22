@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Percorso, schede e procedura a passi
+
+**Perché:** quarto passo dei componenti di overlay, navigazione e layout (#40).
+
+**Cosa:** `UiBreadcrumb`, `UiTabs`, `UiTab`, `UiStepper` e `UiStep` in `src/AngeloDotNet.Blazor.Ui/Navigation/`, con testi it/en; titoli delle schede senza maiuscole forzate; pagina `/navigation` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e suite nel browser su Chromium, Firefox e WebKit.
+
 ### Menu e menu contestuale
 
 **Perché:** terzo passo dei componenti di overlay, navigazione e layout (#39).
