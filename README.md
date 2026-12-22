@@ -54,6 +54,8 @@ Poi si apre `http://localhost:5080`.
 
 Dopo la pubblicazione i pacchetti si installano dal feed privato in un'applicazione `net10.0`: configurazione del feed, servizi e file statici sono in [Installazione e configurazione](http://wiki.aepserver.it/blazor-ui/installazione).
 
+La pubblicazione avviene solo da CI, al push di un tag `X.Y.Z` su un commit di `main`, con un SBOM per pacchetto allegato alla release: scelte e rischi sono nell'[ADR 0001](docs/adr/0001-pubblicazione-pacchetti.md).
+
 ## Documentazione
 
 La documentazione è nella [wiki](http://wiki.aepserver.it/blazor-ui/intro).

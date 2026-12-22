@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Workflow di pubblicazione
+
+**Perché:** passo della pubblicazione (#66): i pacchetti escono solo da CI, con un SBOM per ogni rilascio.
+
+**Cosa:** `.github/workflows/publish.yml` (controlli e pacchetti, push sul feed, release di GitHub), controlli sul tag in `.github/scripts/check-release-tag.ps1` con i loro test, eseguiti anche in `ci.yml`; CycloneDX 6.3.2 in `dotnet-tools.json`; ADR 0001 e `docs/fonti.md`.
+
+**Verifica:** 9 casi sui tag superati; in locale build senza avvisi, pack, SBOM, audit e licenze. Il workflow non è ancora stato eseguito.
+
 ### Documentazione di installazione
 
 **Perché:** passo della pubblicazione (#67).
