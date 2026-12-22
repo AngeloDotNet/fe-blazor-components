@@ -394,6 +394,32 @@ public sealed class ComponentsTests(GalleryServers servers) : GalleryPageTest(se
         Assert.Empty(Problems);
     }
 
+    // I template Blazor colorano con un contorno i campi validi e non validi: i campi della libreria hanno già bordo e
+    // messaggio propri, e il contorno non deve comparire
+    [Theory]
+    [InlineData("Server")]
+    [InlineData("WebAssembly")]
+    public async Task Fields_ignore_the_validation_outline_of_the_app_stylesheet(string renderMode)
+    {
+        IPage page = await OpenAsync(renderMode, "it-IT", ColorScheme.Light, "components");
+        ILocator section = page.Locator("section[aria-labelledby='validation-title']");
+        await page.AddStyleTagAsync(new()
+        {
+            Content = ".valid.modified:not([type=checkbox]) { outline: 1px solid #26b050; } .invalid { outline: 1px solid #e50000; }"
+        });
+
+        await section.GetByLabel("Nominativo", new() { Exact = true }).FillAsync("Mario");
+        await page.Keyboard.PressAsync("Tab");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Registrati", Exact = true }).ClickAsync();
+
+        foreach (ILocator field in new[] { section.Locator(".ui-field.invalid"), section.Locator(".ui-field.valid.modified") })
+        {
+            await Expect(field).ToHaveCSSAsync("outline-style", "none");
+        }
+
+        Assert.Empty(Problems);
+    }
+
     // Dati: la tabella locale filtra, ordina, pagina, seleziona ed esporta; le righe esportate sono tutte quelle filtrate
     [Theory]
     [InlineData("Server")]
