@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Barra di ricerca
+
+**Perché:** secondo passo dei componenti compositi (#59).
+
+**Cosa:** `UiSearchBar` e `UiSearchRequest` in `src/AngeloDotNet.Blazor.Ui/Composite/`, con ritardo di 300 ms, Invio, cancellazione e annullamento delle ricerche superate; testi it/en; sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
 ### Stato vuoto
 
 **Perché:** primo passo dei componenti compositi (#58).
