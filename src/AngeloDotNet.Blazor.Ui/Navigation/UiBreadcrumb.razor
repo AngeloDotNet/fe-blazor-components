@@ -1,0 +1,38 @@
+@namespace AngeloDotNet.Blazor.Ui.Navigation
+
+<nav class="ui-breadcrumb" aria-label="@(AriaLabel ?? Interceptor.Handle("UiBreadcrumb_Label").Value)">
+    <ol class="ui-breadcrumb__list">
+        @for (int i = 0; i < Items.Count; i++)
+        {
+            UiBreadcrumbItem item = Items[i];
+            bool current = i == Items.Count - 1;
+            string? href = current ? null : UiLinkTarget.Accept(item.Href);
+
+            <li class="ui-breadcrumb__item">
+                @if (href is not null)
+                {
+                    <a class="ui-breadcrumb__link" href="@href">@Content(item)</a>
+                }
+                else if (!current && item.OnClick.HasDelegate)
+                {
+                    <button type="button" class="ui-breadcrumb__link" @onclick="() => item.OnClick.InvokeAsync()">@Content(item)</button>
+                }
+                else
+                {
+                    <span aria-current="@(current ? "page" : null)">@Content(item)</span>
+                }
+            </li>
+        }
+    </ol>
+</nav>
+
+@code {
+    private static RenderFragment Content(UiBreadcrumbItem item) => __builder =>
+    {
+        @if (item.Icon is not null)
+        {
+            <MudIcon Icon="@item.Icon" Size="MudBlazor.Size.Small" aria-hidden="true" />
+        }
+        @item.Text
+    };
+}

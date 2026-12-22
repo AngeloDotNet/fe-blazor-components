@@ -321,3 +321,8 @@
 .mud-dialog-container:has(> .ui-drawer) {
     padding: 0;
 }
+
+/* Titoli delle schede come scritti dall'applicazione */
+.ui-tabs .mud-tab {
+    text-transform: none;
+}
