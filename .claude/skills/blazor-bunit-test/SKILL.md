@@ -5,7 +5,7 @@ description: Come scrivere ed eseguire test bUnit di componenti Blazor basati su
 
 # Test bUnit
 
-Cosa va testato lo dicono `.claude/rules/blazor.md` e le regole di qualità. Esempi verificati con bUnit 2.15.2, xunit.v3 4.0.3 e MudBlazor 9.14.0.
+Cosa va testato lo dicono `.claude/rules/blazor.md` e le regole di qualità. Esempi verificati con bUnit 2.15.2, xunit.v3 4.0.3 e MudBlazor 9.15.0.
 
 ## Struttura
 - Il progetto usa `Microsoft.NET.Sdk.Razor` con `OutputType` `Exe`; le versioni stanno in `Directory.Packages.props`.

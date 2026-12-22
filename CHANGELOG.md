@@ -4,6 +4,16 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### MudBlazor 9.15.0
+
+**Perché:** aggiornamento della libreria di base (#54).
+
+**Cosa:** versione in `Directory.Packages.props` e lock file; testi it/en per le tre nuove chiavi di MudBlazor. I campi data e ora ora si presentano come `combobox`: aggiornato il test nel browser.
+
+**Verifica:** build pulita senza avvisi; 515 test su Chromium, Firefox e WebKit; licenze ammesse.
+
+**Note:** dopo un cambio di versione di un pacchetto, eseguire `dotnet clean` prima dei test nel browser: la build incrementale può lasciare la versione precedente nel client WebAssembly.
+
 ### Sidebar e struttura dell'applicazione
 
 **Perché:** ultimo passo dei componenti di overlay, navigazione e layout (#41).

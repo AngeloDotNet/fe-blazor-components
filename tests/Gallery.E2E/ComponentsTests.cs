@@ -516,7 +516,7 @@ public sealed class ComponentsTests(GalleryServers servers) : GalleryPageTest(se
         await Day(page, "15").ClickAsync();
         await Expect(page.GetByTestId("date")).ToHaveTextAsync(new Regex(@"^\d{4}-\d{2}-15$"));
 
-        ILocator days = page.GetByRole(AriaRole.Textbox, new() { Name = "Giorni", Exact = true });
+        ILocator days = page.GetByRole(AriaRole.Combobox, new() { Name = "Giorni", Exact = true });
         await days.ClickAsync();
         await Day(page, "20").ClickAsync();
         await Day(page, "3").ClickAsync();
