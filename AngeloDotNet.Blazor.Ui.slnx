@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Gallery.Client/Gallery.Client.csproj" />
+    <Project Path="samples/Gallery/Gallery.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/AngeloDotNet.Blazor.Ui/AngeloDotNet.Blazor.Ui.csproj" />
+    <Project Path="src/AngeloDotNet.Blazor.Ui.FluentValidation/AngeloDotNet.Blazor.Ui.FluentValidation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AngeloDotNet.Blazor.Ui.FluentValidation.Tests/AngeloDotNet.Blazor.Ui.FluentValidation.Tests.csproj" />
+    <Project Path="tests/AngeloDotNet.Blazor.Ui.Tests/AngeloDotNet.Blazor.Ui.Tests.csproj" />
+    <Project Path="tests/Gallery.E2E/Gallery.E2E.csproj" />
+  </Folder>
+</Solution>
