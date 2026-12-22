@@ -202,4 +202,11 @@
   <data name="UiTable_Loading" xml:space="preserve"><value>Loading</value></data>
   <data name="UiTable_Export" xml:space="preserve"><value>Export CSV</value></data>
   <data name="UiDataView_Empty" xml:space="preserve"><value>No items</value></data>
+  <data name="UiBreadcrumb_Label" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="UiStepper_Label" xml:space="preserve"><value>Steps</value></data>
+  <data name="UiStepper_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="UiStepper_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="UiStepper_Complete" xml:space="preserve"><value>Finish</value></data>
+  <data name="UiStepper_Status" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="UiStepper_Done" xml:space="preserve"><value>completed</value></data>
 </root>

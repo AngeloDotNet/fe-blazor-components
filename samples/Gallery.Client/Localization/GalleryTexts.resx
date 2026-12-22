@@ -157,4 +157,15 @@
   <data name="MenuExportCsv" xml:space="preserve"><value>In CSV</value></data>
   <data name="MenuHome" xml:space="preserve"><value>Vai al layout</value></data>
   <data name="MenuChosen" xml:space="preserve"><value>Scelto: {0}</value></data>
+  <data name="TabDetails" xml:space="preserve"><value>Dettagli</value></data>
+  <data name="TabNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Cronologia</value></data>
+  <data name="TabHistoryBody" xml:space="preserve"><value>Nessuna modifica registrata.</value></data>
+  <data name="TabArchived" xml:space="preserve"><value>Archiviati</value></data>
+  <data name="StepData" xml:space="preserve"><value>Dati</value></data>
+  <data name="StepConfirm" xml:space="preserve"><value>Conferma</value></data>
+  <data name="StepName" xml:space="preserve"><value>Nome</value></data>
+  <data name="StepConfirmBody" xml:space="preserve"><value>Controlla i dati e completa.</value></data>
+  <data name="StepNameRequired" xml:space="preserve"><value>Il nome è obbligatorio.</value></data>
+  <data name="StepDone" xml:space="preserve"><value>Completato: {0}</value></data>
 </root>

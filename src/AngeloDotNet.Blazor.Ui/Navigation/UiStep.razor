@@ -1,0 +1,5 @@
+@namespace AngeloDotNet.Blazor.Ui.Navigation
+
+<div @ref="_panel" class="ui-step" role="group" aria-label="@Title" tabindex="-1" hidden="@(!Stepper!.IsCurrent(this))">
+    @ChildContent
+</div>
