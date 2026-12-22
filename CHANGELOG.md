@@ -4,6 +4,16 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Stato vuoto
+
+**Perché:** primo passo dei componenti compositi (#58).
+
+**Cosa:** `UiEmptyState` in `src/AngeloDotNet.Blazor.Ui/Composite/`; pagina `/composite` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+**Note:** l'aggiornamento di Playwright richiede di reinstallare i browser (`playwright.ps1 install`).
+
 ### MudBlazor 9.15.0
 
 **Perché:** aggiornamento della libreria di base (#54).
