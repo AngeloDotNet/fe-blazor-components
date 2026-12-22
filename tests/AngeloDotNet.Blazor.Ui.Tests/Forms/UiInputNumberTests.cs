@@ -95,6 +95,25 @@ public sealed class UiInputNumberTests : ComponentTestContext
     private string ExpectedMessage() =>
         Services.GetRequiredService<ILocalizationInterceptor>().Handle("Converter_InvalidNumber").Value;
 
+    // Con un tipo non annullabile il limite non indicato vale 0: non deve diventare un attributo
+    [Fact]
+    public void Unset_limits_are_not_applied_to_non_nullable_numbers()
+    {
+        IElement input = RenderNumber(new Box<int>()).Find("input");
+
+        Assert.False(input.HasAttribute("min"));
+        Assert.False(input.HasAttribute("max"));
+    }
+
+    [Fact]
+    public void A_zero_limit_set_by_the_application_is_applied()
+    {
+        IElement input = RenderNumber(new Box<int>(), p => p.Add(c => c.Min, 0)).Find("input");
+
+        Assert.Equal("0", input.GetAttribute("min"));
+        Assert.False(input.HasAttribute("max"));
+    }
+
     private IRenderedComponent<UiInputNumber<T>> RenderNumber<T>(
         Box<T> box, Action<ComponentParameterCollectionBuilder<UiInputNumber<T>>>? configure = null) =>
         Render<UiInputNumber<T>>(p =>

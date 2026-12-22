@@ -1,0 +1,56 @@
+@namespace AngeloDotNet.Blazor.Ui.Navigation
+@using AngeloDotNet.Blazor.Ui.Actions
+
+<div class="ui-stepper">
+    <ol class="ui-stepper__list" aria-label="@(AriaLabel ?? Text("UiStepper_Label"))">
+        @for (int i = 0; i < _steps.Count; i++)
+        {
+            int index = i;
+            UiStep step = _steps[index];
+            bool current = index == Current;
+
+            <li class="ui-stepper__item" aria-current="@(current ? "step" : null)">
+                @if (!current && (AllowJump || index < Current))
+                {
+                    <button type="button" class="ui-stepper__header" @onclick="() => GoToAsync(index)">@Header(index, step)</button>
+                }
+                else
+                {
+                    <span class="ui-stepper__header">@Header(index, step)</span>
+                }
+            </li>
+        }
+    </ol>
+
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+
+    @if (_steps.Count > 0)
+    {
+        <p class="ui-stepper__status" role="status">@Text("UiStepper_Status", Current + 1, _steps.Count)</p>
+
+        <div class="ui-stepper__actions">
+            <UiButton Variant="UiVariant.Ghost" Disabled="@(Current == 0)" OnClick="() => GoToAsync(Current - 1)">
+                @Text("UiStepper_Back")
+            </UiButton>
+            <UiButton OnClick="AdvanceAsync">
+                @Text(Current == _steps.Count - 1 ? "UiStepper_Complete" : "UiStepper_Next")
+            </UiButton>
+        </div>
+    }
+</div>
+
+@code {
+    private RenderFragment Header(int index, UiStep step) => __builder =>
+    {
+        bool done = _done.Contains(step);
+
+        <span class="ui-stepper__marker" aria-hidden="true">@(done ? "✓" : (index + 1).ToString(System.Globalization.CultureInfo.CurrentCulture))</span>
+        <span>@step.Title</span>
+        @if (done)
+        {
+            <span class="ui-stepper__hidden">, @Text("UiStepper_Done")</span>
+        }
+    };
+}

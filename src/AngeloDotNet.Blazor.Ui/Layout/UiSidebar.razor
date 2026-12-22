@@ -1,0 +1,50 @@
+@namespace AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.Navigation
+
+<nav class="ui-sidebar" aria-label="@(AriaLabel ?? Interceptor.Handle("UiSidebar_Label").Value)">
+    @List(Items, CurrentItem())
+</nav>
+
+@code {
+    private RenderFragment List(IReadOnlyList<UiMenuItem> items, UiMenuItem? current) => __builder =>
+    {
+        <ul class="ui-sidebar__list">
+            @foreach (UiMenuItem item in items)
+            {
+                string? href = item.Disabled ? null : UiLinkTarget.Accept(item.Href);
+
+                <li @key="item">
+                    @if (item.Children.Count > 0 && !item.Disabled)
+                    {
+                        <details open="@Contains(item, current)">
+                            <summary class="ui-sidebar__item">@Content(item)</summary>
+                            @List(item.Children, current)
+                        </details>
+                    }
+                    else if (href is not null)
+                    {
+                        <a class="@(ReferenceEquals(item, current) ? "ui-sidebar__item active" : "ui-sidebar__item")" href="@href"
+                           aria-current="@(ReferenceEquals(item, current) ? "page" : null)" @onclick="CloseDrawerAsync">
+                            @Content(item)
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="ui-sidebar__item" disabled="@item.Disabled" @onclick="() => SelectAsync(item)">
+                            @Content(item)
+                        </button>
+                    }
+                </li>
+            }
+        </ul>
+    };
+
+    private static RenderFragment Content(UiMenuItem item) => __builder =>
+    {
+        @if (item.Icon is not null)
+        {
+            <MudIcon Icon="@item.Icon" />
+        }
+        <span>@item.Text</span>
+    };
+}

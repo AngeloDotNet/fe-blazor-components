@@ -4,6 +4,122 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Rilascio 0.1.0
+
+**Aggiunto:**
+- Pacchetto `AngeloDotNet.Blazor.Ui` per `net10.0`: tema chiaro, scuro o di sistema; testi in italiano e inglese; pulsanti e campi con `EditForm`; feedback; dati con tabella, elenco, albero, paginatore ed esportazione CSV; layout, overlay e navigazione; componenti compositi e form generato da uno schema.
+- Pacchetto facoltativo `AngeloDotNet.Blazor.Ui.FluentValidation`.
+
+### Workflow di pubblicazione
+
+**Perché:** passo della pubblicazione (#66): i pacchetti escono solo da CI, con un SBOM per ogni rilascio.
+
+**Cosa:** `.github/workflows/publish.yml` (controlli e pacchetti, push sul feed, release di GitHub), controlli sul tag in `.github/scripts/check-release-tag.ps1` con i loro test, eseguiti anche in `ci.yml`; CycloneDX 6.3.2 in `dotnet-tools.json`; ADR 0001 e `docs/fonti.md`.
+
+**Verifica:** 9 casi sui tag superati; in locale build senza avvisi, pack, SBOM, audit e licenze. Il workflow non è ancora stato eseguito.
+
+### Documentazione di installazione
+
+**Perché:** passo della pubblicazione (#67).
+
+**Cosa:** sezione «Installazione» e stato aggiornato in `README.md`; nella wiki, feed privato e file statici della WebAssembly autonoma.
+
+**Verifica:** `typecheck` e `build` della wiki.
+
+### Contorno di validazione dei template
+
+**Perché:** la prova dei pacchetti da applicazioni esterne (#65) ha mostrato che l'`app.css` dei template Blazor aggiunge un contorno verde o rosso ai campi, sopra il bordo che hanno già.
+
+**Cosa:** `ui.css` toglie il contorno ai soli campi della libreria; test nel browser in `ComponentsTests`.
+
+**Verifica:** test rosso prima della correzione e verde dopo; test dei componenti su Chromium, Firefox e WebKit.
+
+### Metadati dei pacchetti
+
+**Perché:** primo passo della pubblicazione (#64).
+
+**Cosa:** `src/Directory.Build.props` con autore, licenza, repository, etichette e simboli incorporati per i due pacchetti; un `README.md` per ciascun pacchetto.
+
+**Verifica:** `dotnet pack` e controllo del contenuto dei due pacchetti; build senza avvisi e test unitari.
+
+### Form generato da uno schema
+
+**Perché:** quarto passo dei componenti compositi (#61).
+
+**Cosa:** `UiFormFields`, `UiFormSchema<TModel>` e `UiFieldSettings` in `src/AngeloDotNet.Blazor.Ui/Composite/`: 18 tipi di campo indicati con espressioni sul modello, dentro l’`EditForm` dell’applicazione. `UiFileUpload` ha il nuovo parametro `Error`. Sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+### Limiti dei campi numerici
+
+**Perché:** con un tipo non annullabile, per esempio `int`, il campo riceveva `min=0` e `max=0` anche senza limiti indicati.
+
+**Cosa:** `UiInputNumber` applica `Min` e `Max` solo se l’applicazione li passa.
+
+**Verifica:** test unitario rosso prima della correzione e verde dopo.
+
+### Conferma con motivo
+
+**Perché:** terzo passo dei componenti compositi (#60).
+
+**Cosa:** `IUiConfirmReasonService` in `src/AngeloDotNet.Blazor.Ui/Composite/`: motivo obbligatorio, soli spazi rifiutati, focus sul campo all'apertura; testi it/en; sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+**Note:** un `UiButton` che attende una finestra va usato con `AutoLoading="false"`, altrimenti il focus non torna al pulsante (#62).
+
+### Barra di ricerca
+
+**Perché:** secondo passo dei componenti compositi (#59).
+
+**Cosa:** `UiSearchBar` e `UiSearchRequest` in `src/AngeloDotNet.Blazor.Ui/Composite/`, con ritardo di 300 ms, Invio, cancellazione e annullamento delle ricerche superate; testi it/en; sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+### Stato vuoto
+
+**Perché:** primo passo dei componenti compositi (#58).
+
+**Cosa:** `UiEmptyState` in `src/AngeloDotNet.Blazor.Ui/Composite/`; pagina `/composite` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+**Note:** l'aggiornamento di Playwright richiede di reinstallare i browser (`playwright.ps1 install`).
+
+### MudBlazor 9.15.0
+
+**Perché:** aggiornamento della libreria di base (#54).
+
+**Cosa:** versione in `Directory.Packages.props` e lock file; testi it/en per le tre nuove chiavi di MudBlazor. I campi data e ora ora si presentano come `combobox`: aggiornato il test nel browser.
+
+**Verifica:** build pulita senza avvisi; 515 test su Chromium, Firefox e WebKit; licenze ammesse.
+
+**Note:** dopo un cambio di versione di un pacchetto, eseguire `dotnet clean` prima dei test nel browser: la build incrementale può lasciare la versione precedente nel client WebAssembly.
+
+### Sidebar e struttura dell'applicazione
+
+**Perché:** ultimo passo dei componenti di overlay, navigazione e layout (#41).
+
+**Cosa:** `UiAppShell` e `UiSidebar` in `src/AngeloDotNet.Blazor.Ui/Layout/`: barra in alto, sidebar richiudibile su schermo largo e pannello sovrapposto su schermo stretto, voci con `Href` o `OnClick`, evidenziata la sola voce più specifica; modulo `ui-shell.js`, testi it/en, pagina `/shell` della galleria.
+
+**Verifica:** build senza avvisi, 426 + 11 test unitari; suite completa nel browser su Chromium, Firefox e WebKit (515 su 515 con i test unitari).
+
+### Percorso, schede e procedura a passi
+
+**Perché:** quarto passo dei componenti di overlay, navigazione e layout (#40).
+
+**Cosa:** `UiBreadcrumb`, `UiTabs`, `UiTab`, `UiStepper` e `UiStep` in `src/AngeloDotNet.Blazor.Ui/Navigation/`, con testi it/en; titoli delle schede senza maiuscole forzate; pagina `/navigation` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e suite nel browser su Chromium, Firefox e WebKit.
+
+### Menu e menu contestuale
+
+**Perché:** terzo passo dei componenti di overlay, navigazione e layout (#39).
+
+**Cosa:** `UiMenu`, `UiContextMenu` e `UiMenuItem` in `src/AngeloDotNet.Blazor.Ui/Navigation/`, con sottomenu, apertura da tastiera e controllo degli indirizzi (solo `http`, `https` e percorsi dell'applicazione); pagina `/navigation` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e suite nel browser su Chromium, Firefox e WebKit.
+
 ### Verifica del test della finestra di dialogo su WebKit
 
 **Perché:** un fallimento non spiegato teneva aperto il passo di dialog e pannello laterale.

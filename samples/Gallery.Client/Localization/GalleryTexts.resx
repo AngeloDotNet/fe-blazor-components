@@ -148,4 +148,76 @@
   <data name="DrawerTitle" xml:space="preserve"><value>Filtri</value></data>
   <data name="DrawerBody" xml:space="preserve"><value>Qui stanno i filtri dell'elenco.</value></data>
   <data name="DrawerDone" xml:space="preserve"><value>Fatto</value></data>
+  <data name="NavigationPage" xml:space="preserve"><value>Menu e navigazione</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Azioni</value></data>
+  <data name="ContextArea" xml:space="preserve"><value>Area con menu</value></data>
+  <data name="ContextHint" xml:space="preserve"><value>Tasto destro, tasto Menu o Maiusc+F10.</value></data>
+  <data name="MenuRename" xml:space="preserve"><value>Rinomina</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>Esporta</value></data>
+  <data name="MenuExportCsv" xml:space="preserve"><value>In CSV</value></data>
+  <data name="MenuHome" xml:space="preserve"><value>Vai al layout</value></data>
+  <data name="MenuChosen" xml:space="preserve"><value>Scelto: {0}</value></data>
+  <data name="TabDetails" xml:space="preserve"><value>Dettagli</value></data>
+  <data name="TabNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Cronologia</value></data>
+  <data name="TabHistoryBody" xml:space="preserve"><value>Nessuna modifica registrata.</value></data>
+  <data name="TabArchived" xml:space="preserve"><value>Archiviati</value></data>
+  <data name="StepData" xml:space="preserve"><value>Dati</value></data>
+  <data name="StepConfirm" xml:space="preserve"><value>Conferma</value></data>
+  <data name="StepName" xml:space="preserve"><value>Nome</value></data>
+  <data name="StepConfirmBody" xml:space="preserve"><value>Controlla i dati e completa.</value></data>
+  <data name="StepNameRequired" xml:space="preserve"><value>Il nome è obbligatorio.</value></data>
+  <data name="StepDone" xml:space="preserve"><value>Completato: {0}</value></data>
+  <data name="ShellPage" xml:space="preserve"><value>Struttura dell'applicazione</value></data>
+  <data name="ShellTitle" xml:space="preserve"><value>Gestionale di prova</value></data>
+  <data name="ShellFooter" xml:space="preserve"><value>Piè di pagina di esempio</value></data>
+  <data name="ShellOverview" xml:space="preserve"><value>Panoramica</value></data>
+  <data name="ShellReports" xml:space="preserve"><value>Rapporti</value></data>
+  <data name="ShellMonthly" xml:space="preserve"><value>Rapporto mensile</value></data>
+  <data name="ShellCount" xml:space="preserve"><value>Conta</value></data>
+
+  <data name="CompositePage" xml:space="preserve"><value>Componenti compositi</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Stato vuoto</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>Nessun ordine</value></data>
+  <data name="EmptyDescription" xml:space="preserve"><value>Gli ordini che crei compaiono qui.</value></data>
+  <data name="EmptyAction" xml:space="preserve"><value>Crea un ordine</value></data>
+  <data name="EmptyCreated" xml:space="preserve"><value>Ordine creato</value></data>
+
+  <data name="SearchBar" xml:space="preserve"><value>Barra di ricerca</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Nome del frutto</value></data>
+  <data name="SearchResult" xml:space="preserve"><value>Trovati: {0}</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>Nessun risultato</value></data>
+  <data name="SearchNoneHint" xml:space="preserve"><value>Prova con un altro testo.</value></data>
+  <data name="Fruits" xml:space="preserve"><value>Mela,Pera,Melone,Fico,Uva</value></data>
+
+  <data name="ConfirmReason" xml:space="preserve"><value>Conferma con motivo</value></data>
+  <data name="ReasonOpen" xml:space="preserve"><value>Annulla l'ordine</value></data>
+  <data name="ReasonMessage" xml:space="preserve"><value>Annullare l'ordine?</value></data>
+  <data name="ReasonGiven" xml:space="preserve"><value>Motivo: {0}</value></data>
+  <data name="ReasonNone" xml:space="preserve"><value>Operazione annullata</value></data>
+
+  <data name="FbTitle" xml:space="preserve"><value>Form da schema</value></data>
+  <data name="FbName" xml:space="preserve"><value>Nome</value></data>
+  <data name="FbNotes" xml:space="preserve"><value>Note</value></data>
+  <data name="FbPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="FbQuantity" xml:space="preserve"><value>Quantità</value></data>
+  <data name="FbDiscount" xml:space="preserve"><value>Sconto</value></data>
+  <data name="FbAccepted" xml:space="preserve"><value>Accetto</value></data>
+  <data name="FbUrgent" xml:space="preserve"><value>Urgente</value></data>
+  <data name="FbCity" xml:space="preserve"><value>Città</value></data>
+  <data name="FbShipping" xml:space="preserve"><value>Spedizione</value></data>
+  <data name="FbStandard" xml:space="preserve"><value>Ordinaria</value></data>
+  <data name="FbExpress" xml:space="preserve"><value>Rapida</value></data>
+  <data name="FbTags" xml:space="preserve"><value>Etichette</value></data>
+  <data name="FbDay" xml:space="preserve"><value>Giorno</value></data>
+  <data name="FbPeriod" xml:space="preserve"><value>Periodo</value></data>
+  <data name="FbDays" xml:space="preserve"><value>Giorni</value></data>
+  <data name="FbHour" xml:space="preserve"><value>Ora</value></data>
+  <data name="FbCode" xml:space="preserve"><value>Codice</value></data>
+  <data name="FbLevel" xml:space="preserve"><value>Livello</value></data>
+  <data name="FbColor" xml:space="preserve"><value>Colore</value></data>
+  <data name="FbCustomer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="FbFiles" xml:space="preserve"><value>Allegati</value></data>
+  <data name="FbSave" xml:space="preserve"><value>Salva</value></data>
+  <data name="FbSaved" xml:space="preserve"><value>Salvato: {0}, {1}, {2}, {3}, {4}</value></data>
 </root>

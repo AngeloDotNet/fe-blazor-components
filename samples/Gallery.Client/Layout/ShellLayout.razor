@@ -1,0 +1,36 @@
+@inherits LayoutComponentBase
+@using AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.Navigation
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<UiProviders />
+
+<UiAppShell Title="@Texts["ShellTitle"]">
+    <Sidebar>
+        <UiSidebar Items="_items" />
+    </Sidebar>
+    <Actions>
+        <a href="">@Texts["BackHome"]</a>
+    </Actions>
+    <ChildContent>
+        @Body
+        <p role="status" data-testid="shell-result">@_result</p>
+    </ChildContent>
+    <Footer>@Texts["ShellFooter"]</Footer>
+</UiAppShell>
+
+@code {
+    private IReadOnlyList<UiMenuItem> _items = [];
+    private string? _result;
+
+    /// <inheritdoc />
+    protected override void OnInitialized() => _items =
+    [
+        new(Texts["ShellOverview"]) { Href = "shell" },
+        new(Texts["ShellReports"]) { Children = [new(Texts["ShellMonthly"]) { Href = "shell/monthly" }] },
+        new(Texts["MenuRename"])
+        {
+            OnClick = EventCallback.Factory.Create(this, () => _result = Texts["MenuChosen", Texts["MenuRename"].Value]),
+        },
+    ];
+}

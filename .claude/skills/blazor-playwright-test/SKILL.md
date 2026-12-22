@@ -8,7 +8,7 @@ description: Come scrivere ed eseguire test Playwright per .NET sulla galleria d
 Quando eseguire la suite lo dice `CLAUDE.md`. Esempi verificati con Playwright 1.65.1 e xunit.v3 4.0.3.
 
 ## Struttura
-- `GalleryServers` avvia la galleria una volta per modalità di rendering, su una porta libera, e la chiude alla fine. Usa la build già fatta (`--no-build`).
+- `GalleryServers` avvia la galleria una volta per modalità di rendering, su una porta libera, e la chiude alla fine. Usa la build già fatta (`--no-build`). Dopo un cambio di versione di un pacchetto si esegue prima `dotnet clean`: la build incrementale può lasciare la versione precedente nel client WebAssembly.
 - Le classi di test derivano da `GalleryPageTest`:
   - `OpenAsync(renderMode, locale, scheme, path)` apre una pagina in un contesto nuovo;
   - `Problems` raccoglie errori e avvisi di console, errori di pagina e risposte HTTP fallite: ogni test finisce con `Assert.Empty(Problems)`.
