@@ -64,6 +64,57 @@ public sealed class NavigationTests(GalleryServers servers) : GalleryPageTest(se
         Assert.Empty(Problems);
     }
 
+    [Theory]
+    [InlineData("Server")]
+    [InlineData("WebAssembly")]
+    public async Task Tabs_and_breadcrumb_work_from_the_keyboard(string renderMode)
+    {
+        IPage page = await OpenAsync(renderMode, "it-IT", ColorScheme.Light, "navigation");
+        ILocator details = page.GetByRole(AriaRole.Tab, new() { Name = "Dettagli" });
+        ILocator history = page.GetByRole(AriaRole.Tab, new() { Name = "Cronologia" });
+        ILocator note = page.GetByLabel("Nota");
+
+        await Expect(details).ToHaveCSSAsync("text-transform", "none");
+        await note.FillAsync("da rivedere");
+        await details.FocusAsync();
+        await page.Keyboard.PressAsync("ArrowRight");
+        await Expect(history).ToBeFocusedAsync();
+        await page.Keyboard.PressAsync("Enter");
+        await Expect(history).ToHaveAttributeAsync("aria-selected", "true");
+        await Expect(page.GetByText("Nessuna modifica registrata.")).ToBeVisibleAsync();
+        await Expect(note).ToBeHiddenAsync();
+        await details.ClickAsync();
+        await Expect(note).ToHaveValueAsync("da rivedere");
+
+        ILocator path = page.GetByRole(AriaRole.Navigation, new() { Name = "Percorso" });
+        await Expect(path.Locator("[aria-current=page]")).ToHaveTextAsync("Menu e navigazione");
+        await path.GetByRole(AriaRole.Link, new() { Name = "Disposizione" }).PressAsync("Enter");
+        await Expect(page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex("/layout$"));
+        Assert.Empty(Problems);
+    }
+
+    [Theory]
+    [InlineData("Server")]
+    [InlineData("WebAssembly")]
+    public async Task Stepper_advances_only_when_allowed_and_keeps_what_was_written(string renderMode)
+    {
+        IPage page = await OpenAsync(renderMode, "it-IT", ColorScheme.Light, "navigation");
+        ILocator result = page.GetByTestId("stepper-result");
+        ILocator name = page.GetByLabel("Nome");
+
+        await Button(page, "Avanti").ClickAsync();
+        await Expect(result).ToHaveTextAsync("Il nome è obbligatorio.");
+        await name.FillAsync("Anna");
+        await name.PressAsync("Tab");
+        await Button(page, "Avanti").ClickAsync();
+        await Expect(page.GetByRole(AriaRole.Group, new() { Name = "Conferma" })).ToBeFocusedAsync();
+        await Button(page, "Completa").ClickAsync();
+        await Expect(result).ToHaveTextAsync("Completato: Anna");
+        await Button(page, "Indietro").ClickAsync();
+        await Expect(name).ToHaveValueAsync("Anna");
+        Assert.Empty(Problems);
+    }
+
     private static ILocator Item(IPage page, string name) =>
         page.GetByRole(AriaRole.Menuitem, new() { Name = name, Exact = true });
 }
