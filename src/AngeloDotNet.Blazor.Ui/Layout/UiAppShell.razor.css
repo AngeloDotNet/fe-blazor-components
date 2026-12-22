@@ -1,0 +1,91 @@
+/* Colori solo dal tema. La soglia di 960px è la stessa di wwwroot/ui-shell.js */
+
+.ui-app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.ui-app-shell__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--mud-palette-lines-default);
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+}
+
+.ui-app-shell__toggle {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: var(--mud-default-borderradius);
+    background: none;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.ui-app-shell__toggle--wide {
+    display: none;
+}
+
+.ui-app-shell__toggle:focus-visible {
+    outline: 2px solid var(--mud-palette-primary);
+    outline-offset: 2px;
+}
+
+.ui-app-shell__title {
+    min-width: 0;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.ui-app-shell__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+}
+
+.ui-app-shell__body {
+    display: flex;
+    flex: 1;
+}
+
+.ui-app-shell__sidebar {
+    display: none;
+}
+
+.ui-app-shell__main {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.ui-app-shell__footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--mud-palette-lines-default);
+}
+
+@media (min-width: 960px) {
+    .ui-app-shell__toggle--wide {
+        display: inline-block;
+    }
+
+    .ui-app-shell__toggle--narrow {
+        display: none;
+    }
+
+    .ui-app-shell__sidebar:not([hidden]) {
+        display: block;
+        flex: none;
+        width: var(--ui-sidebar-width);
+        padding: 0.5rem;
+        border-inline-end: 1px solid var(--mud-palette-lines-default);
+        overflow-wrap: anywhere;
+    }
+}

@@ -148,4 +148,31 @@
   <data name="DrawerTitle" xml:space="preserve"><value>Filters</value></data>
   <data name="DrawerBody" xml:space="preserve"><value>List filters go here.</value></data>
   <data name="DrawerDone" xml:space="preserve"><value>Done</value></data>
+  <data name="NavigationPage" xml:space="preserve"><value>Menus and navigation</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Actions</value></data>
+  <data name="ContextArea" xml:space="preserve"><value>Area with menu</value></data>
+  <data name="ContextHint" xml:space="preserve"><value>Right click, Menu key or Shift+F10.</value></data>
+  <data name="MenuRename" xml:space="preserve"><value>Rename</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>Export</value></data>
+  <data name="MenuExportCsv" xml:space="preserve"><value>As CSV</value></data>
+  <data name="MenuHome" xml:space="preserve"><value>Go to layout</value></data>
+  <data name="MenuChosen" xml:space="preserve"><value>Chosen: {0}</value></data>
+  <data name="TabDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="TabNote" xml:space="preserve"><value>Note</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>History</value></data>
+  <data name="TabHistoryBody" xml:space="preserve"><value>No changes recorded.</value></data>
+  <data name="TabArchived" xml:space="preserve"><value>Archived</value></data>
+  <data name="StepData" xml:space="preserve"><value>Data</value></data>
+  <data name="StepConfirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="StepName" xml:space="preserve"><value>Name</value></data>
+  <data name="StepConfirmBody" xml:space="preserve"><value>Check the data and finish.</value></data>
+  <data name="StepNameRequired" xml:space="preserve"><value>The name is required.</value></data>
+  <data name="StepDone" xml:space="preserve"><value>Done: {0}</value></data>
+  <data name="ShellPage" xml:space="preserve"><value>Application shell</value></data>
+  <data name="ShellTitle" xml:space="preserve"><value>Sample back office</value></data>
+  <data name="ShellFooter" xml:space="preserve"><value>Sample footer</value></data>
+  <data name="ShellOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="ShellReports" xml:space="preserve"><value>Reports</value></data>
+  <data name="ShellMonthly" xml:space="preserve"><value>Monthly report</value></data>
+  <data name="ShellCount" xml:space="preserve"><value>Count</value></data>
 </root>

@@ -1,0 +1,14 @@
+@namespace AngeloDotNet.Blazor.Ui.Navigation
+
+<div @ref="_area" class="ui-context-menu" tabindex="0" role="group" aria-label="@Label" aria-haspopup="menu"
+     @oncontextmenu="OpenAsync" @oncontextmenu:preventDefault @onkeydown="OnKeyDownAsync">
+    @ChildContent
+</div>
+
+<MudMenu @ref="_menu" PositionAtCursor="true" AriaLabel="@Label" OpenChanged="OnOpenChangedAsync">
+    <ActivatorContent></ActivatorContent>
+    <ChildContent>
+        @UiMenuContent.Focus
+        @UiMenuContent.Render(Items)
+    </ChildContent>
+</MudMenu>

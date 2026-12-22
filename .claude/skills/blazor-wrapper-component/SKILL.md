@@ -5,7 +5,7 @@ description: Come creare o modificare in una libreria Blazor un componente che a
 
 # Componente wrapper
 
-Le regole stanno in `.claude/rules/blazor.md`; le scelte del progetto in `CLAUDE.md`. Gli esempi sono stati verificati con .NET 10 e MudBlazor 9.14.0: con altre versioni i comportamenti del controllo si ricontrollano.
+Le regole stanno in `.claude/rules/blazor.md`; le scelte del progetto in `CLAUDE.md`. Gli esempi sono stati verificati con .NET 10 e MudBlazor 9.15.0: con altre versioni i comportamenti del controllo si ricontrollano.
 
 ## Esempi nel progetto
 - Pulsante, in Razor con code-behind: `Actions/UiButton.razor(.cs)`.

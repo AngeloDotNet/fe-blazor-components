@@ -6,7 +6,7 @@
   <ItemGroup Label="Libreria">
     <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Localization" Version="10.0.16" />
-    <PackageVersion Include="MudBlazor" Version="9.14.0" />
+    <PackageVersion Include="MudBlazor" Version="9.15.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.Forms" Version="10.0.16" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
   </ItemGroup>
@@ -18,7 +18,7 @@
     <PackageVersion Include="bunit" Version="2.15.2" />
     <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
     <PackageVersion Include="Microsoft.Playwright.Xunit.v3" Version="1.66.0" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
   <ItemGroup Label="Vincoli su dipendenze transitive">
     <!-- La versione richiesta da Playwright non ha una licenza permissiva (CLAUDE.md, "Dipendenze") -->

@@ -1,0 +1,47 @@
+@namespace AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.Overlay
+
+<CascadingValue Value="this" IsFixed="true">
+    <div class="ui-app-shell" style="--ui-sidebar-width: @(SidebarWidth)px">
+        <header class="ui-app-shell__bar">
+            @if (Sidebar is not null)
+            {
+                @* Due pulsanti, uno per larghezza: quale si vede lo decide il foglio di stile, senza JavaScript *@
+                <button type="button" class="ui-app-shell__toggle ui-app-shell__toggle--wide" aria-label="@ToggleLabel"
+                        aria-controls="@_sidebarId" aria-expanded="@(_sidebarOpen ? "true" : "false")" @onclick="ToggleSidebarAsync">
+                    <span aria-hidden="true">☰</span>
+                </button>
+                <button type="button" class="ui-app-shell__toggle ui-app-shell__toggle--narrow" aria-label="@ToggleLabel"
+                        aria-haspopup="dialog" aria-expanded="@(_drawerOpen ? "true" : "false")" @onclick="() => _drawerOpen = true">
+                    <span aria-hidden="true">☰</span>
+                </button>
+            }
+            <div class="ui-app-shell__title">@Title</div>
+            @if (Actions is not null)
+            {
+                <div class="ui-app-shell__actions">@Actions</div>
+            }
+        </header>
+
+        <div class="ui-app-shell__body">
+            @if (Sidebar is not null)
+            {
+                <div id="@_sidebarId" class="ui-app-shell__sidebar" hidden="@(!_sidebarOpen)">@Sidebar</div>
+            }
+            <main class="ui-app-shell__main">@ChildContent</main>
+        </div>
+
+        @if (Footer is not null)
+        {
+            <footer class="ui-app-shell__footer">@Footer</footer>
+        }
+    </div>
+
+    @if (Sidebar is not null)
+    {
+        <UiDrawer @bind-Open="_drawerOpen" Title="@Title" Position="UiDrawerPosition.Left">
+            @* Il pannello è reso dal fornitore dei dialog: il valore a cascata va ripetuto qui dentro *@
+            <CascadingValue Value="this" IsFixed="true">@Sidebar</CascadingValue>
+        </UiDrawer>
+    }
+</CascadingValue>

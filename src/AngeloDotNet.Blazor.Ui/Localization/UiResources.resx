@@ -10,6 +10,7 @@
   <data name="BaseDatePicker_Open" xml:space="preserve"><value>Apri</value></data>
   <data name="BaseDatePicker_PrevMonth" xml:space="preserve"><value>Mese precedente {0}</value></data>
   <data name="BaseDatePicker_PrevYear" xml:space="preserve"><value>Anno precedente {0}</value></data>
+  <data name="BaseDatePicker_Year" xml:space="preserve"><value>Anno</value></data>
   <data name="Breadcrumbs_Label" xml:space="preserve"><value>Percorso di navigazione</value></data>
   <data name="Carousel_Index" xml:space="preserve"><value>Elemento {0}</value></data>
   <data name="Carousel_Next" xml:space="preserve"><value>Successivo</value></data>
@@ -202,4 +203,15 @@
   <data name="UiTable_Loading" xml:space="preserve"><value>Caricamento in corso</value></data>
   <data name="UiTable_Export" xml:space="preserve"><value>Esporta CSV</value></data>
   <data name="UiDataView_Empty" xml:space="preserve"><value>Nessun elemento</value></data>
+  <data name="UiBreadcrumb_Label" xml:space="preserve"><value>Percorso</value></data>
+  <data name="UiStepper_Label" xml:space="preserve"><value>Passi</value></data>
+  <data name="UiStepper_Back" xml:space="preserve"><value>Indietro</value></data>
+  <data name="UiStepper_Next" xml:space="preserve"><value>Avanti</value></data>
+  <data name="UiStepper_Complete" xml:space="preserve"><value>Completa</value></data>
+  <data name="UiStepper_Status" xml:space="preserve"><value>Passo {0} di {1}</value></data>
+  <data name="UiStepper_Done" xml:space="preserve"><value>completato</value></data>
+  <data name="UiAppShell_ToggleSidebar" xml:space="preserve"><value>Menu laterale</value></data>
+  <data name="UiSidebar_Label" xml:space="preserve"><value>Navigazione principale</value></data>
+  <data name="SplitButton_ToggleMenu" xml:space="preserve"><value>Altre opzioni</value></data>
+  <data name="SplitButton_ToggleMenuFor" xml:space="preserve"><value>Altre opzioni per {0}</value></data>
 </root>

@@ -4,6 +4,40 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### MudBlazor 9.15.0
+
+**Perché:** aggiornamento della libreria di base (#54).
+
+**Cosa:** versione in `Directory.Packages.props` e lock file; testi it/en per le tre nuove chiavi di MudBlazor. I campi data e ora ora si presentano come `combobox`: aggiornato il test nel browser.
+
+**Verifica:** build pulita senza avvisi; 515 test su Chromium, Firefox e WebKit; licenze ammesse.
+
+**Note:** dopo un cambio di versione di un pacchetto, eseguire `dotnet clean` prima dei test nel browser: la build incrementale può lasciare la versione precedente nel client WebAssembly.
+
+### Sidebar e struttura dell'applicazione
+
+**Perché:** ultimo passo dei componenti di overlay, navigazione e layout (#41).
+
+**Cosa:** `UiAppShell` e `UiSidebar` in `src/AngeloDotNet.Blazor.Ui/Layout/`: barra in alto, sidebar richiudibile su schermo largo e pannello sovrapposto su schermo stretto, voci con `Href` o `OnClick`, evidenziata la sola voce più specifica; modulo `ui-shell.js`, testi it/en, pagina `/shell` della galleria.
+
+**Verifica:** build senza avvisi, 426 + 11 test unitari; suite completa nel browser su Chromium, Firefox e WebKit (515 su 515 con i test unitari).
+
+### Percorso, schede e procedura a passi
+
+**Perché:** quarto passo dei componenti di overlay, navigazione e layout (#40).
+
+**Cosa:** `UiBreadcrumb`, `UiTabs`, `UiTab`, `UiStepper` e `UiStep` in `src/AngeloDotNet.Blazor.Ui/Navigation/`, con testi it/en; titoli delle schede senza maiuscole forzate; pagina `/navigation` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e suite nel browser su Chromium, Firefox e WebKit.
+
+### Menu e menu contestuale
+
+**Perché:** terzo passo dei componenti di overlay, navigazione e layout (#39).
+
+**Cosa:** `UiMenu`, `UiContextMenu` e `UiMenuItem` in `src/AngeloDotNet.Blazor.Ui/Navigation/`, con sottomenu, apertura da tastiera e controllo degli indirizzi (solo `http`, `https` e percorsi dell'applicazione); pagina `/navigation` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e suite nel browser su Chromium, Firefox e WebKit.
+
 ### Verifica del test della finestra di dialogo su WebKit
 
 **Perché:** un fallimento non spiegato teneva aperto il passo di dialog e pannello laterale.

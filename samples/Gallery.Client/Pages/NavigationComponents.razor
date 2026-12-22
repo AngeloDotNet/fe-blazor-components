@@ -1,0 +1,92 @@
+@page "/navigation"
+@using AngeloDotNet.Blazor.Ui.Forms
+@using AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.Navigation
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<PageTitle>@Texts["NavigationPage"]</PageTitle>
+
+<div class="gallery">
+
+    <UiPageHeader Title="@Texts["NavigationPage"]">
+        <Actions>
+            <a href="">@Texts["BackHome"]</a>
+        </Actions>
+    </UiPageHeader>
+
+    @* Durante il prerendering il menu è disattivato: i clic andrebbero persi *@
+    <div>
+        <UiMenu Text="@Texts["MenuOpen"]" Items="_items" Disabled="!RendererInfo.IsInteractive" />
+    </div>
+
+    <UiContextMenu Label="@Texts["ContextArea"]" Items="_items">
+        <p>@Texts["ContextHint"]</p>
+    </UiContextMenu>
+
+    <p role="status" data-testid="menu-result">@_result</p>
+
+    <UiBreadcrumb Items="_path" />
+
+    <UiTabs>
+        <UiTab Title="@Texts["TabDetails"]">
+            <UiInputText Label="@Texts["TabNote"]" @bind-Value="_note" />
+        </UiTab>
+        <UiTab Title="@Texts["TabHistory"]">
+            <p>@Texts["TabHistoryBody"]</p>
+        </UiTab>
+        <UiTab Title="@Texts["TabArchived"]" Disabled="true" />
+    </UiTabs>
+
+    <UiStepper CanAdvance="CanAdvanceAsync" OnCompleted="Complete">
+        <UiStep Title="@Texts["StepData"]">
+            <UiInputText Label="@Texts["StepName"]" @bind-Value="_name" />
+        </UiStep>
+        <UiStep Title="@Texts["StepConfirm"]">
+            <p>@Texts["StepConfirmBody"]</p>
+        </UiStep>
+    </UiStepper>
+
+    <p role="status" data-testid="stepper-result">@_stepperResult</p>
+
+</div>
+
+@code {
+    private IReadOnlyList<UiMenuItem> _items = [];
+    private IReadOnlyList<UiBreadcrumbItem> _path = [];
+    private string? _result;
+    private string? _note;
+    private string? _name;
+    private string? _stepperResult;
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        _items =
+        [
+            Action("MenuRename"),
+            new(Texts["MenuExport"]) { Children = [Action("MenuExportCsv")] },
+            new(Texts["MenuHome"]) { Href = "layout" },
+        ];
+        _path =
+        [
+            new(Texts["BackHome"]) { Href = "./" },
+            new(Texts["LayoutPage"]) { Href = "layout" },
+            new(Texts["NavigationPage"]),
+        ];
+    }
+
+    private UiMenuItem Action(string key) =>
+        new(Texts[key]) { OnClick = EventCallback.Factory.Create(this, () => _result = Texts["MenuChosen", Texts[key].Value]) };
+
+    // Il primo passo richiede il nome
+    private Task<bool> CanAdvanceAsync(int step)
+    {
+        bool allowed = step != 0 || !string.IsNullOrWhiteSpace(_name);
+        _stepperResult = allowed ? null : Texts["StepNameRequired"].Value;
+        StateHasChanged();
+
+        return Task.FromResult(allowed);
+    }
+
+    private void Complete() => _stepperResult = Texts["StepDone", _name ?? string.Empty];
+}

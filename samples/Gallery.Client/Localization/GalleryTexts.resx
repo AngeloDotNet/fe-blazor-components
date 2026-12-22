@@ -148,4 +148,31 @@
   <data name="DrawerTitle" xml:space="preserve"><value>Filtri</value></data>
   <data name="DrawerBody" xml:space="preserve"><value>Qui stanno i filtri dell'elenco.</value></data>
   <data name="DrawerDone" xml:space="preserve"><value>Fatto</value></data>
+  <data name="NavigationPage" xml:space="preserve"><value>Menu e navigazione</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Azioni</value></data>
+  <data name="ContextArea" xml:space="preserve"><value>Area con menu</value></data>
+  <data name="ContextHint" xml:space="preserve"><value>Tasto destro, tasto Menu o Maiusc+F10.</value></data>
+  <data name="MenuRename" xml:space="preserve"><value>Rinomina</value></data>
+  <data name="MenuExport" xml:space="preserve"><value>Esporta</value></data>
+  <data name="MenuExportCsv" xml:space="preserve"><value>In CSV</value></data>
+  <data name="MenuHome" xml:space="preserve"><value>Vai al layout</value></data>
+  <data name="MenuChosen" xml:space="preserve"><value>Scelto: {0}</value></data>
+  <data name="TabDetails" xml:space="preserve"><value>Dettagli</value></data>
+  <data name="TabNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Cronologia</value></data>
+  <data name="TabHistoryBody" xml:space="preserve"><value>Nessuna modifica registrata.</value></data>
+  <data name="TabArchived" xml:space="preserve"><value>Archiviati</value></data>
+  <data name="StepData" xml:space="preserve"><value>Dati</value></data>
+  <data name="StepConfirm" xml:space="preserve"><value>Conferma</value></data>
+  <data name="StepName" xml:space="preserve"><value>Nome</value></data>
+  <data name="StepConfirmBody" xml:space="preserve"><value>Controlla i dati e completa.</value></data>
+  <data name="StepNameRequired" xml:space="preserve"><value>Il nome è obbligatorio.</value></data>
+  <data name="StepDone" xml:space="preserve"><value>Completato: {0}</value></data>
+  <data name="ShellPage" xml:space="preserve"><value>Struttura dell'applicazione</value></data>
+  <data name="ShellTitle" xml:space="preserve"><value>Gestionale di prova</value></data>
+  <data name="ShellFooter" xml:space="preserve"><value>Piè di pagina di esempio</value></data>
+  <data name="ShellOverview" xml:space="preserve"><value>Panoramica</value></data>
+  <data name="ShellReports" xml:space="preserve"><value>Rapporti</value></data>
+  <data name="ShellMonthly" xml:space="preserve"><value>Rapporto mensile</value></data>
+  <data name="ShellCount" xml:space="preserve"><value>Conta</value></data>
 </root>
