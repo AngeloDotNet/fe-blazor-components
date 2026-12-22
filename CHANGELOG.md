@@ -1,0 +1,85 @@
+# Changelog
+
+Registro delle modifiche del progetto: una voce per intervento, con cosa è cambiato, dove e perché. Le più recenti sono in alto. Le voci più vecchie di sette giorni o superate sono in [`docs/changelog/`](docs/changelog/).
+
+## 2026-12-22
+
+### Verifica del test della finestra di dialogo su WebKit
+
+**Perché:** un fallimento non spiegato teneva aperto il passo di dialog e pannello laterale.
+
+**Cosa:** ripetuta la suite completa nel browser su WebKit; nessuna modifica al codice.
+
+**Verifica:** 9 esecuzioni complete: il test della finestra di dialogo è sempre passato; alla nona è fallito il test dell'albero in Server (issue 42). Build senza avvisi, 387 test unitari più 11 del pacchetto FluentValidation superati, formattazione pulita, nessun pacchetto vulnerabile.
+
+**Note:** il fallimento originale non si è ripetuto e la causa resta sconosciuta.
+
+## 2026-12-21
+
+### Dialog, servizio dialog e pannello laterale
+
+**Perché:** secondo passo dei componenti di overlay, navigazione e layout.
+
+**Cosa:** `IUiDialogService`, `UiDialogRef<TResult>`, `UiDialogContext<TResult>`, `UiDialogContent` e `UiDrawer` in `src/AngeloDotNet.Blazor.Ui/Overlay/`; pagina `/overlay` della galleria; i test nel browser attendono che il focus arrivi sul titolo prima di usare la tastiera.
+
+**Verifica:** build senza avvisi, 387 test unitari più 11 del pacchetto FluentValidation superati, formattazione pulita. Suite nel browser: Chromium e Firefox senza errori in tre esecuzioni ciascuno; WebKit un fallimento in cinque esecuzioni (finestra di dialogo in Server), non ancora spiegato.
+
+**Note:** il dialog sottostante sparisce prima di notificare la chiusura: un clic nei pochi millisecondi intermedi non riapre il pannello.
+
+### Stili di tabella, paginatore ed elenco non applicati
+
+**Perché:** in `ui.css` mancava una parentesi graffa, e tutte le regole successive non valevano.
+
+**Cosa:** parentesi aggiunta; un test controlla che il foglio non abbia blocchi non chiusi.
+
+**Verifica:** il test nuovo falliva prima della correzione e ora è superato. A vista, tabella ed elenco sono corretti nei due temi; resta vuoto il selettore delle righe per pagina.
+
+### Tema giusto prima che la pagina diventi interattiva
+
+**Perché:** durante il prerendering la pagina usava sempre il tema predefinito, con un lampo su dispositivi scuri o con una scelta salvata diversa.
+
+**Cosa:** `UiStyles` scrive i colori dei due temi e carica `ui-theme-boot.js`; `UiProviders` toglie la scelta di avvio quando la pagina è interattiva; nuovo parametro `UiStyles.Mode` per le applicazioni che sostituiscono `IUiThemeStore`.
+
+**Verifica:** build senza avvisi, 378 test unitari superati, formattazione pulita, suite nel browser 62 su 62 su Chromium, Firefox e WebKit.
+
+**Note:** su WebKit due test diversi sono falliti una volta ciascuno e non si sono ripetuti (issue 42).
+
+### Versione dell'SDK .NET fissata
+
+**Perché:** due pacchetti del lock file della galleria dipendono dall'SDK; con un SDK più recente `dotnet restore --locked-mode` fallisce (`NU1004`).
+
+**Cosa:** in `global.json` versione `10.0.405` con `rollForward: disable`. Per aggiornare l'SDK si cambia `global.json` e si rigenerano i lock file.
+
+**Verifica:** restore con lock file, build senza avvisi né errori, test unitari superati, formattazione pulita. La prima esecuzione della CI resta da controllare.
+
+### Riquadro, intestazione di pagina e sezioni richiudibili
+
+**Perché:** primo passo dei componenti di layout.
+
+**Cosa:** `UiCard`, `UiPageHeader`, `UiAccordion` e `UiAccordionItem` in `src/AngeloDotNet.Blazor.Ui/Layout/`; nuova pagina `/layout` della galleria con testi in italiano e inglese.
+
+**Verifica:** build senza avvisi né errori, 372 test unitari superati, formattazione pulita, test nel browser della pagina superato su Chromium in Server e WebAssembly (Firefox e WebKit con la suite completa a fine fase).
+
+### Pacchetti ASP.NET Core aggiornati alla 10.0.16
+
+**Perché:** `Microsoft.Extensions.Validation` 10.0.15, dipendenza transitiva, ha una vulnerabilità di gravità alta (GHSA-rqwp-67g9-2w53) che faceva fallire la build.
+
+**Cosa:** in `Directory.Packages.props` i pacchetti `Microsoft.AspNetCore.Components.*` e `Microsoft.Extensions.Localization` passano da 10.0.15 a 10.0.16; lock file rigenerati.
+
+**Verifica:** restore con lock file, build senza avvisi né errori, 370 test unitari superati, formattazione pulita, nessun pacchetto vulnerabile, licenze ammesse. Test nel browser: 55 su 55 superati su Chromium, Firefox e WebKit.
+
+### Test nel browser non più esclusi da git
+
+**Perché:** la regola `*.e2e` di `.gitignore` escludeva tutta la cartella `tests/Gallery.E2E/`, perché su Windows git non distingue maiuscole e minuscole.
+
+**Cosa:** aggiunta in `.gitignore` l'eccezione `!tests/Gallery.E2E/`.
+
+**Verifica:** `git ls-files --others` elenca i file sorgente del progetto; `bin` e `obj` restano esclusi.
+
+### Aggiornamento delle regole di lavoro
+
+**Perché:** le regole copiate nel progetto erano più vecchie di quelle del template.
+
+**Cosa:** aggiornati i moduli in `.claude/rules/` e `docker.md` (`core.md` 4.11); aggiunto `.claude/rules-optional/git-pr-rilascio.md`; rimossi `git.md` e `git-avanzato.md`, il cui contenuto è ora in `core.md`, `git-flusso.md` e `git-pr-rilascio.md`; allineato `CLAUDE.md`, che ora ammette in `docs/` anche `docs/changelog/` e `docs/fonti.md`.
+
+**Verifica:** confronto con il template: regole identiche. Nessun codice modificato, build e test non eseguiti.

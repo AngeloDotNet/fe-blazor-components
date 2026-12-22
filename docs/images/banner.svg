@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">AngeloDotNet.Blazor.Ui</title>
+  <desc id="desc">Libreria di componenti Blazor astratti per .NET 10: Interactive Server, WebAssembly e Auto.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#334155"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" rx="16" fill="url(#background)"/>
+  <rect x="780" width="500" height="320" fill="url(#dots)"/>
+
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+    <rect x="72" y="72" width="56" height="5" rx="2.5" fill="#38BDF8"/>
+    <text x="72" y="140" font-size="52" font-weight="700" fill="#F8FAFC" textLength="620" lengthAdjust="spacingAndGlyphs">AngeloDotNet.Blazor.Ui</text>
+    <text x="72" y="187" font-size="23" fill="#CBD5E1">Componenti Blazor astratti che separano l’app dalla libreria UI</text>
+
+    <g font-size="16" font-weight="600" fill="#E2E8F0" text-anchor="middle">
+      <rect x="72" y="222" width="96" height="34" rx="17" fill="#1E293B" stroke="#38BDF8"/>
+      <text x="120" y="244">.NET 10</text>
+      <rect x="180" y="222" width="150" height="34" rx="17" fill="#1E293B" stroke="#475569"/>
+      <text x="255" y="244">Interactive Server</text>
+      <rect x="342" y="222" width="132" height="34" rx="17" fill="#1E293B" stroke="#475569"/>
+      <text x="408" y="244">WebAssembly</text>
+      <rect x="486" y="222" width="68" height="34" rx="17" fill="#1E293B" stroke="#475569"/>
+      <text x="520" y="244">Auto</text>
+    </g>
+  </g>
+
+  <!-- Composizione decorativa di elementi di interfaccia -->
+  <g aria-hidden="true">
+    <rect x="872" y="52" width="336" height="216" rx="14" fill="#0F172A" stroke="#475569"/>
+    <circle cx="896" cy="76" r="5" fill="#64748B"/>
+    <circle cx="914" cy="76" r="5" fill="#64748B"/>
+    <circle cx="932" cy="76" r="5" fill="#64748B"/>
+    <path d="M872 98H1208" stroke="#334155"/>
+
+    <rect x="896" y="118" width="74" height="9" rx="4.5" fill="#94A3B8"/>
+    <rect x="896" y="136" width="288" height="34" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+    <rect x="910" y="149" width="120" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="1036" y="144" width="2" height="18" fill="#38BDF8"/>
+
+    <rect x="896" y="190" width="40" height="22" rx="11" fill="#38BDF8"/>
+    <circle cx="925" cy="201" r="8" fill="#0F172A"/>
+    <rect x="948" y="197" width="96" height="8" rx="4" fill="#64748B"/>
+
+    <rect x="1000" y="226" width="82" height="26" rx="7" fill="none" stroke="#64748B"/>
+    <rect x="1020" y="236" width="42" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="1092" y="226" width="92" height="26" rx="7" fill="#38BDF8"/>
+    <rect x="1114" y="236" width="48" height="6" rx="3" fill="#0F172A"/>
+  </g>
+</svg>
