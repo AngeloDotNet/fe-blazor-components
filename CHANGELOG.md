@@ -4,6 +4,38 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Workflow di pubblicazione
+
+**Perché:** passo della pubblicazione (#66): i pacchetti escono solo da CI, con un SBOM per ogni rilascio.
+
+**Cosa:** `.github/workflows/publish.yml` (controlli e pacchetti, push sul feed, release di GitHub), controlli sul tag in `.github/scripts/check-release-tag.ps1` con i loro test, eseguiti anche in `ci.yml`; CycloneDX 6.3.2 in `dotnet-tools.json`; ADR 0001 e `docs/fonti.md`.
+
+**Verifica:** 9 casi sui tag superati; in locale build senza avvisi, pack, SBOM, audit e licenze. Il workflow non è ancora stato eseguito.
+
+### Documentazione di installazione
+
+**Perché:** passo della pubblicazione (#67).
+
+**Cosa:** sezione «Installazione» e stato aggiornato in `README.md`; nella wiki, feed privato e file statici della WebAssembly autonoma.
+
+**Verifica:** `typecheck` e `build` della wiki.
+
+### Contorno di validazione dei template
+
+**Perché:** la prova dei pacchetti da applicazioni esterne (#65) ha mostrato che l'`app.css` dei template Blazor aggiunge un contorno verde o rosso ai campi, sopra il bordo che hanno già.
+
+**Cosa:** `ui.css` toglie il contorno ai soli campi della libreria; test nel browser in `ComponentsTests`.
+
+**Verifica:** test rosso prima della correzione e verde dopo; test dei componenti su Chromium, Firefox e WebKit.
+
+### Metadati dei pacchetti
+
+**Perché:** primo passo della pubblicazione (#64).
+
+**Cosa:** `src/Directory.Build.props` con autore, licenza, repository, etichette e simboli incorporati per i due pacchetti; un `README.md` per ciascun pacchetto.
+
+**Verifica:** `dotnet pack` e controllo del contenuto dei due pacchetti; build senza avvisi e test unitari.
+
 ### Form generato da uno schema
 
 **Perché:** quarto passo dei componenti compositi (#61).

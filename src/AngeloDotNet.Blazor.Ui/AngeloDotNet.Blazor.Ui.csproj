@@ -1,10 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- Lingua dei testi senza suffisso di cultura -->
     <NeutralLanguage>it</NeutralLanguage>
     <Description>Componenti Blazor astratti, indipendenti dalla libreria UI sottostante.</Description>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="AngeloDotNet.Blazor.Ui.Tests" />

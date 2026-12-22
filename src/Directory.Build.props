@@ -1,0 +1,22 @@
+<Project>
+  <!-- Le impostazioni comuni stanno nel file della radice -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup Label="Metadati dei pacchetti">
+    <Authors>Angelo Pirola</Authors>
+    <Copyright>Copyright (c) 2026 Angelo Pirola</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>blazor;components;razor</PackageTags>
+    <RepositoryUrl>https://github.com/AngeloDotNet/fe-blazor-components</RepositoryUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <!-- Simboli dentro l'assembly: il debug funziona con qualunque feed, anche senza server dei simboli -->
+    <DebugType>embedded</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
