@@ -31,15 +31,15 @@
       "angelodotnet.blazor.ui.fluentvalidation": {
         "type": "Project",
         "dependencies": {
-          "AngeloDotNet.Blazor.Ui": "[0.1.1, )",
+          "AngeloDotNet.Blazor.Ui": "[0.1.2, )",
           "FluentValidation": "[12.2.0, )"
         }
       },
       "gallery.client": {
         "type": "Project",
         "dependencies": {
-          "AngeloDotNet.Blazor.Ui": "[0.1.1, )",
-          "AngeloDotNet.Blazor.Ui.FluentValidation": "[0.1.1, )",
+          "AngeloDotNet.Blazor.Ui": "[0.1.2, )",
+          "AngeloDotNet.Blazor.Ui.FluentValidation": "[0.1.2, )",
           "Microsoft.AspNetCore.Components.WebAssembly": "[10.0.16, )"
         }
       },
