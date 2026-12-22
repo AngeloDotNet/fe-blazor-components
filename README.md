@@ -63,7 +63,7 @@ La documentazione è nella [wiki](http://wiki.aepserver.it/blazor-ui/intro).
 | [Feedback](http://wiki.aepserver.it/blazor-ui/componenti/feedback) | `UiMessage`, `UiSkeleton`, `UiProgressBar`, `UiProgressCircular`, notifiche, conferma, `UiTooltip`, `UiBadge` |
 | [Visualizzazione](http://wiki.aepserver.it/blazor-ui/componenti/visualizzazione) | `UiChip`, `UiAvatar` |
 | [Dati](http://wiki.aepserver.it/blazor-ui/componenti/dati) | `UiTable`, `UiTableColumn`, `UiPaginator`, `UiDataView`, `UiTree`, esportazione CSV |
-| [Layout](http://wiki.aepserver.it/blazor-ui/componenti/layout) | `UiCard`, `UiPageHeader`, `UiAccordion`, `UiAccordionItem` |
+| [Layout](http://wiki.aepserver.it/blazor-ui/componenti/layout) | `UiCard`, `UiPageHeader`, `UiAccordion`, `UiAccordionItem`, `UiAppShell`, `UiSidebar` |
 | [Overlay](http://wiki.aepserver.it/blazor-ui/componenti/overlay) | `IUiDialogService`, `UiDialogContent`, `UiDrawer` |
 | [Navigazione](http://wiki.aepserver.it/blazor-ui/componenti/navigazione) | `UiMenu`, `UiContextMenu`, `UiMenuItem`, `UiBreadcrumb`, `UiTabs`, `UiStepper` |
 | [Lingue e testi](http://wiki.aepserver.it/blazor-ui/localizzazione) | italiano, inglese, sostituzione dei testi |
