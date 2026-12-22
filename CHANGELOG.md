@@ -4,6 +4,13 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Rilascio 0.1.1
+
+È la prima versione pubblicata: la 0.1.0 non è arrivata sul feed e ne contiene le stesse funzioni.
+
+**Corretto:**
+- La pubblicazione accetta un feed in `http`.
+
 ### Pubblicazione verso un feed in HTTP
 
 **Perché:** il feed è per ora in `http` e il job di pubblicazione accettava solo `https`: la prima esecuzione si è fermata prima di inviare qualcosa.
