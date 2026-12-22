@@ -17,7 +17,7 @@
   <ItemGroup Label="Test">
     <PackageVersion Include="bunit" Version="2.15.2" />
     <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
-    <PackageVersion Include="Microsoft.Playwright.Xunit.v3" Version="1.65.1" />
+    <PackageVersion Include="Microsoft.Playwright.Xunit.v3" Version="1.66.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
   <ItemGroup Label="Vincoli su dipendenze transitive">
