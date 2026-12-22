@@ -168,4 +168,11 @@
   <data name="StepConfirmBody" xml:space="preserve"><value>Check the data and finish.</value></data>
   <data name="StepNameRequired" xml:space="preserve"><value>The name is required.</value></data>
   <data name="StepDone" xml:space="preserve"><value>Done: {0}</value></data>
+  <data name="ShellPage" xml:space="preserve"><value>Application shell</value></data>
+  <data name="ShellTitle" xml:space="preserve"><value>Sample back office</value></data>
+  <data name="ShellFooter" xml:space="preserve"><value>Sample footer</value></data>
+  <data name="ShellOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="ShellReports" xml:space="preserve"><value>Reports</value></data>
+  <data name="ShellMonthly" xml:space="preserve"><value>Monthly report</value></data>
+  <data name="ShellCount" xml:space="preserve"><value>Count</value></data>
 </root>
