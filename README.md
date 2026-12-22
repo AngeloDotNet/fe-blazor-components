@@ -9,13 +9,13 @@ Libreria Blazor di componenti astratti, con MudBlazor come libreria UI di parten
 ![Licenza MIT](https://img.shields.io/badge/licenza-MIT-green)
 ![.NET 10](https://img.shields.io/badge/.NET-10-blue)
 
-> **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), i componenti dati, di layout, overlay e navigazione e quelli compositi. La prima versione pubblicata è la 0.1.1: le API possono ancora cambiare. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. Il modello Auto non è ancora coperto dalla suite nel browser.
+> **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), i componenti dati, di layout, overlay e navigazione e quelli compositi. La prima versione pubblicata è la 0.1.1: le API possono ancora cambiare. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. In Auto la suite nel browser copre il tema e il passaggio da Server a WebAssembly, non ancora i componenti.
 
 ## Obiettivo
 
 Le applicazioni che usano la libreria lavorano solo con componenti `Ui*` e servizi propri, con API semantiche. Le API pubbliche non espongono tipi MudBlazor. Unica eccezione nella versione 1: le icone, passate come `string` con `Icons.Material.*`.
 
-## Funzionalità previste
+## Funzionalità
 
 - **Azioni e form:** pulsanti, campi di input, scelte, date e ore, selezione di file, validazione tramite `EditForm`.
 - **Feedback:** messaggi, skeleton, avanzamento, notifiche, richieste di conferma.
@@ -24,7 +24,7 @@ Le applicazioni che usano la libreria lavorano solo con componenti `Ui*` e servi
 - **Componenti compositi:** form builder tipizzato, barra di ricerca, stato vuoto, conferma con motivo.
 - **Trasversali:** tema chiaro, scuro o di sistema; testi in italiano (default) e inglese, sostituibili dall'applicazione.
 
-## Stack previsto
+## Stack
 
 | Elemento | Scelta |
 |---|---|

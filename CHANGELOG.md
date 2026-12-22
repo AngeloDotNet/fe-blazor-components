@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### README allineato a fine piano
+
+**Perché:** il README diceva che il modello Auto non è coperto dalla suite nel browser e presentava come previste funzionalità già realizzate.
+
+**Cosa:** copertura di Auto descritta com'è; titoli «Funzionalità» e «Stack».
+
+**Verifica:** confronto con `tests/Gallery.E2E/ThemeTests.cs`; suite completa 555/555.
+
 ### Rilascio 0.1.2
 
 **Aggiunto:**
