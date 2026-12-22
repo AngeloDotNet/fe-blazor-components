@@ -106,11 +106,11 @@ jobs:
           NUGET_SOURCE_URL: ${{ secrets.NUGET_SOURCE_URL }}
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
-          if [[ "$NUGET_SOURCE_URL" != https://* || -z "$NUGET_API_KEY" ]]; then
-            echo "Secret mancanti, oppure indirizzo del feed non https." >&2
+          if [[ ( "$NUGET_SOURCE_URL" != http://* && "$NUGET_SOURCE_URL" != https://* ) || -z "$NUGET_API_KEY" ]]; then
+            echo "Secret mancanti, oppure indirizzo del feed non valido." >&2
             exit 1
           fi
-          dotnet nuget push "packages/*.nupkg" --source "$NUGET_SOURCE_URL" --api-key "$NUGET_API_KEY" --skip-duplicate
+          dotnet nuget push "packages/*.nupkg" --source "$NUGET_SOURCE_URL" --api-key "$NUGET_API_KEY" --skip-duplicate --allow-insecure-connections
 
   release:
     name: Release di GitHub
