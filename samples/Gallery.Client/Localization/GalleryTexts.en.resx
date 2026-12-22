@@ -195,4 +195,29 @@
   <data name="ReasonMessage" xml:space="preserve"><value>Cancel the order?</value></data>
   <data name="ReasonGiven" xml:space="preserve"><value>Reason: {0}</value></data>
   <data name="ReasonNone" xml:space="preserve"><value>Operation cancelled</value></data>
+
+  <data name="FbTitle" xml:space="preserve"><value>Form from a schema</value></data>
+  <data name="FbName" xml:space="preserve"><value>Name</value></data>
+  <data name="FbNotes" xml:space="preserve"><value>Notes</value></data>
+  <data name="FbPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="FbQuantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="FbDiscount" xml:space="preserve"><value>Discount</value></data>
+  <data name="FbAccepted" xml:space="preserve"><value>I accept</value></data>
+  <data name="FbUrgent" xml:space="preserve"><value>Urgent</value></data>
+  <data name="FbCity" xml:space="preserve"><value>City</value></data>
+  <data name="FbShipping" xml:space="preserve"><value>Shipping</value></data>
+  <data name="FbStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="FbExpress" xml:space="preserve"><value>Express</value></data>
+  <data name="FbTags" xml:space="preserve"><value>Tags</value></data>
+  <data name="FbDay" xml:space="preserve"><value>Day</value></data>
+  <data name="FbPeriod" xml:space="preserve"><value>Period</value></data>
+  <data name="FbDays" xml:space="preserve"><value>Days</value></data>
+  <data name="FbHour" xml:space="preserve"><value>Time</value></data>
+  <data name="FbCode" xml:space="preserve"><value>Code</value></data>
+  <data name="FbLevel" xml:space="preserve"><value>Level</value></data>
+  <data name="FbColor" xml:space="preserve"><value>Colour</value></data>
+  <data name="FbCustomer" xml:space="preserve"><value>Customer</value></data>
+  <data name="FbFiles" xml:space="preserve"><value>Attachments</value></data>
+  <data name="FbSave" xml:space="preserve"><value>Save</value></data>
+  <data name="FbSaved" xml:space="preserve"><value>Saved: {0}, {1}, {2}, {3}, {4}</value></data>
 </root>

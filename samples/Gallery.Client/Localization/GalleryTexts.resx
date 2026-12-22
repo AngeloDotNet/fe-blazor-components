@@ -195,4 +195,29 @@
   <data name="ReasonMessage" xml:space="preserve"><value>Annullare l'ordine?</value></data>
   <data name="ReasonGiven" xml:space="preserve"><value>Motivo: {0}</value></data>
   <data name="ReasonNone" xml:space="preserve"><value>Operazione annullata</value></data>
+
+  <data name="FbTitle" xml:space="preserve"><value>Form da schema</value></data>
+  <data name="FbName" xml:space="preserve"><value>Nome</value></data>
+  <data name="FbNotes" xml:space="preserve"><value>Note</value></data>
+  <data name="FbPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="FbQuantity" xml:space="preserve"><value>Quantità</value></data>
+  <data name="FbDiscount" xml:space="preserve"><value>Sconto</value></data>
+  <data name="FbAccepted" xml:space="preserve"><value>Accetto</value></data>
+  <data name="FbUrgent" xml:space="preserve"><value>Urgente</value></data>
+  <data name="FbCity" xml:space="preserve"><value>Città</value></data>
+  <data name="FbShipping" xml:space="preserve"><value>Spedizione</value></data>
+  <data name="FbStandard" xml:space="preserve"><value>Ordinaria</value></data>
+  <data name="FbExpress" xml:space="preserve"><value>Rapida</value></data>
+  <data name="FbTags" xml:space="preserve"><value>Etichette</value></data>
+  <data name="FbDay" xml:space="preserve"><value>Giorno</value></data>
+  <data name="FbPeriod" xml:space="preserve"><value>Periodo</value></data>
+  <data name="FbDays" xml:space="preserve"><value>Giorni</value></data>
+  <data name="FbHour" xml:space="preserve"><value>Ora</value></data>
+  <data name="FbCode" xml:space="preserve"><value>Codice</value></data>
+  <data name="FbLevel" xml:space="preserve"><value>Livello</value></data>
+  <data name="FbColor" xml:space="preserve"><value>Colore</value></data>
+  <data name="FbCustomer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="FbFiles" xml:space="preserve"><value>Allegati</value></data>
+  <data name="FbSave" xml:space="preserve"><value>Salva</value></data>
+  <data name="FbSaved" xml:space="preserve"><value>Salvato: {0}, {1}, {2}, {3}, {4}</value></data>
 </root>

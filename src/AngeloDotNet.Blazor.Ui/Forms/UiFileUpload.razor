@@ -12,8 +12,12 @@
             }</span>
     </label>
     <InputFile id="@InputId" class="ui-file-upload__input" accept="@Accept" multiple="@(MaxFiles > 1)"
-               disabled="@Disabled" aria-describedby="@DescribedBy" OnChange="OnFilesSelected" />
-    @if (_rejected)
+               disabled="@Disabled" aria-describedby="@DescribedBy" aria-invalid="@(Error is null ? null : "true")" OnChange="OnFilesSelected" />
+    @if (Error is not null)
+    {
+        <div id="@ErrorId" class="ui-choice__error" role="alert">@Error</div>
+    }
+    else if (_rejected)
     {
         <div id="@ErrorId" class="ui-choice__error" role="alert">@Interceptor.Handle("Upload_Rejected").Value</div>
     }
@@ -48,6 +52,10 @@
     /// <summary>Testo di aiuto sotto il campo.</summary>
     [Parameter]
     public string? Hint { get; set; }
+
+    /// <summary>Messaggio di errore mostrato al posto dell'aiuto; <c>null</c> se non ce n'è.</summary>
+    [Parameter]
+    public string? Error { get; set; }
 
     /// <summary>Tipi di file ammessi, nel formato dell'attributo <c>accept</c> (per esempio <c>.pdf,image/*</c>). È un suggerimento al browser.</summary>
     [Parameter]
@@ -87,7 +95,7 @@
 
     private string CssClass => Class ?? string.Empty;
 
-    private string? DescribedBy => _rejected ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+    private string? DescribedBy => Error is not null || _rejected ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
 
     private async Task OnFilesSelected(InputFileChangeEventArgs args)
     {

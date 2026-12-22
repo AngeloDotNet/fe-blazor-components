@@ -1,0 +1,5 @@
+.ui-form-fields__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
