@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Contorno di validazione dei template
+
+**Perché:** la prova dei pacchetti da applicazioni esterne (#65) ha mostrato che l'`app.css` dei template Blazor aggiunge un contorno verde o rosso ai campi, sopra il bordo che hanno già.
+
+**Cosa:** `ui.css` toglie il contorno ai soli campi della libreria; test nel browser in `ComponentsTests`.
+
+**Verifica:** test rosso prima della correzione e verde dopo; test dei componenti su Chromium, Firefox e WebKit.
+
 ### Metadati dei pacchetti
 
 **Perché:** primo passo della pubblicazione (#64).
