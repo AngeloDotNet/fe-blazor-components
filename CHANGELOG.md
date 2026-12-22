@@ -4,6 +4,11 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Rilascio 0.1.2
+
+**Aggiunto:**
+- Un’icona per ciascuno dei due pacchetti NuGet.
+
 ### Icone dei pacchetti
 
 **Perché:** i due pacchetti non avevano un'immagine e nell'elenco del feed non si distinguevano.
