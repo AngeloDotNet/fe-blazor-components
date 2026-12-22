@@ -49,7 +49,9 @@ jobs:
         run: dotnet build --no-restore --configuration Release
 
       - name: Test unitari
-        run: dotnet test --project tests/AngeloDotNet.Blazor.Ui.Tests --no-build --configuration Release
+        run: |
+          dotnet test --project tests/AngeloDotNet.Blazor.Ui.Tests --no-build --configuration Release
+          dotnet test --project tests/AngeloDotNet.Blazor.Ui.FluentValidation.Tests --no-build --configuration Release
 
       - name: Pacchetti vulnerabili
         shell: pwsh

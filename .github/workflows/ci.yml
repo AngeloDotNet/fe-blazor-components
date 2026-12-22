@@ -43,7 +43,9 @@ jobs:
 
       # La suite nel browser ha un workflow a parte, ad avvio manuale (browser.yml)
       - name: Test unitari
-        run: dotnet test --project tests/AngeloDotNet.Blazor.Ui.Tests --no-build --configuration Release
+        run: |
+          dotnet test --project tests/AngeloDotNet.Blazor.Ui.Tests --no-build --configuration Release
+          dotnet test --project tests/AngeloDotNet.Blazor.Ui.FluentValidation.Tests --no-build --configuration Release
 
       - name: Formattazione
         run: dotnet format --verify-no-changes --no-restore
