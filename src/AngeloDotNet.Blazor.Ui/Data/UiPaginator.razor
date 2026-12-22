@@ -1,0 +1,23 @@
+@namespace AngeloDotNet.Blazor.Ui.Data
+@using AngeloDotNet.Blazor.Ui.Actions
+
+<nav class="ui-paginator" aria-label="@Interceptor.Handle("Paginator_Label").Value">
+    <UiButton Variant="UiVariant.Secondary" Size="UiSize.Small" Disabled="@(Disabled || CurrentPage <= 1)"
+              OnClick="FirstAsync">@Interceptor.Handle("Paginator_First").Value</UiButton>
+    <UiButton Variant="UiVariant.Secondary" Size="UiSize.Small" Disabled="@(Disabled || CurrentPage <= 1)"
+              OnClick="PreviousAsync">@Interceptor.Handle("Paginator_Previous").Value</UiButton>
+    <span class="ui-paginator__info" aria-live="polite">@Interceptor.Handle("Paginator_Info", CurrentPage, PageCount).Value</span>
+    <UiButton Variant="UiVariant.Secondary" Size="UiSize.Small" Disabled="@(Disabled || CurrentPage >= PageCount)"
+              OnClick="NextAsync">@Interceptor.Handle("Paginator_Next").Value</UiButton>
+    <UiButton Variant="UiVariant.Secondary" Size="UiSize.Small" Disabled="@(Disabled || CurrentPage >= PageCount)"
+              OnClick="LastAsync">@Interceptor.Handle("Paginator_Last").Value</UiButton>
+    <label class="ui-paginator__size">
+        <span>@Interceptor.Handle("Paginator_PageSize").Value</span>
+        <select value="@PageSize" disabled="@Disabled" @onchange="OnPageSizeChangedAsync">
+            @foreach (int size in PageSizeOptions)
+            {
+                <option value="@size" selected="@(size == PageSize)">@size</option>
+            }
+        </select>
+    </label>
+</nav>

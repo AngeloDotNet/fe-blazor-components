@@ -1,0 +1,11 @@
+@namespace AngeloDotNet.Blazor.Ui.Data
+@typeparam TItem
+@using MudBlazor
+
+<MudTreeView T="TItem" SelectionMode="MudBlazor.SelectionMode.SingleSelection" SelectedValue="SelectedItem"
+             SelectedValueChanged="OnSelectedValueChangedAsync" Dense="true" Hover="true">
+    @foreach (TItem item in _roots)
+    {
+        <UiTreeNode TItem="TItem" Item="item" ChildrenSelector="ChildrenSelector" ItemTemplate="ItemTemplate" ExpandAll="ExpandAll" />
+    }
+</MudTreeView>
