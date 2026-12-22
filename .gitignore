@@ -150,6 +150,8 @@ ipch/
 
 # Visual Studio Trace Files
 *.e2e
+# La cartella dei test nel browser non è un file di tracce
+!tests/Gallery.E2E/
 
 # TFS 2012 Local Workspace
 $tf/

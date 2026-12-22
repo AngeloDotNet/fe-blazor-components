@@ -329,3 +329,7 @@ dotnet_diagnostic.CA5372.severity = error
 dotnet_diagnostic.CA2300.severity = error
 dotnet_diagnostic.CA2301.severity = error
 dotnet_diagnostic.CA2302.severity = error
+
+# --- Test: i nomi nella forma Metodo_comportamento_atteso usano il trattino basso ---
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none
