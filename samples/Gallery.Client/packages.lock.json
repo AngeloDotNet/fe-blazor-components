@@ -249,7 +249,7 @@
       "angelodotnet.blazor.ui.fluentvalidation": {
         "type": "Project",
         "dependencies": {
-          "AngeloDotNet.Blazor.Ui": "[0.1.0, )",
+          "AngeloDotNet.Blazor.Ui": "[0.1.1, )",
           "FluentValidation": "[12.2.0, )",
           "Microsoft.AspNetCore.Components.Forms": "[10.0.16, )"
         }

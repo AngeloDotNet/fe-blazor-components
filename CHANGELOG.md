@@ -4,6 +4,23 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Rilascio 0.1.1
+
+È la prima versione pubblicata: la 0.1.0 non è arrivata sul feed e ne contiene le stesse funzioni.
+
+**Corretto:**
+- La pubblicazione accetta un feed in `http`.
+
+### Pubblicazione verso un feed in HTTP
+
+**Perché:** il feed è per ora in `http` e il job di pubblicazione accettava solo `https`: la prima esecuzione si è fermata prima di inviare qualcosa.
+
+**Cosa:** `.github/workflows/publish.yml` accetta un indirizzo `http` o `https` e passa `--allow-insecure-connections` a `dotnet nuget push`; rischio annotato nell'ADR 0001.
+
+**Verifica:** push di prova verso un feed locale in HTTP, rifiutato senza l'opzione e riuscito con l'opzione; controllo sull'indirizzo provato con valori validi e non.
+
+**Note:** chiave e pacchetti viaggiano in chiaro finché il feed non passa a `https`.
+
 ### Rilascio 0.1.0
 
 **Aggiunto:**
