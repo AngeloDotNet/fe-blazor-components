@@ -175,4 +175,11 @@
   <data name="ShellReports" xml:space="preserve"><value>Reports</value></data>
   <data name="ShellMonthly" xml:space="preserve"><value>Monthly report</value></data>
   <data name="ShellCount" xml:space="preserve"><value>Count</value></data>
+
+  <data name="CompositePage" xml:space="preserve"><value>Composite components</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Empty state</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>No orders</value></data>
+  <data name="EmptyDescription" xml:space="preserve"><value>The orders you create show up here.</value></data>
+  <data name="EmptyAction" xml:space="preserve"><value>Create an order</value></data>
+  <data name="EmptyCreated" xml:space="preserve"><value>Order created</value></data>
 </root>

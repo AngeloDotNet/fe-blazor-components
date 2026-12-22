@@ -1,0 +1,34 @@
+@page "/composite"
+@using AngeloDotNet.Blazor.Ui.Composite
+@using AngeloDotNet.Blazor.Ui.Layout
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<PageTitle>@Texts["CompositePage"]</PageTitle>
+
+<div class="gallery">
+
+    <UiPageHeader Title="@Texts["CompositePage"]">
+        <Actions>
+            <a href="">@Texts["BackHome"]</a>
+        </Actions>
+    </UiPageHeader>
+
+    <section aria-labelledby="empty-title">
+        <h2 id="empty-title">@Texts["EmptyState"]</h2>
+
+        <UiEmptyState Title="@Texts["EmptyTitle"]" Description="@Texts["EmptyDescription"]" Icon="@Icons.Material.Filled.Inbox">
+            <Actions>
+                @* Durante il prerendering il pulsante è disattivato: i clic andrebbero persi *@
+                <UiButton Disabled="!RendererInfo.IsInteractive" OnClick="Create">@Texts["EmptyAction"]</UiButton>
+            </Actions>
+        </UiEmptyState>
+        <p role="status" data-testid="empty-result">@_emptyResult</p>
+    </section>
+
+</div>
+
+@code {
+    private string? _emptyResult;
+
+    private void Create() => _emptyResult = Texts["EmptyCreated"];
+}
