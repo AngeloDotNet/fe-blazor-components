@@ -4,6 +4,14 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Sidebar e struttura dell'applicazione
+
+**Perché:** ultimo passo dei componenti di overlay, navigazione e layout (#41).
+
+**Cosa:** `UiAppShell` e `UiSidebar` in `src/AngeloDotNet.Blazor.Ui/Layout/`: barra in alto, sidebar richiudibile su schermo largo e pannello sovrapposto su schermo stretto, voci con `Href` o `OnClick`, evidenziata la sola voce più specifica; modulo `ui-shell.js`, testi it/en, pagina `/shell` della galleria.
+
+**Verifica:** build senza avvisi, 426 + 11 test unitari; suite completa nel browser su Chromium, Firefox e WebKit (515 su 515 con i test unitari).
+
 ### Percorso, schede e procedura a passi
 
 **Perché:** quarto passo dei componenti di overlay, navigazione e layout (#40).

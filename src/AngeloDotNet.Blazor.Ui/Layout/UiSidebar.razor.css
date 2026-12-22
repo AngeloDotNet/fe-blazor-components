@@ -1,0 +1,66 @@
+/* Colori solo dal tema */
+
+.ui-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ui-sidebar__list .ui-sidebar__list {
+    margin-top: 0.25rem;
+    padding-inline-start: 1.25rem;
+}
+
+/* Le voci sono in un frammento di rendering: ::deep le raggiunge tutte */
+.ui-sidebar ::deep .ui-sidebar__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: var(--mud-default-borderradius);
+    background: none;
+    color: var(--mud-palette-text-primary);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.ui-sidebar ::deep .ui-sidebar__item:hover {
+    background: var(--mud-palette-action-default-hover);
+}
+
+.ui-sidebar ::deep .ui-sidebar__item:focus-visible {
+    outline: 2px solid var(--mud-palette-primary);
+    outline-offset: -2px;
+}
+
+/* La voce corrente non si distingue solo dal colore */
+.ui-sidebar ::deep .ui-sidebar__item.active {
+    background: var(--mud-palette-action-default-hover);
+    box-shadow: inset 3px 0 0 var(--mud-palette-primary);
+    font-weight: 600;
+}
+
+.ui-sidebar ::deep .ui-sidebar__item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Il segno di apertura del gruppo va in fondo alla riga: con «flex» quello nativo sparisce */
+.ui-sidebar ::deep summary.ui-sidebar__item::after {
+    content: "▸";
+    margin-inline-start: auto;
+}
+
+.ui-sidebar ::deep details[open] > summary.ui-sidebar__item::after {
+    content: "▾";
+}

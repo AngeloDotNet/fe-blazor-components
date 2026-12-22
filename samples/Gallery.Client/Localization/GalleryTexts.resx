@@ -168,4 +168,11 @@
   <data name="StepConfirmBody" xml:space="preserve"><value>Controlla i dati e completa.</value></data>
   <data name="StepNameRequired" xml:space="preserve"><value>Il nome è obbligatorio.</value></data>
   <data name="StepDone" xml:space="preserve"><value>Completato: {0}</value></data>
+  <data name="ShellPage" xml:space="preserve"><value>Struttura dell'applicazione</value></data>
+  <data name="ShellTitle" xml:space="preserve"><value>Gestionale di prova</value></data>
+  <data name="ShellFooter" xml:space="preserve"><value>Piè di pagina di esempio</value></data>
+  <data name="ShellOverview" xml:space="preserve"><value>Panoramica</value></data>
+  <data name="ShellReports" xml:space="preserve"><value>Rapporti</value></data>
+  <data name="ShellMonthly" xml:space="preserve"><value>Rapporto mensile</value></data>
+  <data name="ShellCount" xml:space="preserve"><value>Conta</value></data>
 </root>
