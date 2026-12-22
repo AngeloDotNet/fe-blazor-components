@@ -1,0 +1,43 @@
+@page "/navigation"
+@using AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.Navigation
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<PageTitle>@Texts["NavigationPage"]</PageTitle>
+
+<div class="gallery">
+
+    <UiPageHeader Title="@Texts["NavigationPage"]">
+        <Actions>
+            <a href="">@Texts["BackHome"]</a>
+        </Actions>
+    </UiPageHeader>
+
+    @* Durante il prerendering il menu è disattivato: i clic andrebbero persi *@
+    <div>
+        <UiMenu Text="@Texts["MenuOpen"]" Items="_items" Disabled="!RendererInfo.IsInteractive" />
+    </div>
+
+    <UiContextMenu Label="@Texts["ContextArea"]" Items="_items">
+        <p>@Texts["ContextHint"]</p>
+    </UiContextMenu>
+
+    <p role="status" data-testid="menu-result">@_result</p>
+
+</div>
+
+@code {
+    private IReadOnlyList<UiMenuItem> _items = [];
+    private string? _result;
+
+    /// <inheritdoc />
+    protected override void OnInitialized() => _items =
+    [
+        Action("MenuRename"),
+        new(Texts["MenuExport"]) { Children = [Action("MenuExportCsv")] },
+        new(Texts["MenuHome"]) { Href = "layout" },
+    ];
+
+    private UiMenuItem Action(string key) =>
+        new(Texts[key]) { OnClick = EventCallback.Factory.Create(this, () => _result = Texts["MenuChosen", Texts[key].Value]) };
+}
