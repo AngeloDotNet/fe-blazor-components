@@ -1,0 +1,90 @@
+@namespace AngeloDotNet.Blazor.Ui.Composite
+@using Microsoft.AspNetCore.Components.Forms
+@typeparam TModel where TModel : class
+@implements IDisposable
+
+@* Solo i campi: form, validatore, pulsanti e invio restano dell'applicazione *@
+<div class="ui-form-fields">
+    @* La chiave cambia con il modello: InputBase associa il campo al primo modello che riceve *@
+    <div class="ui-form-fields__list" @key="_modelKey">
+        @{
+            UiFormFieldsContext<TModel> context = new(Model, this, EditContext, _submitted);
+        }
+        @foreach (var field in Schema.Fields)
+        {
+            <div class="ui-form-fields__item" @key="field">
+                @{
+                    field(__builder, context);
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private TModel? _model;
+    private object _modelKey = new();
+    private EditContext? _subscribedContext;
+    private bool _submitted;
+
+    [CascadingParameter]
+    private EditContext? EditContext { get; set; }
+
+    /// <summary>Il modello; dentro un <c>EditForm</c> è lo stesso del form.</summary>
+    [Parameter, EditorRequired]
+    public TModel Model { get; set; } = null!;
+
+    /// <summary>Lo schema dei campi.</summary>
+    [Parameter, EditorRequired]
+    public UiFormSchema<TModel> Schema { get; set; } = null!;
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        ArgumentNullException.ThrowIfNull(Model);
+        ArgumentNullException.ThrowIfNull(Schema);
+
+        if (!ReferenceEquals(Model, _model))
+        {
+            _model = Model;
+            _modelKey = new object();
+        }
+
+        if (ReferenceEquals(EditContext, _subscribedContext))
+        {
+            return;
+        }
+
+        Unsubscribe();
+        _submitted = false;
+
+        if (EditContext is not null)
+        {
+            EditContext.OnValidationRequested += OnValidationRequested;
+            EditContext.OnValidationStateChanged += OnValidationStateChanged;
+            _subscribedContext = EditContext;
+        }
+    }
+
+    /// <summary>Sgancia la gestione della validazione dal form.</summary>
+    public void Dispose() => Unsubscribe();
+
+    private void OnValidationRequested(object? sender, ValidationRequestedEventArgs args)
+    {
+        _submitted = true;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    // I messaggi possono arrivare dopo la richiesta di validazione: il campo dei file si aggiorna anche allora
+    private void OnValidationStateChanged(object? sender, ValidationStateChangedEventArgs args) => _ = InvokeAsync(StateHasChanged);
+
+    private void Unsubscribe()
+    {
+        if (_subscribedContext is not null)
+        {
+            _subscribedContext.OnValidationRequested -= OnValidationRequested;
+            _subscribedContext.OnValidationStateChanged -= OnValidationStateChanged;
+            _subscribedContext = null;
+        }
+    }
+}

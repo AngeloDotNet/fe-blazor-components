@@ -1,0 +1,11 @@
+@namespace AngeloDotNet.Blazor.Ui.Composite
+
+<div class="ui-search-bar" role="search">
+    <MudTextField T="string" @ref="_field" Value="_text" ValueChanged="OnTextChangedAsync" Immediate="true"
+                  Label="@(Label ?? Interceptor.Handle("UiSearchBar_Label").Value)" Placeholder="@Placeholder"
+                  Disabled="Disabled" Variant="MudBlazor.Variant.Outlined" Class="ui-field" OnKeyDown="OnKeyDownAsync"
+                  Adornment="@(_text.Length == 0 || Disabled ? Adornment.None : Adornment.End)"
+                  AdornmentIcon="@Icons.Material.Filled.Clear"
+                  AdornmentAriaLabel="@Interceptor.Handle("UiSearchBar_Clear").Value"
+                  OnAdornmentClick="ClearAsync" />
+</div>

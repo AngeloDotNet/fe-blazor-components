@@ -26,6 +26,10 @@ public sealed class UiInputNumber<TValue> : UiInputBase<TValue>
     [Parameter]
     public string? Placeholder { get; set; }
 
+    // Con un tipo non annullabile un limite non indicato varrebbe 0: si applica solo se l'applicazione lo passa
+    private bool _hasMin;
+    private bool _hasMax;
+
     /// <summary>Valore minimo suggerito al controllo; non sostituisce la validazione.</summary>
     [Parameter]
     public TValue? Min { get; set; }
@@ -33,6 +37,15 @@ public sealed class UiInputNumber<TValue> : UiInputBase<TValue>
     /// <summary>Valore massimo suggerito al controllo; non sostituisce la validazione.</summary>
     [Parameter]
     public TValue? Max { get; set; }
+
+    /// <inheritdoc />
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        _hasMin |= parameters.TryGetValue<TValue>(nameof(Min), out _);
+        _hasMax |= parameters.TryGetValue<TValue>(nameof(Max), out _);
+
+        return base.SetParametersAsync(parameters);
+    }
 
     // La dimensione piccola si ottiene con i soli spazi ridotti, come per il campo di testo
     private Typo TextStyle => Size == UiSize.Large ? Typo.h6 : Typo.body1;
@@ -50,12 +63,12 @@ public sealed class UiInputNumber<TValue> : UiInputBase<TValue>
 
         // Il controllo sottostante è di testo: i limiti e il tipo numerico passano come attributi HTML
         Dictionary<string, object?> attributes = ForwardedAttributes;
-        if (Min is not null)
+        if (_hasMin && Min is not null)
         {
             attributes["min"] = Convert.ToString(Min, NumberCulture);
         }
 
-        if (Max is not null)
+        if (_hasMax && Max is not null)
         {
             attributes["max"] = Convert.ToString(Max, NumberCulture);
         }

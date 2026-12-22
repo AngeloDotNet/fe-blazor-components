@@ -1,0 +1,18 @@
+@namespace AngeloDotNet.Blazor.Ui.Composite
+@using AngeloDotNet.Blazor.Ui.Layout
+
+<div class="ui-empty-state">
+    @if (!string.IsNullOrEmpty(Icon))
+    {
+        <MudIcon Icon="@Icon" Class="ui-empty-state__icon" />
+    }
+    @UiHeading.Render(HeadingLevel, "ui-empty-state__title", @<text>@Title</text>)
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="ui-empty-state__description">@Description</p>
+    }
+    @if (Actions is not null)
+    {
+        <div class="ui-empty-state__actions">@Actions</div>
+    }
+</div>

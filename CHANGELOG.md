@@ -4,6 +4,50 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Form generato da uno schema
+
+**Perché:** quarto passo dei componenti compositi (#61).
+
+**Cosa:** `UiFormFields`, `UiFormSchema<TModel>` e `UiFieldSettings` in `src/AngeloDotNet.Blazor.Ui/Composite/`: 18 tipi di campo indicati con espressioni sul modello, dentro l’`EditForm` dell’applicazione. `UiFileUpload` ha il nuovo parametro `Error`. Sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+### Limiti dei campi numerici
+
+**Perché:** con un tipo non annullabile, per esempio `int`, il campo riceveva `min=0` e `max=0` anche senza limiti indicati.
+
+**Cosa:** `UiInputNumber` applica `Min` e `Max` solo se l’applicazione li passa.
+
+**Verifica:** test unitario rosso prima della correzione e verde dopo.
+
+### Conferma con motivo
+
+**Perché:** terzo passo dei componenti compositi (#60).
+
+**Cosa:** `IUiConfirmReasonService` in `src/AngeloDotNet.Blazor.Ui/Composite/`: motivo obbligatorio, soli spazi rifiutati, focus sul campo all'apertura; testi it/en; sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+**Note:** un `UiButton` che attende una finestra va usato con `AutoLoading="false"`, altrimenti il focus non torna al pulsante (#62).
+
+### Barra di ricerca
+
+**Perché:** secondo passo dei componenti compositi (#59).
+
+**Cosa:** `UiSearchBar` e `UiSearchRequest` in `src/AngeloDotNet.Blazor.Ui/Composite/`, con ritardo di 300 ms, Invio, cancellazione e annullamento delle ricerche superate; testi it/en; sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+### Stato vuoto
+
+**Perché:** primo passo dei componenti compositi (#58).
+
+**Cosa:** `UiEmptyState` in `src/AngeloDotNet.Blazor.Ui/Composite/`; pagina `/composite` della galleria.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+**Note:** l'aggiornamento di Playwright richiede di reinstallare i browser (`playwright.ps1 install`).
+
 ### MudBlazor 9.15.0
 
 **Perché:** aggiornamento della libreria di base (#54).

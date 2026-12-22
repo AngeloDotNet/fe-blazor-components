@@ -1,0 +1,127 @@
+@page "/composite"
+@using AngeloDotNet.Blazor.Ui.Composite
+@using AngeloDotNet.Blazor.Ui.Layout
+@using AngeloDotNet.Blazor.Ui.FluentValidation
+@using Gallery.Client.Models
+@inject IStringLocalizer<GalleryTexts> Texts
+@inject IUiConfirmReasonService ConfirmReason
+@implements IDisposable
+
+<PageTitle>@Texts["CompositePage"]</PageTitle>
+
+<div class="gallery">
+
+    <UiPageHeader Title="@Texts["CompositePage"]">
+        <Actions>
+            <a href="">@Texts["BackHome"]</a>
+        </Actions>
+    </UiPageHeader>
+
+    <section aria-labelledby="empty-title">
+        <h2 id="empty-title">@Texts["EmptyState"]</h2>
+
+        <UiEmptyState Title="@Texts["EmptyTitle"]" Description="@Texts["EmptyDescription"]" Icon="@Icons.Material.Filled.Inbox">
+            <Actions>
+                @* Durante il prerendering il pulsante è disattivato: i clic andrebbero persi *@
+                <UiButton Disabled="!RendererInfo.IsInteractive" OnClick="Create">@Texts["EmptyAction"]</UiButton>
+            </Actions>
+        </UiEmptyState>
+        <p role="status" data-testid="empty-result">@_emptyResult</p>
+    </section>
+
+    <section aria-labelledby="search-title">
+        <h2 id="search-title">@Texts["SearchBar"]</h2>
+
+        <UiSearchBar Placeholder="@Texts["SearchPlaceholder"]" Disabled="!RendererInfo.IsInteractive" OnSearch="Search" />
+        @if (Found.Length == 0)
+        {
+            <UiEmptyState Title="@Texts["SearchNone"]" Description="@Texts["SearchNoneHint"]" HeadingLevel="3" />
+        }
+        <p role="status" data-testid="search-result">@Texts["SearchResult", string.Join(", ", Found)]</p>
+    </section>
+
+    <section aria-labelledby="reason-title">
+        <h2 id="reason-title">@Texts["ConfirmReason"]</h2>
+
+        <UiButton Variant="UiVariant.Danger" AutoLoading="false" Disabled="!RendererInfo.IsInteractive" OnClick="AskReasonAsync">@Texts["ReasonOpen"]</UiButton>
+        <p role="status" data-testid="reason-result">@_reasonResult</p>
+    </section>
+
+    <section aria-labelledby="builder-title">
+        <h2 id="builder-title">@Texts["FbTitle"]</h2>
+
+        @* I campi compaiono quando la pagina è interattiva: quanto digitato durante il prerendering andrebbe perso *@
+        @if (RendererInfo.IsInteractive)
+        {
+            <EditForm EditContext="_formContext" OnValidSubmit="SaveForm" FormName="schema" novalidate>
+                <UiFormFields Model="_form" Schema="_schema" />
+                <UiButton Type="UiButtonType.Submit">@Texts["FbSave"]</UiButton>
+            </EditForm>
+        }
+        <p role="status" data-testid="form-result">@_formResult</p>
+    </section>
+
+</div>
+
+@code {
+    private string? _emptyResult;
+    private string? _reasonResult;
+
+    private async Task AskReasonAsync()
+    {
+        string? reason = await ConfirmReason.ConfirmAsync(Texts["ReasonMessage"]);
+        _reasonResult = reason is null ? Texts["ReasonNone"] : Texts["ReasonGiven", reason];
+    }
+    private string _query = string.Empty;
+
+    private string[] Found => [.. Texts["Fruits"].Value.Split(',').Where(f => f.Contains(_query, StringComparison.CurrentCultureIgnoreCase))];
+
+    private void Search(UiSearchRequest request) => _query = request.Text;
+
+    private void Create() => _emptyResult = Texts["EmptyCreated"];
+
+    private readonly FormSample _form = new();
+    private readonly UiFormSchema<FormSample> _schema = new();
+    private EditContext _formContext = null!;
+    private IDisposable? _formValidation;
+    private string? _formResult;
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        _formContext = new EditContext(_form);
+        _formValidation = _formContext.EnableUiFluentValidation(new FormSampleValidator());
+
+        UiOption<string>[] cities = [new("to", "Torino"), new("mi", "Milano")];
+        UiOption<string>[] shipping = [new("std", Texts["FbStandard"]), new("fast", Texts["FbExpress"])];
+
+        _schema.Text(m => m.Name, Texts["FbName"], settings: new UiFieldSettings { Required = true })
+            .TextArea(m => m.Notes, Texts["FbNotes"])
+            .Password(m => m.Password, Texts["FbPassword"], showStrength: true)
+            .Number(m => m.Quantity, Texts["FbQuantity"], min: 1, max: 10)
+            .Number(m => m.Discount, Texts["FbDiscount"])
+            .Checkbox(m => m.Accepted, Texts["FbAccepted"])
+            .Toggle(m => m.Urgent, Texts["FbUrgent"])
+            .Select(m => m.City, Texts["FbCity"], cities)
+            .Radio(m => m.Shipping, Texts["FbShipping"], shipping)
+            .MultiSelect(m => m.Tags, Texts["FbTags"], cities)
+            .Date(m => m.Day, Texts["FbDay"])
+            .DateRange(m => m.Period, Texts["FbPeriod"])
+            .MultiDate(m => m.Days, Texts["FbDays"])
+            .Time(m => m.Hour, Texts["FbHour"])
+            .Masked(m => m.Code, Texts["FbCode"], "000-000")
+            .Slider(m => m.Level, Texts["FbLevel"])
+            .Color(m => m.Color, Texts["FbColor"])
+            .Autocomplete<string?>(m => m.Customer, Texts["FbCustomer"], (text, _) =>
+                Task.FromResult<IReadOnlyList<UiOption<string?>>>(
+                    [.. cities.Where(c => c.Label.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+                        .Select(c => new UiOption<string?>(c.Value, c.Label))]))
+            .File(m => m.Files, Texts["FbFiles"]);
+    }
+
+    private void SaveForm() => _formResult = Texts["FbSaved", _form.Name!, _form.Quantity,
+        _form.City == "mi" ? "Milano" : "Torino", _form.Accepted, _form.Files.Count];
+
+    /// <inheritdoc />
+    public void Dispose() => _formValidation?.Dispose();
+}

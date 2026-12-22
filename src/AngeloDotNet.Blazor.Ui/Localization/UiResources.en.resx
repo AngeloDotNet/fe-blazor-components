@@ -214,4 +214,10 @@
   <data name="UiSidebar_Label" xml:space="preserve"><value>Main navigation</value></data>
   <data name="SplitButton_ToggleMenu" xml:space="preserve"><value>More options</value></data>
   <data name="SplitButton_ToggleMenuFor" xml:space="preserve"><value>More options for {0}</value></data>
+
+  <data name="UiSearchBar_Label" xml:space="preserve"><value>Search</value></data>
+  <data name="UiSearchBar_Clear" xml:space="preserve"><value>Clear search</value></data>
+
+  <data name="UiConfirmReason_Title" xml:space="preserve"><value>Confirm</value></data>
+  <data name="UiConfirmReason_Label" xml:space="preserve"><value>Reason</value></data>
 </root>
