@@ -41,4 +41,32 @@ public sealed class CompositeTests(GalleryServers servers) : GalleryPageTest(ser
         await Expect(result).ToHaveTextAsync("Trovati: Mela, Pera, Melone, Fico, Uva");
         Assert.Empty(Problems);
     }
+
+    [Theory]
+    [InlineData("Server")]
+    [InlineData("WebAssembly")]
+    public async Task Confirm_with_reason_rejects_spaces_and_gives_focus_back(string renderMode)
+    {
+        IPage page = await OpenAsync(renderMode, "it-IT", ColorScheme.Light, "composite");
+        ILocator open = Button(page, "Annulla l'ordine");
+        ILocator dialog = page.GetByRole(AriaRole.Dialog, new() { Name = "Conferma" });
+        ILocator reason = dialog.GetByRole(AriaRole.Textbox, new() { Name = "Motivo" });
+
+        // Da tastiera: WebKit non dà il focus a un pulsante cliccato, e non ci sarebbe un focus da restituire
+        await open.PressAsync("Enter");
+        await Expect(reason).ToBeFocusedAsync();
+        await reason.PressSequentiallyAsync("   ");
+        await Expect(Button(page, "Conferma")).ToBeDisabledAsync();
+        await reason.PressSequentiallyAsync("doppione");
+        await Button(page, "Conferma").ClickAsync();
+        await Expect(page.GetByTestId("reason-result")).ToHaveTextAsync("Motivo: doppione");
+        await Expect(open).ToBeFocusedAsync();
+
+        await open.PressAsync("Enter");
+        await Expect(reason).ToBeFocusedAsync();
+        await page.Keyboard.PressAsync("Escape");
+        await Expect(page.GetByTestId("reason-result")).ToHaveTextAsync("Operazione annullata");
+        await Expect(open).ToBeFocusedAsync();
+        Assert.Empty(Problems);
+    }
 }
