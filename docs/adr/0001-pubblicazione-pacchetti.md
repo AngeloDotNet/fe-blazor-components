@@ -44,7 +44,7 @@ Un workflow `publish.yml`, avviato solo dal push di un tag, con tre job:
 | Action compromessa | action fissate allo SHA completo | revisione del workflow |
 | Pull request che ottiene i secret | nessun trigger da pull request | revisione del workflow |
 | Chiave o indirizzo nei log | solo secret di GitHub (mascherati), nessuna stampa | controllo dei log al primo rilascio |
-| Chiave inviata in chiaro | il push si ferma se l'indirizzo non è `https` | revisione del workflow |
+| Chiave inviata in chiaro | nessuna: il feed è per ora in `http` (vedi «Rischi che restano») | — |
 | Sovrascrittura di una versione pubblicata | `--skip-duplicate`; il feed deve rifiutare la sovrascrittura | impostazione del server, a cura di chi lo gestisce |
 
 I controlli sul tag stanno in uno script in `.github/scripts/`, eseguibile anche in locale.
@@ -53,6 +53,7 @@ I controlli sul tag stanno in uno script in `.github/scripts/`, eseguibile anche
 
 - Chi ha accesso in scrittura può pubblicare creando un tag su un commit di `main`: la protezione dei tag è un'impostazione del repository, a cura del proprietario.
 - I pacchetti non sono firmati.
+- Il feed è per ora in `http`, per scelta del proprietario (2026-12-22): chiave e pacchetti viaggiano in chiaro e chi intercetta il traffico può pubblicare sul feed. Quando il feed passa a `https`: cambiare la chiave, togliere `--allow-insecure-connections` e accettare di nuovo solo indirizzi `https`.
 - La suite nel browser non gira durante la pubblicazione: si esegue a fine fase, come per la CI.
 
 ## Conseguenze
