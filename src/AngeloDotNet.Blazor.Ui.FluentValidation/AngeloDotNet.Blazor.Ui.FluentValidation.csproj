@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Validazione FluentValidation per i form di AngeloDotNet.Blazor.Ui: nomi visualizzati e messaggi per campo.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AngeloDotNet.Blazor.Ui.FluentValidation.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AngeloDotNet.Blazor.Ui\AngeloDotNet.Blazor.Ui.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Forms" />
+  </ItemGroup>
+</Project>

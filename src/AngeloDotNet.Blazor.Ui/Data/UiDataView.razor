@@ -1,0 +1,22 @@
+@namespace AngeloDotNet.Blazor.Ui.Data
+@typeparam TItem
+
+<div class="ui-data-view">
+    @if (_pageItems.Count == 0)
+    {
+        <p class="ui-data-view__empty">@Interceptor.Handle("UiDataView_Empty").Value</p>
+    }
+    else
+    {
+        <ul class="ui-data-view__list">
+            @foreach (TItem item in _pageItems)
+            {
+                <li class="ui-data-view__item">@RenderItem(item)</li>
+            }
+        </ul>
+    }
+
+    <UiPaginator PageNumber="_pageNumber" PageNumberChanged="OnPageChangedAsync"
+                 PageSize="_pageSize" PageSizeChanged="OnPageSizeChangedAsync"
+                 TotalCount="_items.Count" />
+</div>

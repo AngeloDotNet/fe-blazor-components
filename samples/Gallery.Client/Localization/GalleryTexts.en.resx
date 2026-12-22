@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error" xml:space="preserve"><value>An error occurred.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Page not found</value></data>
+  <data name="RunningOn" xml:space="preserve"><value>Running on:</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>System</value></data>
+  <data name="Title" xml:space="preserve"><value>Component gallery</value></data>
+  <data name="BackHome" xml:space="preserve"><value>Back to the home page</value></data>
+  <data name="Buttons" xml:space="preserve"><value>Buttons</value></data>
+  <data name="Components" xml:space="preserve"><value>Components</value></data>
+  <data name="DisabledButton" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="EmailInvalid" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Form" xml:space="preserve"><value>Form</value></data>
+  <data name="IconAfter" xml:space="preserve"><value>Icon after</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="NameHint" xml:space="preserve"><value>What we should call you</value></data>
+  <data name="NameRequired" xml:space="preserve"><value>The name is required.</value></data>
+  <data name="OnChange" xml:space="preserve"><value>Updates on leaving</value></data>
+  <data name="OnInput" xml:space="preserve"><value>Updates while typing</value></data>
+  <data name="Runs" xml:space="preserve"><value>Runs:</value></data>
+  <data name="Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Sent" xml:space="preserve"><value>Sent: {0}</value></data>
+  <data name="SlowAction" xml:space="preserve"><value>Slow action</value></data>
+  <data name="Standalone" xml:space="preserve"><value>Fields without a form</value></data>
+  <data name="Value" xml:space="preserve"><value>Value:</value></data>
+  <data name="Variant_Danger" xml:space="preserve"><value>Danger</value></data>
+  <data name="Variant_Ghost" xml:space="preserve"><value>Ghost</value></data>
+  <data name="Variant_Primary" xml:space="preserve"><value>Primary</value></data>
+  <data name="Variant_Secondary" xml:space="preserve"><value>Secondary</value></data>
+  <data name="WithIcon" xml:space="preserve"><value>With icon</value></data>
+  <data name="TextAndNumbers" xml:space="preserve"><value>Text and numbers</value></data>
+  <data name="Note" xml:space="preserve"><value>Notes</value></data>
+  <data name="NoteHint" xml:space="preserve"><value>Up to 200 characters</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="QuantityHint" xml:space="preserve"><value>From 1 to 10</value></data>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>At least 8 characters</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Messages</value></data>
+  <data name="InfoMessage" xml:space="preserve"><value>Saving starts automatically.</value></data>
+  <data name="SuccessTitle" xml:space="preserve"><value>Saved</value></data>
+  <data name="SuccessMessage" xml:space="preserve"><value>Your changes have been recorded.</value></data>
+  <data name="WarningMessage" xml:space="preserve"><value>The connection is slow: the operation may take a while.</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>The form could not be sent.</value></data>
+  <data name="LoadingTitle" xml:space="preserve"><value>Loading</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>Progress</value></data>
+  <data name="ProgressFile" xml:space="preserve"><value>File upload</value></data>
+  <data name="ProgressWait" xml:space="preserve"><value>Waiting for the server</value></data>
+  <data name="ProgressCircle" xml:space="preserve"><value>Processing</value></data>
+  <data name="ProgressCircleWait" xml:space="preserve"><value>Waiting</value></data>
+  <data name="ProgressAdvance" xml:space="preserve"><value>Advance</value></data>
+  <data name="NotificationsTitle" xml:space="preserve"><value>Notifications</value></data>
+  <data name="NotifyInfo" xml:space="preserve"><value>Show information</value></data>
+  <data name="NotifyError" xml:space="preserve"><value>Show error</value></data>
+  <data name="NotifyTimed" xml:space="preserve"><value>Show for two seconds</value></data>
+  <data name="NotifyInfoMessage" xml:space="preserve"><value>The save has started.</value></data>
+  <data name="NotifyErrorMessage" xml:space="preserve"><value>The save failed.</value></data>
+  <data name="NotifyTimedMessage" xml:space="preserve"><value>Temporary message.</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>Confirm</value></data>
+  <data name="ConfirmOpen" xml:space="preserve"><value>Delete item</value></data>
+  <data name="ConfirmQuestion" xml:space="preserve"><value>Do you want to delete this item? The operation cannot be undone.</value></data>
+  <data name="ConfirmDialogTitle" xml:space="preserve"><value>Deletion</value></data>
+  <data name="ConfirmResult" xml:space="preserve"><value>Outcome</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Deleted</value></data>
+  <data name="NotDeleted" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="ExtrasTitle" xml:space="preserve"><value>More elements</value></data>
+  <data name="TooltipTarget" xml:space="preserve"><value>Hover or use Tab</value></data>
+  <data name="TooltipText" xml:space="preserve"><value>Save the changes to the server</value></data>
+  <data name="BadgeMessages" xml:space="preserve"><value>Messages</value></data>
+  <data name="BadgeMany" xml:space="preserve"><value>Activity</value></data>
+  <data name="BadgeZero" xml:space="preserve"><value>No warnings</value></data>
+  <data name="Tags" xml:space="preserve"><value>Tags</value></data>
+  <data name="Choices" xml:space="preserve"><value>Choices</value></data>
+  <data name="Terms" xml:space="preserve"><value>I accept the terms</value></data>
+  <data name="TermsHint" xml:space="preserve"><value>Required to send the form</value></data>
+  <data name="Notify" xml:space="preserve"><value>Receive notifications</value></data>
+  <data name="Answer" xml:space="preserve"><value>Answer</value></data>
+  <data name="AnswerHint" xml:space="preserve"><value>Two options share the same label</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+  <data name="Selections" xml:space="preserve"><value>Selections</value></data>
+  <data name="Country" xml:space="preserve"><value>Country</value></data>
+  <data name="CountryPlaceholder" xml:space="preserve"><value>Choose a country</value></data>
+  <data name="Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="CityHint" xml:space="preserve"><value>Type to search for a city</value></data>
+  <data name="Attachment" xml:space="preserve"><value>Attachments</value></data>
+  <data name="AttachmentHint" xml:space="preserve"><value>Up to two files, 1 KB each</value></data>
+  <data name="Files" xml:space="preserve"><value>Files chosen</value></data>
+  <data name="Dates" xml:space="preserve"><value>Dates and times</value></data>
+  <data name="Date" xml:space="preserve"><value>Date</value></data>
+  <data name="DateHint" xml:space="preserve"><value>Pick from the calendar</value></data>
+  <data name="Stay" xml:space="preserve"><value>Stay</value></data>
+  <data name="Days" xml:space="preserve"><value>Days</value></data>
+  <data name="DaysHint" xml:space="preserve"><value>Add one date at a time, then remove the wrong ones from the chips</value></data>
+  <data name="Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Controls" xml:space="preserve"><value>More controls</value></data>
+  <data name="Code" xml:space="preserve"><value>Code</value></data>
+  <data name="CodeHint" xml:space="preserve"><value>Three digits, a dash, four digits</value></data>
+  <data name="Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Color" xml:space="preserve"><value>Color</value></data>
+  <data name="ColorHint" xml:space="preserve"><value>Pick a color from the palette</value></data>
+  <data name="Validation" xml:space="preserve"><value>Validation with FluentValidation</value></data>
+  <data name="FieldEmail" xml:space="preserve"><value>Mail address</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Register" xml:space="preserve"><value>Register</value></data>
+  <data name="RegistrationSent" xml:space="preserve"><value>Registration sent for {0}</value></data>
+  <data name="Data" xml:space="preserve"><value>Data</value></data>
+  <data name="DataTable" xml:space="preserve"><value>Table</value></data>
+  <data name="DataServer" xml:space="preserve"><value>Table from the server</value></data>
+  <data name="DataView" xml:space="preserve"><value>List</value></data>
+  <data name="DataTree" xml:space="preserve"><value>Tree</value></data>
+  <data name="DataPerson" xml:space="preserve"><value>Person</value></data>
+  <data name="DataCity" xml:space="preserve"><value>City</value></data>
+  <data name="DataAge" xml:space="preserve"><value>Age</value></data>
+  <data name="DataSelected" xml:space="preserve"><value>Selected:</value></data>
+  <data name="DataSelectedItem" xml:space="preserve"><value>Selected:</value></data>
+  <data name="LayoutPage" xml:space="preserve"><value>Layout</value></data>
+  <data name="LayoutSubtitle" xml:space="preserve"><value>Cards, page header and collapsible sections</value></data>
+  <data name="Card" xml:space="preserve"><value>Card</value></data>
+  <data name="CardTitle" xml:space="preserve"><value>Order summary</value></data>
+  <data name="CardSubtitle" xml:space="preserve"><value>Sample order</value></data>
+  <data name="CardBody" xml:space="preserve"><value>Three items in the cart.</value></data>
+  <data name="CardConfirm" xml:space="preserve"><value>Confirm order</value></data>
+  <data name="CardConfirmed" xml:space="preserve"><value>Order confirmed</value></data>
+  <data name="Accordion" xml:space="preserve"><value>Accordion</value></data>
+  <data name="SectionShipping" xml:space="preserve"><value>Shipping</value></data>
+  <data name="SectionShippingBody" xml:space="preserve"><value>Delivery in three days.</value></data>
+  <data name="SectionPayment" xml:space="preserve"><value>Payment</value></data>
+  <data name="SectionPaymentBody" xml:space="preserve"><value>Payment on delivery.</value></data>
+  <data name="OverlayPage" xml:space="preserve"><value>Dialogs and drawers</value></data>
+  <data name="DialogOpen" xml:space="preserve"><value>Open dialog</value></data>
+  <data name="DialogTitle" xml:space="preserve"><value>New name</value></data>
+  <data name="DialogName" xml:space="preserve"><value>Project name</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="DialogSave" xml:space="preserve"><value>Save</value></data>
+  <data name="DialogCanceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="DialogSaved" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="DrawerOpen" xml:space="preserve"><value>Open drawer</value></data>
+  <data name="DrawerTitle" xml:space="preserve"><value>Filters</value></data>
+  <data name="DrawerBody" xml:space="preserve"><value>List filters go here.</value></data>
+  <data name="DrawerDone" xml:space="preserve"><value>Done</value></data>
+</root>

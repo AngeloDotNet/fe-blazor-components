@@ -1,0 +1,48 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using MudBlazor
+@inherits UiInputBase<string?>
+@inject ILocalizationInterceptor Interceptor
+
+@* Selettore di colore nativo: il browser restituisce sempre #rrggbb; l'etichetta è collegata dal browser *@
+<div class="ui-color @CssClass">
+    <label class="ui-choice__label" for="@InputId">
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    <input id="@InputId" type="color" class="ui-color__input" value="@CurrentValue"
+           disabled="@(Disabled || ReadOnly)" aria-required="@(Required ? "true" : null)"
+           aria-invalid="@(ErrorMessage is null ? null : "true")" aria-describedby="@DescribedBy"
+           @attributes="ForwardedAttributes" @oninput="OnChanged" @onblur="MarkBlurred" />
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</div>
+
+@code {
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    private void OnChanged(ChangeEventArgs args) => CurrentValueAsString = args.Value?.ToString();
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out string? result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // Solo #RRGGBB: sette caratteri, il primo è #, il resto cifre esadecimali
+        bool valid = value is { Length: 7 } && value[0] == '#' && value[1..].All(char.IsAsciiHexDigit);
+        result = valid ? value!.ToLowerInvariant() : null;
+        validationErrorMessage = valid ? null : Interceptor.Handle("Color_Invalid").Value;
+        return valid;
+    }
+}

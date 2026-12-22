@@ -1,0 +1,37 @@
+/* Colori solo dal tema: nessun valore scritto qui */
+
+.ui-message {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: var(--mud-default-borderradius);
+}
+
+.ui-message__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.ui-message__content {
+    overflow-wrap: anywhere;
+}
+
+.ui-message--info {
+    color: var(--mud-palette-info);
+}
+
+.ui-message--success {
+    color: var(--mud-palette-success);
+}
+
+.ui-message--warning {
+    color: var(--mud-palette-warning);
+}
+
+.ui-message--error {
+    color: var(--mud-palette-error);
+}

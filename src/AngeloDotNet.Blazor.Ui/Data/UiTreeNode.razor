@@ -1,0 +1,22 @@
+@namespace AngeloDotNet.Blazor.Ui.Data
+@typeparam TItem
+@using MudBlazor
+
+<MudTreeViewItem T="TItem" Value="Item" Expanded="ExpandAll" CanExpand="_children.Count > 0">
+    <Content>
+        @if (ItemTemplate is not null)
+        {
+            @ItemTemplate(Item)
+        }
+        else
+        {
+            @Item?.ToString()
+        }
+    </Content>
+    <ChildContent>
+        @foreach (TItem child in _children)
+        {
+            <UiTreeNode TItem="TItem" Item="child" ChildrenSelector="ChildrenSelector" ItemTemplate="ItemTemplate" ExpandAll="ExpandAll" />
+        }
+    </ChildContent>
+</MudTreeViewItem>

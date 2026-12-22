@@ -1,0 +1,486 @@
+@page "/components"
+@using System.Globalization
+@inject IStringLocalizer<GalleryTexts> Texts
+@inject IUiNotificationService Notifier
+@inject IUiConfirmService Confirmer
+@using AngeloDotNet.Blazor.Ui.FluentValidation
+@using Gallery.Client.Models
+@using AngeloDotNet.Blazor.Ui.Data
+@implements IDisposable
+
+<PageTitle>@Texts["Components"]</PageTitle>
+
+@* Durante il prerendering i controlli sono disattivati: clic e testo digitato andrebbero persi *@
+<div class="gallery">
+
+    <h1>@Texts["Components"]</h1>
+    <p><a href="">@Texts["BackHome"]</a></p>
+
+    <section aria-labelledby="buttons-title">
+        <h2 id="buttons-title">@Texts["Buttons"]</h2>
+
+        @foreach (UiSize size in Enum.GetValues<UiSize>())
+        {
+            <div class="row" @key="size">
+                @foreach (UiVariant variant in Enum.GetValues<UiVariant>())
+                {
+                    <UiButton @key="variant" Variant="variant" Size="size" Disabled="!IsInteractive">
+                        @Texts[$"Variant_{variant}"]
+                    </UiButton>
+                }
+            </div>
+        }
+
+        <div class="row">
+            <UiButton Icon="@Icons.Material.Filled.Save" Disabled="!IsInteractive">@Texts["WithIcon"]</UiButton>
+            <UiButton Icon="@Icons.Material.Filled.ArrowForward" IconPosition="UiIconPosition.End"
+                      Disabled="!IsInteractive">@Texts["IconAfter"]</UiButton>
+            <UiButton Disabled="true">@Texts["DisabledButton"]</UiButton>
+            <UiButton Disabled="!IsInteractive" OnClick="RunSlowActionAsync">@Texts["SlowAction"]</UiButton>
+        </div>
+
+        <p>@Texts["Runs"] <span data-testid="runs">@_runs</span></p>
+    </section>
+
+    <section aria-labelledby="form-title" class="narrow">
+        <h2 id="form-title">@Texts["Form"]</h2>
+
+        <EditForm EditContext="_context" OnSubmit="Submit" FormName="contact" novalidate>
+            <UiInputText @bind-Value="_contact.Name" Label="@Texts["Name"]" Hint="@Texts["NameHint"]"
+                         Required="true" MaxLength="40" autocomplete="name" Disabled="!IsInteractive" />
+            <UiInputText @bind-Value="_contact.Email" Label="@Texts["Email"]" InputType="UiInputTextType.Email"
+                         Placeholder="nome@example.com" Required="true" autocomplete="email"
+                         Disabled="!IsInteractive" />
+            <UiButton Type="UiButtonType.Submit" Disabled="!IsInteractive">@Texts["Send"]</UiButton>
+        </EditForm>
+
+        <p role="status" data-testid="result">@_result</p>
+    </section>
+
+    <section aria-labelledby="validation-title" class="narrow">
+        <h2 id="validation-title">@Texts["Validation"]</h2>
+
+        @* Il modello ha le regole in FluentValidation; i nomi dei campi nei messaggi vengono dalle risorse per lingua *@
+        <EditForm EditContext="_registrationContext" OnSubmit="SubmitRegistration" FormName="registration" novalidate>
+            <UiInputText @bind-Value="_registration.Email" Label="@Texts["FieldEmail"]" InputType="UiInputTextType.Email"
+                         Placeholder="nome@example.com" Required="true" autocomplete="email" Disabled="!IsInteractive" />
+            <UiInputText @bind-Value="_registration.Name" Label="@Texts["FieldName"]" Required="true"
+                         MaxLength="40" autocomplete="name" Disabled="!IsInteractive" />
+            <UiButton Type="UiButtonType.Submit" Disabled="!IsInteractive">@Texts["Register"]</UiButton>
+        </EditForm>
+
+        <ul data-testid="registration-errors">
+            @foreach (string message in _registrationContext.GetValidationMessages())
+            {
+                <li>@message</li>
+            }
+        </ul>
+        <p role="status" data-testid="registration-result">@_registrationResult</p>
+    </section>
+
+    <section aria-labelledby="data-title">
+        <h2 id="data-title">@Texts["Data"]</h2>
+
+        <h3>@Texts["DataTable"]</h3>
+        <div data-testid="local-table">
+            <UiTable Items="_people" Exportable="true" PageSize="5" SelectionMode="UiSelectionMode.Multiple"
+                     @bind-SelectedItems="_selectedPeople">
+                <UiTableColumn Header="@Texts["DataPerson"]" Value="person => person.Name" Sortable="true" SortBy="Name" />
+                <UiTableColumn Header="@Texts["DataCity"]" Value="person => person.City" Sortable="true" SortBy="City" />
+                <UiTableColumn Header="@Texts["DataAge"]" Value="person => person.Age" Sortable="true" SortBy="Age" />
+            </UiTable>
+        </div>
+        <p>@Texts["DataSelected"] <span data-testid="selected-count">@_selectedPeople.Count</span></p>
+
+        <h3>@Texts["DataServer"]</h3>
+        <div data-testid="server-table">
+            <UiTable ServerData="LoadPeopleAsync" ServerExport="ExportPeopleAsync" Exportable="true" PageSize="5">
+                <UiTableColumn Header="@Texts["DataPerson"]" Sortable="true" SortBy="Name" Value="person => person.Name" />
+                <UiTableColumn Header="@Texts["DataCity"]" Sortable="true" SortBy="City" Value="person => person.City" />
+                <UiTableColumn Header="@Texts["DataAge"]" Sortable="true" SortBy="Age" Value="person => person.Age" />
+            </UiTable>
+        </div>
+
+        <h3>@Texts["DataView"]</h3>
+        <div data-testid="data-view">
+            <UiDataView Items="_people" PageSize="4">
+                <ItemTemplate Context="person">
+                    <strong>@person.Name</strong> @person.City
+                </ItemTemplate>
+            </UiDataView>
+        </div>
+
+        <h3>@Texts["DataTree"]</h3>
+        <div data-testid="tree">
+            <UiTree Items="SampleData.Departments" ChildrenSelector="department => department?.Children"
+                    @bind-SelectedItem="_selectedDepartment">
+                <ItemTemplate Context="department">@department?.Name</ItemTemplate>
+            </UiTree>
+        </div>
+        <p>@Texts["DataSelectedItem"] <span data-testid="tree-selected">@(_selectedDepartment?.Name ?? "-")</span></p>
+    </section>
+
+    <section aria-labelledby="standalone-title" class="narrow">
+        <h2 id="standalone-title">@Texts["Standalone"]</h2>
+
+        <UiInputText @bind-Value="_onChange" Label="@Texts["OnChange"]" Size="UiSize.Small" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="on-change">@_onChange</span></p>
+
+        <UiInputText @bind-Value="_onInput" Label="@Texts["OnInput"]" Size="UiSize.Large"
+                     UpdateOn="UiInputUpdate.Input" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="on-input">@_onInput</span></p>
+    </section>
+
+    <section aria-labelledby="text-title" class="narrow">
+        <h2 id="text-title">@Texts["TextAndNumbers"]</h2>
+
+        <UiTextarea @bind-Value="_note" Label="@Texts["Note"]" Hint="@Texts["NoteHint"]" Rows="4" MaxLength="200"
+                    Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="note">@_note</span></p>
+
+        <UiInputNumber @bind-Value="_quantity" Label="@Texts["Quantity"]" Hint="@Texts["QuantityHint"]"
+                       Min="1" Max="10" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="quantity">@_quantity</span></p>
+
+        <UiInputNumber @bind-Value="_price" Label="@Texts["Price"]" Min="0m" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="price">@_price</span></p>
+
+        <UiPassword @bind-Value="_password" Label="@Texts["Password"]" Hint="@Texts["PasswordHint"]"
+                    ShowStrength="true" UpdateOn="UiInputUpdate.Input" autocomplete="new-password"
+                    Disabled="!IsInteractive" />
+    </section>
+
+    <section aria-labelledby="choices-title" class="narrow">
+        <h2 id="choices-title">@Texts["Choices"]</h2>
+
+        <UiCheckbox @bind-Value="_terms" Label="@Texts["Terms"]" Hint="@Texts["TermsHint"]" Size="UiSize.Large"
+                    Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="terms">@_terms</span></p>
+
+        <UiToggleSwitch @bind-Value="_notify" Label="@Texts["Notify"]" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="notify">@_notify</span></p>
+
+        <UiRadioGroup @bind-Value="_choice" Label="@Texts["Answer"]" Options="_answers" Hint="@Texts["AnswerHint"]"
+                      Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="choice">@_choice</span></p>
+    </section>
+
+    <section aria-labelledby="selections-title" class="narrow">
+        <h2 id="selections-title">@Texts["Selections"]</h2>
+
+        <UiSelect @bind-Value="_country" Label="@Texts["Country"]" Options="_countries" Placeholder="@Texts["CountryPlaceholder"]"
+                  Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="country">@_country</span></p>
+
+        <UiMultiSelect @bind-Value="_languages" Label="@Texts["Languages"]" Options="_languageOptions"
+                       Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="languages">@string.Join(", ", _languages)</span></p>
+
+        <UiAutocomplete @bind-Value="_city" Label="@Texts["City"]" Hint="@Texts["CityHint"]" Search="SearchCitiesAsync"
+                        Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="city">@_city</span></p>
+
+        <UiFileUpload Label="@Texts["Attachment"]" Hint="@Texts["AttachmentHint"]" Accept=".txt,.pdf" MaxFiles="2"
+                      MaxFileSize="1024" Disabled="!IsInteractive" FilesChanged="OnFilesChanged" />
+        <p>@Texts["Files"] <span data-testid="files">@_fileCount</span></p>
+    </section>
+
+    <section aria-labelledby="dates-title" class="narrow">
+        <h2 id="dates-title">@Texts["Dates"]</h2>
+
+        <UiDatePicker @bind-Value="_date" Label="@Texts["Date"]" Hint="@Texts["DateHint"]" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="date">@Iso(_date)</span></p>
+
+        <UiDateRangePicker @bind-Value="_stay" Label="@Texts["Stay"]" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="stay">@Iso(_stay?.Start)/@Iso(_stay?.End)</span></p>
+
+        <UiMultiDatePicker @bind-Value="_days" Label="@Texts["Days"]" Hint="@Texts["DaysHint"]" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="days">@string.Join(", ", _days.Select(day => Iso(day)))</span></p>
+
+        <UiTimePicker @bind-Value="_time" Label="@Texts["Time"]" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="time">@(_time is { } t ? t.ToString("HH:mm", CultureInfo.InvariantCulture) : string.Empty)</span></p>
+    </section>
+
+    <section aria-labelledby="controls-title" class="narrow">
+        <h2 id="controls-title">@Texts["Controls"]</h2>
+
+        <UiMaskedInput @bind-Value="_code" Label="@Texts["Code"]" Hint="@Texts["CodeHint"]" Mask="###-####"
+                       Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="code">@_code</span></p>
+
+        <UiSlider @bind-Value="_volume" Label="@Texts["Volume"]" Min="0" Max="10" Step="1" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="volume">@_volume</span></p>
+
+        <UiColorPicker @bind-Value="_color" Label="@Texts["Color"]" Hint="@Texts["ColorHint"]" Disabled="!IsInteractive" />
+        <p>@Texts["Value"] <span data-testid="color">@_color</span></p>
+    </section>
+
+    <section aria-labelledby="feedback-title" class="narrow">
+        <h2 id="feedback-title">@Texts["Feedback"]</h2>
+
+        <UiMessage Severity="UiSeverity.Info">@Texts["InfoMessage"]</UiMessage>
+        <UiMessage Severity="UiSeverity.Success" Title="@Texts["SuccessTitle"]">@Texts["SuccessMessage"]</UiMessage>
+        <UiMessage Severity="UiSeverity.Warning">@Texts["WarningMessage"]</UiMessage>
+        <UiMessage Severity="UiSeverity.Error">@Texts["ErrorMessage"]</UiMessage>
+    </section>
+
+    <section aria-labelledby="loading-title" class="narrow">
+        <h2 id="loading-title">@Texts["LoadingTitle"]</h2>
+
+        <UiSkeleton Shape="UiSkeletonShape.Line" Lines="3" />
+        <UiSkeleton Shape="UiSkeletonShape.Block" />
+        <UiSkeleton Shape="UiSkeletonShape.Circle" />
+    </section>
+
+    <section aria-labelledby="progress-title" class="narrow">
+        <h2 id="progress-title">@Texts["ProgressTitle"]</h2>
+
+        <UiProgressBar Value="_progress" Label="@Texts["ProgressFile"]" />
+        <UiProgressBar Indeterminate="true" Label="@Texts["ProgressWait"]" />
+        <div class="row">
+            <UiProgressCircular Value="_progress" Label="@Texts["ProgressCircle"]" />
+            <UiProgressCircular Indeterminate="true" Label="@Texts["ProgressCircleWait"]" />
+        </div>
+        <UiButton OnClick="AdvanceProgress" Disabled="!IsInteractive">@Texts["ProgressAdvance"]</UiButton>
+        <p>@Texts["Value"] <span data-testid="progress">@_progress</span></p>
+    </section>
+
+    <section aria-labelledby="notifications-title" class="narrow">
+        <h2 id="notifications-title">@Texts["NotificationsTitle"]</h2>
+
+        <div class="row">
+            <UiButton OnClick="ShowInfo" Disabled="!IsInteractive">@Texts["NotifyInfo"]</UiButton>
+            <UiButton OnClick="ShowError" Disabled="!IsInteractive">@Texts["NotifyError"]</UiButton>
+            <UiButton OnClick="ShowTimed" Disabled="!IsInteractive">@Texts["NotifyTimed"]</UiButton>
+        </div>
+        <UiNotificationHost />
+    </section>
+
+    <section aria-labelledby="confirm-title" class="narrow">
+        <h2 id="confirm-title">@Texts["ConfirmTitle"]</h2>
+
+        <UiButton OnClick="AskDelete" Disabled="!IsInteractive">@Texts["ConfirmOpen"]</UiButton>
+        <p>@Texts["ConfirmResult"] <span data-testid="confirm-result">@_confirmResult</span></p>
+        <UiConfirmHost />
+    </section>
+
+    <section aria-labelledby="extras-title" class="narrow">
+        <h2 id="extras-title">@Texts["ExtrasTitle"]</h2>
+
+        <UiTooltip Text="@Texts["TooltipText"]">
+            <UiButton>@Texts["TooltipTarget"]</UiButton>
+        </UiTooltip>
+
+        <div class="row">
+            <UiBadge Value="3"><span>@Texts["BadgeMessages"]</span></UiBadge>
+            <UiBadge Value="120"><span>@Texts["BadgeMany"]</span></UiBadge>
+            <UiBadge Value="0"><span>@Texts["BadgeZero"]</span></UiBadge>
+        </div>
+
+        <div class="row">
+            @foreach (string tag in _tags)
+            {
+                <UiChip @key="tag" Closable="true" Icon="@Icons.Material.Filled.Label" OnClose="() => RemoveTag(tag)">@tag</UiChip>
+            }
+        </div>
+        <p>@Texts["Tags"] <span data-testid="tags">@string.Join(", ", _tags)</span></p>
+
+        <div class="row">
+            <UiAvatar Name="Ada Lovelace" />
+            <UiAvatar Name="Grace Hopper" Src="javascript:alert(1)" />
+        </div>
+    </section>
+
+</div>
+
+@code {
+    private string? _note;
+    private int? _quantity;
+    private decimal? _price;
+    private string? _password;
+    private string? _country;
+    private IReadOnlyList<string> _languages = [];
+    private string? _city;
+    private int _fileCount;
+    private DateOnly? _date;
+    private UiDateRange? _stay;
+    private IReadOnlyList<DateOnly> _days = [];
+    private TimeOnly? _time;
+    private string? _code;
+    private double _volume = 5;
+    private string? _color = "#336699";
+
+    // Data nel formato ISO, sempre uguale: il test del browser la legge senza dipendere dalla cultura
+    private static string Iso(DateOnly? day) => day?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty;
+
+    // Opzioni di esempio: i nomi dei paesi e delle lingue sono dati, non testi dell'interfaccia
+    private IReadOnlyList<UiOption<string?>> _countries =>
+    [
+        new UiOption<string?>("it", "Italia"),
+        new UiOption<string?>("fr", "Francia"),
+        new UiOption<string?>("de", "Germania")
+    ];
+
+    private IReadOnlyList<UiOption<string>> _languageOptions =>
+    [
+        new UiOption<string>("it", "Italiano"),
+        new UiOption<string>("en", "Inglese"),
+        new UiOption<string>("fr", "Francese")
+    ];
+
+    // Ricerca di esempio sulle città: filtra la lista per il testo digitato, senza attese
+    private static readonly string[] Cities = ["Milano", "Roma", "Napoli", "Torino", "Bologna"];
+
+    private Task<IReadOnlyList<UiOption<string?>>> SearchCitiesAsync(string text, CancellationToken token)
+    {
+        IReadOnlyList<UiOption<string?>> found = Cities
+            .Where(city => city.Contains(text, StringComparison.OrdinalIgnoreCase))
+            .Select(city => new UiOption<string?>(city, city))
+            .ToList();
+        return Task.FromResult(found);
+    }
+
+    private void OnFilesChanged(IReadOnlyList<IBrowserFile> files) => _fileCount = files.Count;
+
+    private bool _terms;
+    private bool _notify;
+    private int _choice = 1;
+
+    // Due opzioni con la stessa etichetta: il gruppo le tiene distinte
+    private IReadOnlyList<UiOption<int>> _answers =>
+    [
+        new UiOption<int>(1, Texts["Yes"].Value),
+        new UiOption<int>(2, Texts["No"].Value),
+        new UiOption<int>(3, Texts["Yes"].Value)
+    ];
+    private double _progress;
+    private string? _confirmResult;
+    private readonly List<string> _tags = ["Blazor", "MudBlazor", "Accessibilità"];
+
+    private void RemoveTag(string tag) => _tags.Remove(tag);
+
+    private readonly Contact _contact = new();
+    private EditContext _context = default!;
+
+    private readonly Registration _registration = new();
+    private EditContext _registrationContext = default!;
+    private IDisposable? _registrationValidation;
+
+    private readonly IReadOnlyList<DataPerson> _people = SampleData.People;
+    private IReadOnlyList<DataPerson> _selectedPeople = [];
+    private DataDepartment? _selectedDepartment;
+    private string? _registrationResult;
+    private ValidationMessageStore _messages = default!;
+    private string? _result;
+    private string? _onChange;
+    private string? _onInput;
+    private int _runs;
+
+    private bool IsInteractive => RendererInfo.IsInteractive;
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        _context = new EditContext(_contact);
+        _messages = new ValidationMessageStore(_context);
+        _context.OnFieldChanged += (_, args) => Validate(args.FieldIdentifier);
+
+        _registrationContext = new EditContext(_registration);
+        _registrationValidation = _registrationContext.EnableUiFluentValidation(new RegistrationValidator());
+        // Gli errori dei campi cambiano senza un nuovo render della pagina: la lista va aggiornata a mano
+        _registrationContext.OnValidationStateChanged += OnRegistrationStateChanged;
+    }
+
+    private void OnRegistrationStateChanged(object? sender, ValidationStateChangedEventArgs args) => StateHasChanged();
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        _registrationContext.OnValidationStateChanged -= OnRegistrationStateChanged;
+        _registrationValidation?.Dispose();
+    }
+
+    // L'invio valida tutti i campi; il messaggio di esito compare solo se il modello è valido
+    // Dati dal server simulati: un'attesa come quella di una chiamata di rete, così una richiesta può essere superata
+    private async Task<UiPage<DataPerson>> LoadPeopleAsync(UiTableRequest request, CancellationToken token)
+    {
+        await Task.Delay(TimeSpan.FromMilliseconds(200), token);
+        IReadOnlyList<DataPerson> rows = SampleData.Sorted(SampleData.Filtered(request.Filter), request.SortBy, request.SortDirection);
+        List<DataPerson> page = rows.Skip((request.PageNumber - 1) * request.PageSize).Take(request.PageSize).ToList();
+        return new UiPage<DataPerson>(page, rows.Count, request.PageNumber, request.PageSize);
+    }
+
+    private Task<IReadOnlyList<DataPerson>> ExportPeopleAsync(UiTableRequest request, CancellationToken token) =>
+        Task.FromResult(SampleData.Sorted(SampleData.Filtered(request.Filter), request.SortBy, request.SortDirection));
+
+    private void SubmitRegistration()
+    {
+        _registrationResult = _registrationContext.Validate()
+            ? Texts["RegistrationSent", _registration.Email!].Value
+            : null;
+    }
+
+    // Le notifiche della galleria: una resta finché non si chiude, una scade da sola dopo due secondi
+    private void ShowInfo() => Notifier.Show(Texts["NotifyInfoMessage"].Value, UiSeverity.Info);
+
+    private void ShowError() => Notifier.Show(Texts["NotifyErrorMessage"].Value, UiSeverity.Error);
+
+    private void ShowTimed() => Notifier.Show(Texts["NotifyTimedMessage"].Value, UiSeverity.Success, TimeSpan.FromSeconds(2));
+
+    // Il gestore non attende la risposta: il pulsante non resta in caricamento e il focus torna a lui alla chiusura
+    private void AskDelete() => _ = DeleteAsync();
+
+    private async Task DeleteAsync()
+    {
+        bool confirmed = await Confirmer.ConfirmAsync(Texts["ConfirmQuestion"].Value, Texts["ConfirmDialogTitle"].Value);
+        _confirmResult = confirmed ? Texts["Deleted"].Value : Texts["NotDeleted"].Value;
+        // Il risultato arriva dopo il clic: senza questa chiamata la pagina non si aggiorna
+        StateHasChanged();
+    }
+
+    // Avanza di 25 punti e riparte da zero, per provare la barra con valori diversi
+    private void AdvanceProgress() => _progress = _progress >= 100 ? 0 : _progress + 25;
+
+    // Operazione simulata, abbastanza lunga da vedere il caricamento
+    private async Task RunSlowActionAsync()
+    {
+        _runs++;
+        await Task.Delay(TimeSpan.FromSeconds(2));
+    }
+
+    private void Submit()
+    {
+        // Con un gestore d'invio proprio il form non valida da solo: senza questa chiamata gli errori dei campi non modificati non compaiono
+        _context.Validate();
+        Validate(_context.Field(nameof(Contact.Name)));
+        Validate(_context.Field(nameof(Contact.Email)));
+
+        _result = _context.GetValidationMessages().Any() ? null : Texts["Sent", _contact.Name!].Value;
+    }
+
+    // Validazione scritta qui per avere i messaggi nella lingua dell'utente
+    private void Validate(FieldIdentifier field)
+    {
+        _messages.Clear(field);
+
+        if (field.FieldName == nameof(Contact.Name) && string.IsNullOrWhiteSpace(_contact.Name))
+        {
+            _messages.Add(field, Texts["NameRequired"].Value);
+        }
+
+        if (field.FieldName == nameof(Contact.Email)
+            && !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(_contact.Email ?? string.Empty))
+        {
+            _messages.Add(field, Texts["EmailInvalid"].Value);
+        }
+
+        _context.NotifyValidationStateChanged();
+    }
+
+    private sealed class Contact
+    {
+        public string? Name { get; set; }
+
+        public string? Email { get; set; }
+    }
+}

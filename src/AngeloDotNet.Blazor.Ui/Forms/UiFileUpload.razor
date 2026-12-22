@@ -1,0 +1,121 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using Microsoft.AspNetCore.Components.Forms
+@using MudBlazor
+@inject ILocalizationInterceptor Interceptor
+
+@* Solo selezione: la libreria non legge né carica i file; lo fa l'applicazione con i file di FilesChanged *@
+<div class="ui-file-upload @CssClass">
+    <label class="ui-choice__label ui-select__label" for="@InputId">
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    <InputFile id="@InputId" class="ui-file-upload__input" accept="@Accept" multiple="@(MaxFiles > 1)"
+               disabled="@Disabled" aria-describedby="@DescribedBy" OnChange="OnFilesSelected" />
+    @if (_rejected)
+    {
+        <div id="@ErrorId" class="ui-choice__error" role="alert">@Interceptor.Handle("Upload_Rejected").Value</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+    @if (_names.Count > 0)
+    {
+        <ul class="ui-file-upload__files">
+            @foreach (string name in _names)
+            {
+                <li>@name</li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    private readonly string _inputId = $"ui-{Guid.NewGuid():N}";
+
+    // Nomi dei file accettati, come testo: il nome arriva dal browser e non è fidato
+    private List<string> _names = [];
+
+    private bool _rejected;
+
+    /// <summary>Etichetta del campo.</summary>
+    [Parameter]
+    [EditorRequired]
+    public string Label { get; set; } = string.Empty;
+
+    /// <summary>Testo di aiuto sotto il campo.</summary>
+    [Parameter]
+    public string? Hint { get; set; }
+
+    /// <summary>Tipi di file ammessi, nel formato dell'attributo <c>accept</c> (per esempio <c>.pdf,image/*</c>). È un suggerimento al browser.</summary>
+    [Parameter]
+    public string? Accept { get; set; }
+
+    /// <summary>Numero massimo di file scelti insieme. Con più di uno il campo accetta più file.</summary>
+    [Parameter]
+    public int MaxFiles { get; set; } = 1;
+
+    /// <summary>Dimensione massima di ciascun file, in byte. Il predefinito è 5 MB.</summary>
+    [Parameter]
+    public long MaxFileSize { get; set; } = 5 * 1024 * 1024;
+
+    /// <summary>Disabilita il campo.</summary>
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    /// <summary>Indica il campo come obbligatorio, a video e ai lettori di schermo.</summary>
+    [Parameter]
+    public bool Required { get; set; }
+
+    /// <summary>Classe CSS aggiunta dall'applicazione al contenitore del campo.</summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Generato con i file accettati dopo ogni scelta. Con file rifiutati la scelta è accettata solo in parte e compare un messaggio.
+    /// </summary>
+    [Parameter]
+    public EventCallback<IReadOnlyList<IBrowserFile>> FilesChanged { get; set; }
+
+    private string InputId => _inputId;
+
+    private string HintId => $"{_inputId}-hint";
+
+    private string ErrorId => $"{_inputId}-error";
+
+    private string CssClass => Class ?? string.Empty;
+
+    private string? DescribedBy => _rejected ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    private async Task OnFilesSelected(InputFileChangeEventArgs args)
+    {
+        // Più file del limite: nessuno è accettato, così la selezione resta coerente con il numero dichiarato
+        if (args.FileCount > MaxFiles)
+        {
+            _rejected = true;
+            _names = [];
+            await FilesChanged.InvokeAsync([]);
+            return;
+        }
+
+        List<IBrowserFile> accepted = [];
+        bool rejected = false;
+        foreach (IBrowserFile file in args.GetMultipleFiles(MaxFiles))
+        {
+            if (file.Size > MaxFileSize)
+            {
+                rejected = true;
+            }
+            else
+            {
+                accepted.Add(file);
+            }
+        }
+
+        _rejected = rejected;
+        _names = accepted.Select(file => file.Name).ToList();
+        await FilesChanged.InvokeAsync(accepted);
+    }
+}

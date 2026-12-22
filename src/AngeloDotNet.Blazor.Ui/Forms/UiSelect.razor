@@ -1,0 +1,99 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using System.Globalization
+@using Microsoft.AspNetCore.Components
+@typeparam TValue
+@inherits UiInputBase<TValue>
+
+@* Menu a discesa nativo: il browser gestisce tastiera e lettori di schermo. La prima opzione vuota è il segnaposto *@
+<div class="ui-select @CssClass">
+    <label class="ui-choice__label ui-select__label" for="@InputId">
+        <span class="ui-choice__text">@Label@if (Required)
+            {
+                <span aria-hidden="true"> *</span>
+            }</span>
+    </label>
+    <select id="@InputId" class="ui-select__input" disabled="@(Disabled || ReadOnly)" required="@Required"
+            aria-invalid="@(ErrorMessage is null ? null : "true")" aria-describedby="@DescribedBy"
+            @attributes="ForwardedAttributes" @onchange="OnChanged" @onblur="MarkBlurred">
+        @if (Placeholder is not null)
+        {
+            <option value="" selected="@(SelectedIndex is null)">@Placeholder</option>
+        }
+        @for (int index = 0; index < Options.Count; index++)
+        {
+            <option value="@index.ToString(CultureInfo.InvariantCulture)" selected="@(SelectedIndex == index)">@Options[index].Label</option>
+        }
+    </select>
+    @if (ErrorMessage is { } error)
+    {
+        <div id="@ErrorId" class="ui-choice__error">@error</div>
+    }
+    else if (!string.IsNullOrEmpty(Hint))
+    {
+        <div id="@HintId" class="ui-choice__hint">@Hint</div>
+    }
+</div>
+
+@code {
+    /// <summary>Opzioni, nell'ordine di visualizzazione.</summary>
+    [Parameter]
+    [EditorRequired]
+    public IReadOnlyList<UiOption<TValue>> Options { get; set; } = [];
+
+    /// <summary>Testo della prima opzione vuota, mostrata quando nessuna opzione è scelta. Senza testo non c'è opzione vuota.</summary>
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    private string HintId => $"{InputId}-hint";
+
+    private string ErrorId => $"{InputId}-error";
+
+    private string? DescribedBy => ErrorMessage is not null ? ErrorId : string.IsNullOrEmpty(Hint) ? null : HintId;
+
+    // Indice dell'opzione scelta; null se il valore non corrisponde a nessuna opzione
+    private int? SelectedIndex
+    {
+        get
+        {
+            for (int index = 0; index < Options.Count; index++)
+            {
+                if (EqualityComparer<TValue>.Default.Equals(CurrentValue, Options[index].Value))
+                {
+                    return index;
+                }
+            }
+
+            return null;
+        }
+    }
+
+    // Il valore della select è l'indice: così i valori non devono essere testo
+    private void OnChanged(ChangeEventArgs args)
+    {
+        if (Disabled || ReadOnly || args.Value is not string text)
+        {
+            return;
+        }
+
+        if (text.Length == 0)
+        {
+            CurrentValue = default!;
+        }
+        else if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int index)
+                 && index >= 0 && index < Options.Count)
+        {
+            CurrentValue = Options[index].Value;
+        }
+    }
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out TValue result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // La select non legge testo: il valore arriva dalle opzioni
+        result = default!;
+        validationErrorMessage = null;
+        return true;
+    }
+}

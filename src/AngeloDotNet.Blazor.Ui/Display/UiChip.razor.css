@@ -1,0 +1,27 @@
+/* Colori solo dal tema: nessun valore scritto qui */
+
+.ui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: 999px;
+    background-color: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+}
+
+.ui-chip__close {
+    display: inline-flex;
+    padding: 0.125rem;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.ui-chip__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

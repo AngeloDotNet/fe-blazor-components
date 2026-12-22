@@ -1,0 +1,19 @@
+@namespace AngeloDotNet.Blazor.Ui.Layout
+
+<div class="ui-accordion__item">
+    @UiHeading.Render(HeadingLevel, "ui-accordion__heading", Header)
+    <div id="@PanelId" class="ui-accordion__panel" role="region" aria-labelledby="@ButtonId" hidden="@(!_expanded)">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    private RenderFragment Header => __builder =>
+    {
+        <button type="button" id="@ButtonId" class="ui-accordion__button" disabled="@Disabled"
+                aria-expanded="@(_expanded ? "true" : "false")" aria-controls="@PanelId" @onclick="ToggleAsync">
+            <span>@Title</span>
+            <MudIcon Icon="@Chevron" aria-hidden="true" />
+        </button>
+    };
+}

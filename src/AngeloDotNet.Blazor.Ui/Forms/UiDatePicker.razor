@@ -1,0 +1,32 @@
+@namespace AngeloDotNet.Blazor.Ui.Forms
+@using System.Diagnostics.CodeAnalysis
+@using MudBlazor
+@inherits UiInputBase<DateOnly?>
+
+@* Data singola: il controllo è MudBlazor, incapsulato; il valore è una DateOnly *@
+<MudDatePicker Label="@Label" Placeholder="@Placeholder" HelperText="@Hint"
+               Date="@UiDateValues.ToDateTime(CurrentValue)" DateChanged="OnDateChanged"
+               Error="@(ErrorMessage is not null)" ErrorText="@ErrorMessage"
+               Disabled="@(Disabled || ReadOnly)" Required="@Required" Variant="Variant.Outlined"
+               Class="@FieldClass" Style="@Attribute("style")" />
+
+@code {
+    // Classi del campo: la classe della libreria sta sul campo, quella dell'app si somma
+    private string FieldClass => $"ui-field ui-date {CssClass}".TrimEnd();
+
+    /// <summary>Testo di esempio mostrato nel campo vuoto.</summary>
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    private void OnDateChanged(DateTime? value) => CurrentValue = UiDateValues.FromDateTime(value);
+
+    /// <inheritdoc />
+    protected override bool TryParseValueFromString(string? value, out DateOnly? result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        // Il valore arriva dal selettore, non dal testo digitato
+        result = null;
+        validationErrorMessage = null;
+        return true;
+    }
+}

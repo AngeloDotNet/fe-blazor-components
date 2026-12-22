@@ -1,0 +1,52 @@
+/* Colore solo dal tema: nessun valore scritto qui */
+
+.ui-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ui-skeleton__shape {
+    display: block;
+    background-color: var(--mud-palette-action-disabled-background);
+    border-radius: var(--mud-default-borderradius);
+    animation: ui-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.ui-skeleton--line .ui-skeleton__shape {
+    height: 1em;
+    width: 100%;
+}
+
+.ui-skeleton--line .ui-skeleton__shape:last-child {
+    width: 60%;
+}
+
+.ui-skeleton--block .ui-skeleton__shape {
+    height: 6rem;
+    width: 100%;
+}
+
+.ui-skeleton--circle .ui-skeleton__shape {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+}
+
+@keyframes ui-skeleton-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Con il movimento ridotto il segnaposto resta fermo, ben visibile */
+@media (prefers-reduced-motion: reduce) {
+    .ui-skeleton__shape {
+        animation: none;
+    }
+}

@@ -1,0 +1,19 @@
+@using AngeloDotNet.Blazor.Ui.Overlay
+@inject IStringLocalizer<GalleryTexts> Texts
+
+<UiDialogContent>
+    <ChildContent>
+        <UiInputText @bind-Value="_name" Label="@Texts["DialogName"]" Update="UiInputUpdate.OnInput" />
+    </ChildContent>
+    <Footer>
+        <UiButton Variant="UiVariant.Ghost" OnClick="() => Dialog.Cancel()">@Texts["DialogCancel"]</UiButton>
+        <UiButton OnClick="() => Dialog.Close(_name)">@Texts["DialogSave"]</UiButton>
+    </Footer>
+</UiDialogContent>
+
+@code {
+    private string? _name;
+
+    [CascadingParameter]
+    private UiDialogContext<string?> Dialog { get; set; } = default!;
+}

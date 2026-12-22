@@ -1,0 +1,45 @@
+/* Colori solo dal tema: nessun valore scritto qui */
+
+.ui-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: var(--mud-default-borderradius);
+    background-color: var(--mud-palette-surface);
+    overflow-wrap: anywhere;
+}
+
+.ui-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.ui-card__titles {
+    min-width: 0;
+}
+
+.ui-card ::deep .ui-card__title {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.ui-card__subtitle {
+    margin: 0;
+    color: var(--mud-palette-text-secondary);
+}
+
+.ui-card__actions,
+.ui-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ui-card__footer {
+    justify-content: flex-end;
+}

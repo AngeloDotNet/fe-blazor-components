@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Alert_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="BaseDatePicker_NextMonth" xml:space="preserve"><value>Next month {0}</value></data>
+  <data name="BaseDatePicker_NextYear" xml:space="preserve"><value>Next year {0}</value></data>
+  <data name="BaseDatePicker_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="BaseDatePicker_PrevMonth" xml:space="preserve"><value>Previous month {0}</value></data>
+  <data name="BaseDatePicker_PrevYear" xml:space="preserve"><value>Previous year {0}</value></data>
+  <data name="Breadcrumbs_Label" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="Carousel_Index" xml:space="preserve"><value>Index {0}</value></data>
+  <data name="Carousel_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Carousel_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Chip_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ColorPicker_Alpha" xml:space="preserve"><value>Alpha</value></data>
+  <data name="ColorPicker_AlphaSlider" xml:space="preserve"><value>Alpha slider</value></data>
+  <data name="ColorPicker_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="ColorPicker_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ColorPicker_Green" xml:space="preserve"><value>Green</value></data>
+  <data name="ColorPicker_GridView" xml:space="preserve"><value>Grid</value></data>
+  <data name="ColorPicker_Hex" xml:space="preserve"><value>Hex</value></data>
+  <data name="ColorPicker_HideSwatches" xml:space="preserve"><value>Hide swatches</value></data>
+  <data name="ColorPicker_Hue" xml:space="preserve"><value>Hue</value></data>
+  <data name="ColorPicker_HueSlider" xml:space="preserve"><value>Hue slider</value></data>
+  <data name="ColorPicker_Lightness" xml:space="preserve"><value>Lightness</value></data>
+  <data name="ColorPicker_ModeSwitch" xml:space="preserve"><value>Switch mode</value></data>
+  <data name="ColorPicker_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="ColorPicker_PaletteView" xml:space="preserve"><value>Palette</value></data>
+  <data name="ColorPicker_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="ColorPicker_Saturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="ColorPicker_ShowSwatches" xml:space="preserve"><value>Show swatches</value></data>
+  <data name="ColorPicker_SpectrumView" xml:space="preserve"><value>Spectrum</value></data>
+  <data name="Converter_ConversionError" xml:space="preserve"><value>Conversion error: {0}</value></data>
+  <data name="Converter_ConversionFailed" xml:space="preserve"><value>Conversion from {0} to {1} failed: {2}</value></data>
+  <data name="Converter_ConversionNotImplemented" xml:space="preserve"><value>Conversion to type {0} not implemented</value></data>
+  <data name="Converter_InvalidBoolean" xml:space="preserve"><value>Not a valid boolean</value></data>
+  <data name="Converter_InvalidDateTime" xml:space="preserve"><value>Not a valid date time</value></data>
+  <data name="Converter_InvalidGUID" xml:space="preserve"><value>Not a valid GUID</value></data>
+  <data name="Converter_InvalidNumber" xml:space="preserve"><value>Not a valid number</value></data>
+  <data name="Color_Invalid" xml:space="preserve"><value>Invalid color: use the #rrggbb format</value></data>
+  <data name="Converter_InvalidTimeSpan" xml:space="preserve"><value>Not a valid time span</value></data>
+  <data name="Converter_InvalidType" xml:space="preserve"><value>Not a valid {0}</value></data>
+  <data name="Converter_NotValueOf" xml:space="preserve"><value>Not a value of {0}</value></data>
+  <data name="Converter_UnableToConvert" xml:space="preserve"><value>Unable to convert to {0} from type {1}</value></data>
+  <data name="DataGrid_AddFilter" xml:space="preserve"><value>Add filter</value></data>
+  <data name="DataGrid_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="DataGrid_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="DataGrid_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="DataGrid_ClearFilter" xml:space="preserve"><value>Clear filter</value></data>
+  <data name="DataGrid_CollapseAllGroups" xml:space="preserve"><value>Collapse all groups</value></data>
+  <data name="DataGrid_CollapseGroup" xml:space="preserve"><value>Collapse group</value></data>
+  <data name="DataGrid_Column" xml:space="preserve"><value>Column</value></data>
+  <data name="DataGrid_Columns" xml:space="preserve"><value>Columns</value></data>
+  <data name="DataGrid_Contains" xml:space="preserve"><value>contains</value></data>
+  <data name="DataGrid_EndsWith" xml:space="preserve"><value>ends with</value></data>
+  <data name="DataGrid_Equals" xml:space="preserve"><value>equals</value></data>
+  <data name="DataGrid_EqualSign" xml:space="preserve"><value>=</value></data>
+  <data name="DataGrid_ExpandAllGroups" xml:space="preserve"><value>Expand all groups</value></data>
+  <data name="DataGrid_ExpandGroup" xml:space="preserve"><value>Expand group</value></data>
+  <data name="DataGrid_False" xml:space="preserve"><value>false</value></data>
+  <data name="DataGrid_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="DataGrid_FilterValue" xml:space="preserve"><value>Filter value</value></data>
+  <data name="DataGrid_GreaterThanOrEqualSign" xml:space="preserve"><value>&gt;=</value></data>
+  <data name="DataGrid_GreaterThanSign" xml:space="preserve"><value>&gt;</value></data>
+  <data name="DataGrid_Group" xml:space="preserve"><value>Group</value></data>
+  <data name="DataGrid_Hide" xml:space="preserve"><value>Hide</value></data>
+  <data name="DataGrid_HideAll" xml:space="preserve"><value>Hide all</value></data>
+  <data name="DataGrid_Is" xml:space="preserve"><value>is</value></data>
+  <data name="DataGrid_IsAfter" xml:space="preserve"><value>is after</value></data>
+  <data name="DataGrid_IsAnyOf" xml:space="preserve"><value>is any of</value></data>
+  <data name="DataGrid_IsBefore" xml:space="preserve"><value>is before</value></data>
+  <data name="DataGrid_IsEmpty" xml:space="preserve"><value>is empty</value></data>
+  <data name="DataGrid_IsNot" xml:space="preserve"><value>is not</value></data>
+  <data name="DataGrid_IsNotEmpty" xml:space="preserve"><value>is not empty</value></data>
+  <data name="DataGrid_IsOnOrAfter" xml:space="preserve"><value>is on or after</value></data>
+  <data name="DataGrid_IsOnOrBefore" xml:space="preserve"><value>is on or before</value></data>
+  <data name="DataGrid_LessThanOrEqualSign" xml:space="preserve"><value>&lt;=</value></data>
+  <data name="DataGrid_LessThanSign" xml:space="preserve"><value>&lt;</value></data>
+  <data name="DataGrid_Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="DataGrid_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="DataGrid_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="DataGrid_NotContains" xml:space="preserve"><value>not contains</value></data>
+  <data name="DataGrid_NotEquals" xml:space="preserve"><value>not equals</value></data>
+  <data name="DataGrid_NotEqualSign" xml:space="preserve"><value>!=</value></data>
+  <data name="DataGrid_OpenFilters" xml:space="preserve"><value>Open filters</value></data>
+  <data name="DataGrid_Operator" xml:space="preserve"><value>Operator</value></data>
+  <data name="DataGrid_RefreshData" xml:space="preserve"><value>Refresh data</value></data>
+  <data name="DataGrid_RemoveFilter" xml:space="preserve"><value>Remove filter</value></data>
+  <data name="DataGrid_ReorderColumn" xml:space="preserve"><value>Reorder column</value></data>
+  <data name="DataGrid_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="DataGrid_SelectAllRows" xml:space="preserve"><value>Select all rows</value></data>
+  <data name="DataGrid_SelectRow" xml:space="preserve"><value>Select row</value></data>
+  <data name="DataGrid_ShowAll" xml:space="preserve"><value>Show all</value></data>
+  <data name="DataGrid_ShowColumnOptions" xml:space="preserve"><value>Column options</value></data>
+  <data name="DataGrid_Sort" xml:space="preserve"><value>Sort</value></data>
+  <data name="DataGrid_StartsWith" xml:space="preserve"><value>starts with</value></data>
+  <data name="DataGrid_ToggleGroupExpansion" xml:space="preserve"><value>Toggle group</value></data>
+  <data name="DataGrid_True" xml:space="preserve"><value>true</value></data>
+  <data name="DataGrid_Ungroup" xml:space="preserve"><value>Ungroup</value></data>
+  <data name="DataGrid_Unsort" xml:space="preserve"><value>Unsort</value></data>
+  <data name="DataGrid_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="DataGridPager_AllItems" xml:space="preserve"><value>All</value></data>
+  <data name="DataGridPager_FirstPage" xml:space="preserve"><value>First page</value></data>
+  <data name="DataGridPager_InfoFormat" xml:space="preserve"><value>{0}-{1} of {2}</value></data>
+  <data name="DataGridPager_LastPage" xml:space="preserve"><value>Last page</value></data>
+  <data name="DataGridPager_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="DataGridPager_PreviousPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="DataGridPager_RowsPerPage" xml:space="preserve"><value>Rows per page:</value></data>
+  <data name="DateRangePicker_End" xml:space="preserve"><value>End date</value></data>
+  <data name="DateRangePicker_Start" xml:space="preserve"><value>Start date</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ExitPrompt_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ExitPrompt_Exit" xml:space="preserve"><value>Ok</value></data>
+  <data name="ExitPrompt_Text" xml:space="preserve"><value>Leave site? Changes you made may not be saved.</value></data>
+  <data name="ExitPrompt_Title" xml:space="preserve"><value>Confirm Navigation</value></data>
+  <data name="FileUpload_Button" xml:space="preserve"><value>Browse files</value></data>
+  <data name="FileUpload_DragAndDrop" xml:space="preserve"><value>Drag files here or click to browse</value></data>
+  <data name="FileUpload_FileSizeError" xml:space="preserve"><value>File &apos;{0}&apos; exceeds the maximum allowed size of {1} bytes.</value></data>
+  <data name="FileUpload_MaximumFileCountExceeded" xml:space="preserve"><value>Selected {0} files, which exceeds the maximum of {1}</value></data>
+  <data name="FormComponent_Required" xml:space="preserve"><value>Required</value></data>
+  <data name="HeatMap_Less" xml:space="preserve"><value>Less</value></data>
+  <data name="HeatMap_More" xml:space="preserve"><value>More</value></data>
+  <data name="Input_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Input_Decrement" xml:space="preserve"><value>Decrement</value></data>
+  <data name="Input_Increment" xml:space="preserve"><value>Increment</value></data>
+  <data name="NavGroup_ToggleExpand" xml:space="preserve"><value>Toggle {0}</value></data>
+  <data name="PageContentNavigation_NavMenu" xml:space="preserve"><value>Contents</value></data>
+  <data name="Pagination_CurrentPage" xml:space="preserve"><value>Current page {0}</value></data>
+  <data name="Pagination_FirstPage" xml:space="preserve"><value>First page</value></data>
+  <data name="Pagination_LastPage" xml:space="preserve"><value>Last page</value></data>
+  <data name="Pagination_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="Pagination_PageIndex" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Pagination_PreviousPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="RangeInput_End" xml:space="preserve"><value>End</value></data>
+  <data name="RangeInput_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Rating_Label" xml:space="preserve"><value>Rating</value></data>
+  <data name="RatingItem_Label" xml:space="preserve"><value>{0} rating</value></data>
+  <data name="Select_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Snackbar_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="SplitPanel_ResizePanels" xml:space="preserve"><value>Resize panels</value></data>
+  <data name="Stepper_Complete" xml:space="preserve"><value>Complete</value></data>
+  <data name="Stepper_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Stepper_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Stepper_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Stepper_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Table_CancelEditRow" xml:space="preserve"><value>Cancel edit</value></data>
+  <data name="Table_CollapseGroup" xml:space="preserve"><value>Collapse group</value></data>
+  <data name="Table_CommitRow" xml:space="preserve"><value>Commit edit</value></data>
+  <data name="Table_EditRow" xml:space="preserve"><value>Edit row</value></data>
+  <data name="Table_ExpandGroup" xml:space="preserve"><value>Expand group</value></data>
+  <data name="Table_Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Table_SelectAllRows" xml:space="preserve"><value>Select all rows</value></data>
+  <data name="Table_SelectGroup" xml:space="preserve"><value>Select group</value></data>
+  <data name="Table_SelectRow" xml:space="preserve"><value>Select row</value></data>
+  <data name="TablePager_FirstPage" xml:space="preserve"><value>First page</value></data>
+  <data name="TablePager_LastPage" xml:space="preserve"><value>Last page</value></data>
+  <data name="TablePager_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="TablePager_PreviousPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Tabs_AddTab" xml:space="preserve"><value>Add tab</value></data>
+  <data name="Tabs_CloseTab" xml:space="preserve"><value>Close tab</value></data>
+  <data name="Tabs_ScrollDown" xml:space="preserve"><value>Scroll tabs down</value></data>
+  <data name="Tabs_ScrollLeft" xml:space="preserve"><value>Scroll tabs left</value></data>
+  <data name="Tabs_ScrollRight" xml:space="preserve"><value>Scroll tabs right</value></data>
+  <data name="Tabs_ScrollUp" xml:space="preserve"><value>Scroll tabs up</value></data>
+  <data name="TimePicker_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="TreeView_CollapseItem" xml:space="preserve"><value>Collapse</value></data>
+  <data name="TreeView_ExpandItem" xml:space="preserve"><value>Expand</value></data>
+  <data name="Password_Show" xml:space="preserve"><value>Show password</value></data>
+  <data name="Password_Hide" xml:space="preserve"><value>Hide password</value></data>
+  <data name="Password_Strength" xml:space="preserve"><value>Password strength: {0}</value></data>
+  <data name="Password_Strength_Weak" xml:space="preserve"><value>Weak</value></data>
+  <data name="Password_Strength_Fair" xml:space="preserve"><value>Fair</value></data>
+  <data name="Password_Strength_Good" xml:space="preserve"><value>Good</value></data>
+  <data name="Password_Strength_Strong" xml:space="preserve"><value>Strong</value></data>
+  <data name="Message_Severity_Info" xml:space="preserve"><value>Information</value></data>
+  <data name="Message_Severity_Success" xml:space="preserve"><value>Success</value></data>
+  <data name="Message_Severity_Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Message_Severity_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Skeleton_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="Progress_Label" xml:space="preserve"><value>Progress</value></data>
+  <data name="Notification_Close" xml:space="preserve"><value>Close notification</value></data>
+  <data name="Confirm_Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Confirm_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Chip_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Converter_InvalidChoice" xml:space="preserve"><value>Invalid choice.</value></data>
+  <data name="Upload_Rejected" xml:space="preserve"><value>Some files were not accepted: too large or more than allowed.</value></data>
+  <data name="Paginator_Label" xml:space="preserve"><value>Pagination</value></data>
+  <data name="Paginator_First" xml:space="preserve"><value>First</value></data>
+  <data name="Paginator_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Paginator_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Paginator_Last" xml:space="preserve"><value>Last</value></data>
+  <data name="Paginator_Info" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="Paginator_PageSize" xml:space="preserve"><value>Rows per page</value></data>
+  <data name="UiTable_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="UiTable_Empty" xml:space="preserve"><value>No rows</value></data>
+  <data name="UiTable_SelectRow" xml:space="preserve"><value>Select row</value></data>
+  <data name="UiTable_SelectAll" xml:space="preserve"><value>Select all rows on this page</value></data>
+  <data name="UiTable_SortBy" xml:space="preserve"><value>Sort by {0}</value></data>
+  <data name="UiTable_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="UiTable_Export" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="UiDataView_Empty" xml:space="preserve"><value>No items</value></data>
+</root>
