@@ -4,6 +4,16 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Conferma con motivo
+
+**Perché:** terzo passo dei componenti compositi (#60).
+
+**Cosa:** `IUiConfirmReasonService` in `src/AngeloDotNet.Blazor.Ui/Composite/`: motivo obbligatorio, soli spazi rifiutati, focus sul campo all'apertura; testi it/en; sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+**Note:** un `UiButton` che attende una finestra va usato con `AutoLoading="false"`, altrimenti il focus non torna al pulsante (#62).
+
 ### Barra di ricerca
 
 **Perché:** secondo passo dei componenti compositi (#59).
