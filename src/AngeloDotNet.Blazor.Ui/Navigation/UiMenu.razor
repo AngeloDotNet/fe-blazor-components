@@ -1,0 +1,6 @@
+@namespace AngeloDotNet.Blazor.Ui.Navigation
+
+<MudMenu Label="@Text" StartIcon="@(Text is null ? null : Icon)" Icon="@(Text is null ? Icon : null)"
+         AriaLabel="@AriaLabel" Disabled="Disabled" Variant="MudBlazor.Variant.Outlined">
+    @UiMenuContent.Render(Items)
+</MudMenu>
