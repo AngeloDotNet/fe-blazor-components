@@ -4,6 +4,22 @@ Registro delle modifiche del progetto: una voce per intervento, con cosa è camb
 
 ## 2026-12-22
 
+### Form generato da uno schema
+
+**Perché:** quarto passo dei componenti compositi (#61).
+
+**Cosa:** `UiFormFields`, `UiFormSchema<TModel>` e `UiFieldSettings` in `src/AngeloDotNet.Blazor.Ui/Composite/`: 18 tipi di campo indicati con espressioni sul modello, dentro l’`EditForm` dell’applicazione. `UiFileUpload` ha il nuovo parametro `Error`. Sezione nella pagina `/composite`.
+
+**Verifica:** build senza avvisi, test unitari e test nel browser su Chromium, Firefox e WebKit.
+
+### Limiti dei campi numerici
+
+**Perché:** con un tipo non annullabile, per esempio `int`, il campo riceveva `min=0` e `max=0` anche senza limiti indicati.
+
+**Cosa:** `UiInputNumber` applica `Min` e `Max` solo se l’applicazione li passa.
+
+**Verifica:** test unitario rosso prima della correzione e verde dopo.
+
 ### Conferma con motivo
 
 **Perché:** terzo passo dei componenti compositi (#60).
