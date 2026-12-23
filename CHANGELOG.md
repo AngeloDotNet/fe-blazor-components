@@ -2,6 +2,16 @@
 
 Registro delle modifiche del progetto: una voce per intervento, con cosa è cambiato, dove e perché. Le più recenti sono in alto. Le voci più vecchie di sette giorni o superate sono in [`docs/changelog/`](docs/changelog/).
 
+## 2026-12-23
+
+### Regole allineate al template
+
+**Perché:** il template in `claude-config` aveva versioni più recenti di tre file di regole.
+
+**Cosa:** `contratto.md` 1.5, `qualita.md` 1.8 e `security.md` 3.5 in `.claude/rules/`: rimandi a `blazor.md` e file `.razor` tra quelli che caricano `contratto.md`.
+
+**Verifica:** `dotnet build` e test unitari.
+
 ## 2026-12-22
 
 ### README allineato a fine piano
