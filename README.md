@@ -9,7 +9,9 @@ Libreria Blazor di componenti astratti, con MudBlazor come libreria UI di parten
 ![Licenza MIT](https://img.shields.io/badge/licenza-MIT-green)
 ![.NET 10](https://img.shields.io/badge/.NET-10-blue)
 
+<!--
 > **Progetto in fase di sviluppo:** sono pronti il tema, i testi in italiano e inglese, i pulsanti e i campi (testo, area di testo, numeri, password, form con validazione) e i componenti di feedback (messaggi, segnaposto, barre di avanzamento, notifiche, conferma, tooltip, badge, chip, avatar), i componenti dati, di layout, overlay e navigazione e quelli compositi. La prima versione pubblicata è la 0.1.1: le API possono ancora cambiare. I componenti sono provati nella galleria in Chromium, Firefox e WebKit, in Interactive Server e WebAssembly. In Auto la suite nel browser copre il tema e il passaggio da Server a WebAssembly, non ancora i componenti.
+-->
 
 ## Obiettivo
 
